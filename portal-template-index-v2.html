@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F172A" id="meta-theme-color" />
+  <link rel="icon" id="dynamic-favicon" href="" />
+  <title>Krueger Web Services | Custom Websites &amp; Master Admin Sync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link id="dynamic-fonts-link" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" />
+  <style>
+    :root {
+      --primary: #2563EB;
+      --accent: #2563EB;
+      --accent-hover: #38BDF8;
+      --bg: #0F172A;
+      --card: #1E293B;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --border: rgba(148, 163, 184, 0.22);
+      --radius: 10px;
+      --font-heading: "Inter", system-ui, -apple-system, sans-serif;
+      --font-body: "Inter", system-ui, -apple-system, sans-serif;
+      --hero-opacity: 0.8;
+      --gc-opacity: 0.78;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* Announcement Banner */
+    .announcement-bar {
+      background: var(--primary);
+      color: #0B1120;
+      text-align: center;
+      padding: 9px 16px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      letter-spacing: 0.01em;
+    }
+
+    /* Header / Nav */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+    }
+    .brand-mono {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: var(--primary);
+      font-size: 0.9rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    /* Buttons (obey theme.buttonRadius and theme.buttonStyle) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius);
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: #0B1120;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+    }
+    body[data-button-style="outline"] .btn-primary {
+      background: rgba(15, 23, 42, 0.72);
+      color: var(--accent-hover);
+      border-color: var(--primary);
+    }
+    body[data-button-style="outline"] .btn-secondary {
+      background: rgba(15, 23, 42, 0.45);
+      color: var(--text);
+      border-color: var(--muted);
+    }
+
+    /* Layout Helpers */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 64px 0; }
+    h1, h2, h3, h4 {
+      margin: 0 0 12px;
+      font-family: var(--font-heading);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .section-head { margin-bottom: 28px; max-width: 720px; }
+    .section-head p { margin: 0; color: var(--muted); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 76px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.25;
+      pointer-events: none;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, var(--hero-opacity)) 0%, var(--bg) 100%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-hover);
+      margin-bottom: 12px;
+    }
+    .hero h1 { font-size: clamp(2.1rem, 4.8vw, 3.4rem); font-weight: 900; max-width: 820px; }
+    .hero h1 .highlight { color: var(--primary); display: block; }
+    .hero-desc { font-size: 1.08rem; color: var(--muted); max-width: 680px; margin: 16px 0 24px; }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .proof-item {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .proof-val { font-size: 1.35rem; font-weight: 900; color: var(--primary); }
+    .proof-lbl { font-size: 0.82rem; color: var(--muted); }
+
+    /* Showcase Switcher */
+    .switcher-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .switcher-tab {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .switcher-tab.is-active {
+      background: var(--primary);
+      color: #0B1120;
+      border-color: var(--primary);
+    }
+    .showcase-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+    }
+    @media (max-width: 820px) { .showcase-stage { grid-template-columns: 1fr; } }
+    .showcase-frame {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #090d16;
+      aspect-ratio: 16 / 10;
+    }
+    .showcase-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Promo Carousel */
+    .promo-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 28px;
+    }
+    .promo-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #0B1120;
+      font-weight: 900;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .promo-controls { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+
+    /* Gallery & Sliders */
+    .gallery-img { width: 100%; height: 210px; object-fit: cover; border-radius: calc(var(--radius) - 2px); margin-bottom: 12px; }
+    .pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--accent-hover);
+      margin-bottom: 8px;
+    }
+
+    /* Pricing */
+    .price-amount { font-size: 2rem; font-weight: 900; color: var(--primary); margin: 8px 0 12px; }
+    .feature-list { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 8px; font-size: 0.92rem; color: var(--muted); }
+    .feature-list li::before { content: "✓ "; color: var(--accent-hover); font-weight: 900; }
+
+    /* FAQ */
+    details.faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 10px;
+    }
+    details.faq-item summary { font-weight: 800; cursor: pointer; list-style: none; }
+    details.faq-item p { margin: 10px 0 0; color: var(--muted); }
+
+    /* Forms */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .status-note { margin-top: 10px; font-size: 0.88rem; color: var(--accent-hover); min-height: 1.2em; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0 56px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+    .footer-tagline { color: var(--text); font-weight: 700; margin-top: 8px; }
+  </style>
+</head>
+<body data-button-style="solid">
+  <div id="announcement-bar" class="announcement-bar" hidden></div>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand-link" href="#top">
+        <img id="brand-logo" class="brand-logo" alt="Logo" hidden />
+        <span id="brand-mono" class="brand-mono">KW</span>
+        <span id="brand-name">Krueger Web Services</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#showcase">Layouts</a>
+        <a href="#services">Services</a>
+        <a id="nav-gallery-link" href="#gallery">Gallery</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#reviews">Reviews</a>
+        <a id="nav-faq-link" href="#faq">FAQ</a>
+        <a id="nav-gift-link" href="#gift-certificates" hidden>Gift Cards</a>
+        <a id="nav-pay-link" href="#payments" hidden>Pay Online</a>
+      </nav>
+      <div class="nav-actions">
+        <a id="nav-booking-btn" class="btn btn-secondary" href="#" target="_blank" rel="noopener" hidden>Book Now</a>
+        <a id="nav-estimate-btn" class="btn btn-primary" href="#estimate">Free Estimate</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div id="hero-bg" class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span id="hero-eyebrow" class="hero-eyebrow">Custom Websites &amp; Master Admin Sync</span>
+        <h1>
+          <span id="hero-white">Quality Service.</span>
+          <span id="hero-yellow" class="highlight">Done Right First Time.</span>
+        </h1>
+        <p id="hero-desc" class="hero-desc">
+          Dependable residential and commercial websites backed by a single Firestore Master Admin Portal—no hardcoded locks.
+        </p>
+        <div class="hero-ctas">
+          <a id="hero-cta-primary" class="btn btn-primary" href="#estimate">Request Free Estimate</a>
+          <a id="hero-cta-secondary" class="btn btn-secondary" href="#showcase">Explore Layouts</a>
+          <a id="hero-booking-btn" class="btn btn-secondary" href="#" target="_blank" rel="noopener" hidden>Book Now</a>
+        </div>
+        <div id="hero-proof" class="proof-grid"></div>
+      </div>
+    </section>
+
+    <!-- Showcase / Hero Switcher (showcaseSlides) -->
+    <section id="showcase">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="templates-heading">Start with a proven layout. Built around your trade.</h2>
+          <p id="templates-sub">Starting layouts customized to your trade—every color, logo, section, and toggle is driven by Firestore.</p>
+        </div>
+        <div id="switcher-tabs" class="switcher-tabs" role="tablist"></div>
+        <div id="showcase-stage" class="showcase-stage card"></div>
+        <div id="featured-demos-wrap" style="margin-top: 18px; color: var(--muted); font-size: 0.9rem;"></div>
+      </div>
+    </section>
+
+    <!-- Rotating Promo Slides (features.rotatingPromo) -->
+    <section id="promo-section" hidden>
+      <div class="container">
+        <div id="promo-stage" class="promo-card"></div>
+        <div id="promo-controls" class="promo-controls" hidden>
+          <button type="button" id="promo-prev" class="btn btn-secondary">← Prev</button>
+          <button type="button" id="promo-next" class="btn btn-secondary">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services (hero.sections.services) -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Services &amp; Capabilities</h2>
+          <p>Managed directly from the Services &amp; Reviews tab in the Master Admin Portal.</p>
+        </div>
+        <div id="services-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- Photo Sliders (features.photoGallery) -->
+    <section id="photo-sliders-section" hidden>
+      <div class="container">
+        <div class="section-head">
+          <h2>Photo Sliders</h2>
+          <p>Before/after and project highlights synced from Photo Sliders.</p>
+        </div>
+        <div id="photo-sliders-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- Gallery (features.photoGallery & hero.sections.featuredProjects) -->
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <h2>Project Gallery</h2>
+          <p>Recent builds and sample projects from Firestore.</p>
+        </div>
+        <div id="gallery-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- Pricing & Add-ons (pricing) -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="pricing-heading">Transparent Website Packages</h2>
+          <p id="pricing-sub">Flat-rate builds with optional add-ons.</p>
+        </div>
+        <div id="pricing-grid" class="grid-3"></div>
+        <p id="pricing-note" style="color: var(--muted); font-size: 0.88rem; margin-top: 14px;"></p>
+        <div style="margin-top: 32px;">
+          <h3 id="addons-heading">Flat-fee add-ons</h3>
+          <p id="addons-sub" style="color: var(--muted); margin-bottom: 16px;"></p>
+          <div id="addons-grid" class="grid-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process (process & steps) -->
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="process-heading">How Launch Works</h2>
+          <p id="process-sub">From template clone to live Firestore sync.</p>
+        </div>
+        <div id="steps-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- Reviews (features.reviewsSection & hero.sections.reviews) -->
+    <section id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <h2>Client &amp; Customer Reviews</h2>
+          <p>Synced from Google Reviews in the Master Admin Portal.</p>
+        </div>
+        <div id="reviews-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- Gift Certificates (monetization.enableGiftCertificates / features.giftCertificates) -->
+    <section id="gift-certificates" hidden>
+      <div class="container">
+        <div class="card" id="gc-card" style="background-size: cover; background-position: center;">
+          <span class="pill">Digital Gift Certificates</span>
+          <h2 id="gc-heading">Gift Certificates</h2>
+          <p id="gc-copy" style="color: var(--muted); max-width: 640px;"></p>
+          <div id="gc-links" class="hero-ctas" style="margin-top: 16px; margin-bottom: 0;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Payments (monetization.enablePayments / features.stripePayments) -->
+    <section id="payments" hidden>
+      <div class="container">
+        <div class="card">
+          <span class="pill">Online Billing</span>
+          <h2 id="pay-heading">Pay Your Invoice Online</h2>
+          <p id="pay-note" style="color: var(--muted); max-width: 640px;"></p>
+          <div id="pay-links" class="hero-ctas" style="margin-top: 16px; margin-bottom: 0;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ (hero.sections.faqLink) -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Frequently Asked Questions</h2>
+          <p>Answers synced from FAQ Manager.</p>
+        </div>
+        <div id="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- Estimate Form (features.estimateForm) -->
+    <section id="estimate">
+      <div class="container">
+        <div class="card">
+          <span class="pill" id="text-photo-label">Request a Quote</span>
+          <h2>Get Started</h2>
+          <p id="text-photo-note" style="color: var(--muted); margin-bottom: 18px;"></p>
+          <form id="estimate-form">
+            <div class="form-grid">
+              <input class="input" type="text" name="name" placeholder="Your Name" required />
+              <input class="input" type="tel" name="phone" placeholder="Phone Number" required />
+              <input class="input" type="email" name="email" placeholder="Email Address" />
+              <input class="input" type="text" name="project" placeholder="Project / Trade Notes" />
+            </div>
+            <div class="hero-ctas" style="margin-top: 14px; margin-bottom: 0;">
+              <button type="submit" class="btn btn-primary">Send Request</button>
+            </div>
+            <div id="estimate-status" class="status-note"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong id="footer-biz" style="color: var(--text); font-size: 1rem;">Krueger Web Services</strong>
+        <div id="footer-tagline" class="footer-tagline"></div>
+        <div id="footer-areas" style="margin-top: 6px;"></div>
+      </div>
+      <div>
+        <div id="footer-phone"></div>
+        <div id="footer-email"></div>
+        <div id="footer-address"></div>
+      </div>
+      <div id="footer-links" style="display: flex; flex-direction: column; gap: 6px;"></div>
+      <div id="footer-doc-debug" style="grid-column: 1 / -1; font-size: 0.75rem; opacity: 0.7;" hidden></div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    // Configure per template clone (or pass ?site=slug / ?main=1 in URL for testing)
+    const SITE_CONFIG = {
+      firebaseConfig: {
+        apiKey: "AIzaSyBBFi6XGAsdENyNGzHlIAjxlcqwGA9f0Cc",
+        authDomain: "kpwebsite-83a6b.firebaseapp.com",
+        projectId: "kpwebsite-83a6b",
+        storageBucket: "kpwebsite-83a6b.firebasestorage.app",
+        messagingSenderId: "489955386353",
+        appId: "1:489955386353:web:57ff0a92fb9dc3bd189a50",
+        measurementId: "G-PV7PNYLMB4"
+      },
+      siteId: "krueger-web", // e.g. "krueger-web", "test-plumbing", "studio-glow"
+      useMainSiteDoc: false   // true for content/mainSite (Krueger Painting)
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const overrideSite = (params.get("site") || "").trim().toLowerCase();
+    const useMainSite = params.get("main") === "1" || (SITE_CONFIG.useMainSiteDoc && !overrideSite);
+    const activeSiteId = overrideSite || SITE_CONFIG.siteId;
+
+    const isSafeUrl = (u) => {
+      const s = String(u || "").trim();
+      if (!s) return false;
+      if (/^(data:|javascript:|vbscript:|blob:)/i.test(s)) return false;
+      return /^(https?:\/\/|\/|\.\/|\.\.\/|mailto:|tel:|sms:|#)/i.test(s) || /^[a-z0-9._-]+\.html/i.test(s);
+    };
+
+    const isSafeHex = (c) => /^#[0-9a-f]{3,8}$/i.test(String(c || "").trim());
+
+    const FONT_MAP = {
+      Inter: "Inter:wght@400;600;700;800;900",
+      Montserrat: "Montserrat:wght@400;600;700;800;900",
+      Poppins: "Poppins:wght@400;600;700;800;900",
+      Oswald: "Oswald:wght@400;600;700",
+      Roboto: "Roboto:wght@400;500;700;900",
+      "DM Sans": "DM+Sans:wght@400;500;700;900"
+    };
+
+    function applyThemeAndBranding(data) {
+      const b = data.branding || {};
+      const t = data.theme || {};
+
+      // Primary color ALWAYS has full override authority (no stub filter!)
+      const primary = isSafeHex(t.primaryColor) ? t.primaryColor
+        : (isSafeHex(b.colorPrimary) ? b.colorPrimary : "#2563EB");
+      const accent = isSafeHex(t.accentColor) ? t.accentColor
+        : (isSafeHex(b.colorAccent) ? b.colorAccent : primary);
+      const accentHover = isSafeHex(t.accentHover) ? t.accentHover : accent;
+      const bg = isSafeHex(t.bgColor) ? t.bgColor
+        : (isSafeHex(b.colorBg) ? b.colorBg : "#0F172A");
+      const card = isSafeHex(t.cardColor) ? t.cardColor : "#1E293B";
+      const text = isSafeHex(t.textColor) ? t.textColor : "#F8FAFC";
+      const muted = isSafeHex(t.mutedColor) ? t.mutedColor : "#94A3B8";
+
+      const root = document.documentElement.style;
+      root.setProperty("--primary", primary);
+      root.setProperty("--accent", accent);
+      root.setProperty("--accent-hover", accentHover);
+      root.setProperty("--bg", bg);
+      root.setProperty("--card", card);
+      root.setProperty("--text", text);
+      root.setProperty("--muted", muted);
+      root.setProperty("--radius", t.buttonRadius || "10px");
+
+      document.body.dataset.buttonStyle = t.buttonStyle === "outline" ? "outline" : "solid";
+
+      const headingFont = t.headingFont || t.fontFamily || "Inter";
+      const bodyFont = t.bodyFont || t.fontFamily || "Inter";
+      const families = Array.from(new Set([headingFont, bodyFont].map((f) => FONT_MAP[f] || FONT_MAP.Inter)));
+      const fontLink = document.getElementById("dynamic-fonts-link");
+      if (fontLink) fontLink.href = `https://fonts.googleapis.com/css2?${families.map((f) => `family=${f}`).join("&")}&display=swap`;
+      root.setProperty("--font-heading", `"${headingFont}", system-ui, sans-serif`);
+      root.setProperty("--font-body", `"${bodyFont}", system-ui, sans-serif`);
+
+      const metaTheme = document.getElementById("meta-theme-color");
+      if (metaTheme) metaTheme.content = primary;
+
+      const bizName = b.bizName || data.bizName || "Krueger Web Services";
+      document.getElementById("brand-name").textContent = bizName;
+      document.getElementById("footer-biz").textContent = bizName;
+      document.getElementById("brand-mono").textContent = bizName.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "KW";
+
+      const logoUrl = isSafeUrl(b.logoUrl || data.logoUrl) ? (b.logoUrl || data.logoUrl) : "";
+      const logoEl = document.getElementById("brand-logo");
+      const monoEl = document.getElementById("brand-mono");
+      if (logoUrl) {
+        logoEl.src = logoUrl;
+        logoEl.hidden = false;
+        monoEl.hidden = true;
+      } else {
+        logoEl.hidden = true;
+        monoEl.hidden = false;
+      }
+
+      const iconUrl = isSafeUrl(b.faviconUrl || data.faviconUrl) ? (b.faviconUrl || data.faviconUrl) : logoUrl;
+      const faviconEl = document.getElementById("dynamic-favicon");
+      if (faviconEl && iconUrl) faviconEl.href = iconUrl;
+
+      // Tagline is NEVER discarded by stub filters
+      const tagline = b.tagline || "";
+      document.getElementById("footer-tagline").textContent = tagline;
+      document.getElementById("hero-eyebrow").textContent = tagline || "Custom Websites & Master Admin Sync";
+
+      const bannerEl = document.getElementById("announcement-bar");
+      const bannerOn = !!(b.bannerActive ?? data.bannerActive);
+      const bannerText = b.bannerText || data.bannerText || "";
+      bannerEl.hidden = !(bannerOn && bannerText);
+      bannerEl.textContent = bannerText;
+
+      const seo = data.seo || {};
+      if (seo.pageTitle) document.title = seo.pageTitle;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (seo.metaDescription) {
+        if (metaDesc) metaDesc.content = seo.metaDescription;
+        else {
+          const m = document.createElement("meta");
+          m.name = "description";
+          m.content = seo.metaDescription;
+          document.head.appendChild(m);
+        }
+      }
+    }
+
+    function renderAll(data) {
+      applyThemeAndBranding(data);
+
+      const f = data.features || {};
+      const mon = data.monetization || {};
+      const h = data.hero || {};
+      const sec = h.sections || {};
+      const b = data.branding || {};
+
+      // Feature flags + section toggles (single source of truth)
+      const promoEnabled = f.rotatingPromo !== false && sec.promoSlider !== false;
+      const galleryEnabled = f.photoGallery !== false;
+      const reviewsEnabled = f.reviewsSection !== false && sec.reviews !== false;
+      const giftEnabled = !!(mon.enableGiftCertificates ?? f.giftCertificates) && sec.giftCertificates !== false;
+      const payEnabled = !!(mon.enablePayments ?? f.stripePayments);
+      const bookingEnabled = !!f.bookingButton && isSafeUrl(data.booking?.url);
+      const estimateEnabled = f.estimateForm !== false;
+      const faqLinkEnabled = sec.faqLink !== false;
+
+      document.getElementById("nav-gallery-link").hidden = !galleryEnabled;
+      document.getElementById("gallery").hidden = !(galleryEnabled && sec.featuredProjects !== false);
+      document.getElementById("photo-sliders-section").hidden = !galleryEnabled;
+      document.getElementById("services").hidden = sec.services === false;
+      document.getElementById("reviews").hidden = !reviewsEnabled;
+      document.getElementById("nav-faq-link").hidden = !faqLinkEnabled;
+      document.getElementById("faq").hidden = !faqLinkEnabled;
+      document.getElementById("nav-gift-link").hidden = !giftEnabled;
+      document.getElementById("gift-certificates").hidden = !giftEnabled;
+      document.getElementById("nav-pay-link").hidden = !payEnabled;
+      document.getElementById("payments").hidden = !payEnabled;
+      document.getElementById("estimate").hidden = !estimateEnabled;
+      document.getElementById("nav-estimate-btn").hidden = !estimateEnabled;
+
+      const bookingLabel = data.booking?.label || "Book Now";
+      const bookingUrl = data.booking?.url || "#";
+      ["nav-booking-btn", "hero-booking-btn"].forEach((id) => {
+        const el = document.getElementById(id);
+        el.hidden = !bookingEnabled;
+        el.textContent = bookingLabel;
+        if (bookingEnabled) el.href = bookingUrl;
+      });
+
+      // Hero
+      document.getElementById("hero-white").textContent = h.heroWhite || data.heroWhite || "Quality Service.";
+      document.getElementById("hero-yellow").textContent = h.heroYellow || data.heroYellow || "Done Right First Time.";
+      document.getElementById("hero-desc").textContent = h.heroDesc || data.heroDesc || "";
+
+      const cta1 = document.getElementById("hero-cta-primary");
+      cta1.textContent = h.primaryCtaLabel || "Request Free Estimate";
+      if (isSafeUrl(h.primaryCtaHref)) cta1.href = h.primaryCtaHref;
+
+      const cta2 = document.getElementById("hero-cta-secondary");
+      cta2.textContent = h.secondaryCtaLabel || "Explore Layouts";
+      if (isSafeUrl(h.secondaryCtaHref)) cta2.href = h.secondaryCtaHref;
+
+      const heroBgUrl = h.heroBg || data.heroBg || "";
+      if (isSafeUrl(heroBgUrl)) document.getElementById("hero-bg").style.backgroundImage = `url("${heroBgUrl}")`;
+      document.documentElement.style.setProperty("--hero-opacity", ((Number(h.heroOpacity ?? data.heroOpacity ?? 80)) / 100).toFixed(2));
+
+      const proof = Array.isArray(h.proof) ? h.proof : [];
+      document.getElementById("hero-proof").innerHTML = proof.map((p) => `
+        <div class="proof-item"><div class="proof-val">${p.value || ""}</div><div class="proof-lbl">${p.label || ""}</div></div>
+      `).join("");
+
+      // Showcase Slides
+      const slides = Array.isArray(data.showcaseSlides) ? data.showcaseSlides : [];
+      const tabsEl = document.getElementById("switcher-tabs");
+      const stageEl = document.getElementById("showcase-stage");
+      const showcaseSec = document.getElementById("showcase");
+      if (slides.length) {
+        showcaseSec.hidden = false;
+        let activeIdx = 0;
+        const drawSlide = () => {
+          tabsEl.innerHTML = slides.map((s, i) => `
+            <button type="button" class="switcher-tab ${i === activeIdx ? "is-active" : ""}" data-idx="${i}">${s.label || `Layout ${i + 1}`}</button>
+          `).join("");
+          const cur = slides[activeIdx] || slides[0];
+          stageEl.innerHTML = `
+            <div class="showcase-frame">${isSafeUrl(cur.screenshotUrl) ? `<img src="${cur.screenshotUrl}" alt="${cur.label || "Preview"}" />` : ""}</div>
+            <div>
+              <span class="pill">${cur.trade || "Template"}</span>
+              <h3>${cur.label || "Live Layout"}</h3>
+              <p style="color: var(--muted);">${cur.description || ""}</p>
+              ${isSafeUrl(cur.demoUrl) ? `<a class="btn btn-primary" href="${cur.demoUrl}" target="_blank" rel="noopener">Open Live Demo ↗</a>` : ""}
+            </div>
+          `;
+          tabsEl.querySelectorAll("button").forEach((btn) => {
+            btn.addEventListener("click", () => { activeIdx = Number(btn.dataset.idx); drawSlide(); });
+          });
+        };
+        drawSlide();
+      } else {
+        showcaseSec.hidden = true;
+      }
+
+      const demos = Array.isArray(data.featuredDemos) ? data.featuredDemos : [];
+      const demosWrap = document.getElementById("featured-demos-wrap");
+      if (demos.length) {
+        demosWrap.innerHTML = `<strong>${data.featuredDemosLabel || "Featured live demos:"}</strong> ` + demos.map((d) =>
+          isSafeUrl(d.url) ? `<a href="${d.url}" target="_blank" rel="noopener" style="margin-left:10px;text-decoration:underline;">${d.title}</a>` : ""
+        ).join("");
+      } else {
+        demosWrap.innerHTML = "";
+      }
+
+      const ts = data.templatesSection || {};
+      if (ts.heading) document.getElementById("templates-heading").textContent = ts.heading;
+      if (ts.sub) document.getElementById("templates-sub").textContent = ts.sub;
+
+      // Promo Slides
+      const promos = (Array.isArray(data.promoSlides) ? data.promoSlides : []).filter((s) => s.active !== false);
+      const promoSec = document.getElementById("promo-section");
+      if (promoEnabled && promos.length) {
+        promoSec.hidden = false;
+        let pIdx = 0;
+        const drawPromo = () => {
+          const cur = promos[pIdx] || promos[0];
+          document.getElementById("promo-stage").innerHTML = `
+            ${cur.badge ? `<span class="promo-badge">${cur.badge}</span>` : ""}
+            <h3>${cur.headline || ""}</h3>
+            <p style="color: var(--muted); max-width: 640px;">${cur.subtext || ""}</p>
+            ${cur.ctaLabel && isSafeUrl(cur.ctaHref) ? `<a class="btn btn-primary" href="${cur.ctaHref}" style="margin-top: 12px;">${cur.ctaLabel}</a>` : ""}
+          `;
+        };
+        drawPromo();
+        const ctrl = document.getElementById("promo-controls");
+        ctrl.hidden = promos.length < 2;
+        document.getElementById("promo-prev").onclick = () => { pIdx = (pIdx - 1 + promos.length) % promos.length; drawPromo(); };
+        document.getElementById("promo-next").onclick = () => { pIdx = (pIdx + 1) % promos.length; drawPromo(); };
+      } else {
+        promoSec.hidden = true;
+      }
+
+      // Services
+      const services = (Array.isArray(data.services) ? data.services : []).filter((s) => s.active !== false);
+      document.getElementById("services-grid").innerHTML = services.map((s) => `
+        <article class="card">
+          <div style="font-size: 1.5rem; margin-bottom: 8px;">${s.icon || "•"}</div>
+          <h3>${s.title || ""}</h3>
+          <p style="color: var(--muted); margin: 0;">${s.description || ""}</p>
+        </article>
+      `).join("");
+
+      // Photo Sliders
+      const sliders = (Array.isArray(data.photoSliders) ? data.photoSliders : []).filter((s) => s.active !== false && isSafeUrl(s.imageUrl));
+      document.getElementById("photo-sliders-section").hidden = !(galleryEnabled && sliders.length);
+      document.getElementById("photo-sliders-grid").innerHTML = sliders.map((s) => `
+        <article class="card">
+          <img class="gallery-img" src="${s.imageUrl}" alt="${s.title || "Slider"}" />
+          <h3>${s.title || ""}</h3>
+          <p style="color: var(--muted); margin: 0;">${s.caption || ""}</p>
+        </article>
+      `).join("");
+
+      // Gallery
+      const gallery = (Array.isArray(data.gallery) ? data.gallery : []).filter((g) => g.active !== false && isSafeUrl(g.imageUrl));
+      document.getElementById("gallery-grid").innerHTML = gallery.map((g) => `
+        <article class="card">
+          <img class="gallery-img" src="${g.imageUrl}" alt="${g.title || "Project"}" />
+          ${g.category ? `<span class="pill">${g.category}</span>` : ""}
+          <h3>${g.title || ""}</h3>
+        </article>
+      `).join("");
+
+      // Pricing & Add-ons
+      const pr = data.pricing || {};
+      if (pr.heading) document.getElementById("pricing-heading").textContent = pr.heading;
+      if (pr.sub) document.getElementById("pricing-sub").textContent = pr.sub;
+      document.getElementById("pricing-note").textContent = pr.note || "";
+      if (pr.addonsHeading) document.getElementById("addons-heading").textContent = pr.addonsHeading;
+      if (pr.addonsSub) document.getElementById("addons-sub").textContent = pr.addonsSub;
+
+      const tiers = Array.isArray(pr.tiers) ? pr.tiers : [];
+      document.getElementById("pricing-grid").innerHTML = tiers.map((tier) => `
+        <article class="card">
+          <h3>${tier.name || "Package"}</h3>
+          <div class="price-amount">${tier.price || ""}</div>
+          <p style="color: var(--muted);">${tier.desc || ""}</p>
+          ${Array.isArray(tier.features) ? `<ul class="feature-list">${tier.features.map((ft) => `<li>${ft}</li>`).join("")}</ul>` : ""}
+          <a class="btn btn-primary" href="#estimate">${tier.cta || "Get Started"}</a>
+        </article>
+      `).join("");
+
+      const addons = Array.isArray(pr.addons) ? pr.addons : [];
+      document.getElementById("addons-grid").innerHTML = addons.map((ad) => `
+        <article class="card">
+          <h3>${ad.name || ""}</h3>
+          <div class="price-amount" style="font-size: 1.4rem;">${ad.price || ""}</div>
+          <p style="color: var(--muted); margin: 0;">${ad.desc || ""}</p>
+        </article>
+      `).join("");
+
+      // Process & Steps
+      const proc = data.process || {};
+      if (proc.heading) document.getElementById("process-heading").textContent = proc.heading;
+      if (proc.sub) document.getElementById("process-sub").textContent = proc.sub;
+      const steps = Array.isArray(data.steps) ? data.steps : [];
+      document.getElementById("steps-grid").innerHTML = steps.map((st, idx) => `
+        <article class="card">
+          <span class="pill">${st.meta || `Step ${idx + 1}`}</span>
+          <h3>${st.title || ""}</h3>
+          <p style="color: var(--muted); margin: 0;">${st.desc || ""}</p>
+        </article>
+      `).join("");
+
+      // Reviews
+      const reviews = (Array.isArray(data.reviews) ? data.reviews : []).filter((r) => r.active !== false);
+      document.getElementById("reviews-grid").innerHTML = reviews.map((r) => `
+        <article class="card">
+          <div style="color: var(--primary); font-weight: 900; margin-bottom: 6px;">${"★".repeat(Number(r.rating) || 5)}</div>
+          <p style="margin: 0 0 10px;">“${r.quote || ""}”</p>
+          <strong style="color: var(--muted);">— ${r.author || "Customer"}</strong>
+        </article>
+      `).join("");
+
+      // Gift Certificates
+      if (giftEnabled) {
+        document.getElementById("gc-heading").textContent = mon.giftCertHeading || "Gift Certificates";
+        document.getElementById("gc-copy").textContent = mon.giftCertCopy || "";
+        const gcBg = h.giftCertHeroBg || data.giftCertHeroBg || "";
+        if (isSafeUrl(gcBg)) document.getElementById("gc-card").style.backgroundImage = `linear-gradient(rgba(15,23,42,0.85), rgba(15,23,42,0.92)), url("${gcBg}")`;
+        const urls = String(mon.giftCertStripeUrls || "").split("\n").map((s) => s.trim()).filter(isSafeUrl);
+        document.getElementById("gc-links").innerHTML = urls.map((u, i) => `<a class="btn btn-primary" href="${u}" target="_blank" rel="noopener">Gift Option ${i + 1} ↗</a>`).join("");
+      }
+
+      // Payments
+      if (payEnabled) {
+        document.getElementById("pay-heading").textContent = mon.paymentsHeading || "Pay Your Invoice Online";
+        document.getElementById("pay-note").textContent = mon.paymentsNote || "";
+        const payUrls = String(mon.paymentsStripeUrl || "").split("\n").map((s) => s.trim()).filter(isSafeUrl);
+        document.getElementById("pay-links").innerHTML = payUrls.map((u, i) => `<a class="btn btn-primary" href="${u}" target="_blank" rel="noopener">Pay Online ${payUrls.length > 1 ? i + 1 : ""} ↗</a>`).join("");
+      }
+
+      // FAQs
+      const faqs = (Array.isArray(data.faqs) ? data.faqs : []).filter((q) => q.active !== false);
+      document.getElementById("faq-list").innerHTML = faqs.map((q) => `
+        <details class="faq-item">
+          <summary>${q.question || ""}</summary>
+          <p>${q.answer || ""}</p>
+        </details>
+      `).join("");
+
+      // Estimate callout
+      document.getElementById("text-photo-label").textContent = h.textPhotoLabel || "Request a Quote";
+      document.getElementById("text-photo-note").textContent = h.textPhotoNote || "";
+
+      // Footer contact
+      document.getElementById("footer-areas").textContent = b.serviceAreas || "";
+      document.getElementById("footer-phone").innerHTML = b.phone ? `<a href="tel:${b.phone.replace(/[^+\d]/g, "")}">${b.phone}</a>` : "";
+      document.getElementById("footer-email").innerHTML = b.email ? `<a href="mailto:${b.email}">${b.email}</a>` : "";
+      document.getElementById("footer-address").textContent = b.address || "";
+      const footerLinks = [
+        b.facebookUrl && isSafeUrl(b.facebookUrl) ? `<a href="${b.facebookUrl}" target="_blank" rel="noopener">Facebook</a>` : "",
+        b.instagramUrl && isSafeUrl(b.instagramUrl) ? `<a href="${b.instagramUrl}" target="_blank" rel="noopener">Instagram</a>` : "",
+        b.googleReviewUrl && isSafeUrl(b.googleReviewUrl) ? `<a href="${b.googleReviewUrl}" target="_blank" rel="noopener">Google Reviews</a>` : ""
+      ].filter(Boolean);
+      document.getElementById("footer-links").innerHTML = footerLinks.join("");
+    }
+
+    // Formspree / local fallback
+    document.getElementById("estimate-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("estimate-status").textContent = "Request captured. Connect your Formspree endpoint in this template for email delivery.";
+      e.target.reset();
+    });
+
+    async function loadFromFirestore() {
+      try {
+        const app = initializeApp(SITE_CONFIG.firebaseConfig);
+        const db = getFirestore(app);
+        const ref = useMainSite ? doc(db, "content", "mainSite") : doc(db, "sites", activeSiteId);
+        if (params.get("debug") === "1") {
+          const dbg = document.getElementById("footer-doc-debug");
+          if (dbg) {
+            dbg.hidden = false;
+            dbg.textContent = `Firestore source: ${ref.path}`;
+          }
+        }
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          renderAll(snap.data() || {});
+          return;
+        }
+      } catch (err) {
+        console.warn("Firestore load fallback:", err?.message || err);
+      }
+      renderAll({
+        branding: { bizName: "Krueger Web Services", tagline: "Custom Websites & Master Admin Sync" },
+        hero: { proof: [{ value: "100%", label: "Portal-driven fields" }, { value: "0", label: "Hardcoded stub locks" }] }
+      });
+    }
+
+    loadFromFirestore();
+  </script>
+</body>
+</html>
