@@ -576,7 +576,7 @@
         appId: "1:489955386353:web:57ff0a92fb9dc3bd189a50",
         measurementId: "G-PV7PNYLMB4"
       },
-      siteId: "krueger-web", // e.g. "krueger-web", "test-plumbing", "studio-glow"
+      siteId: "web-services", // e.g. "web-services", "krueger-web", "test-plumbing", "studio-glow"
       useMainSiteDoc: false   // true for content/mainSite (Krueger Painting)
     };
 
@@ -955,24 +955,36 @@
     });
 
     async function loadFromFirestore() {
+      const dbg = params.get("debug") === "1" ? document.getElementById("footer-doc-debug") : null;
+      let sourceLabel = `Firestore source: ${useMainSite ? "content/mainSite" : `sites/${activeSiteId}`}`;
+      if (dbg) {
+        dbg.hidden = false;
+        dbg.textContent = sourceLabel;
+      }
       try {
         const app = initializeApp(SITE_CONFIG.firebaseConfig);
         const db = getFirestore(app);
         const ref = useMainSite ? doc(db, "content", "mainSite") : doc(db, "sites", activeSiteId);
-        if (params.get("debug") === "1") {
-          const dbg = document.getElementById("footer-doc-debug");
-          if (dbg) {
-            dbg.hidden = false;
-            dbg.textContent = `Firestore source: ${ref.path}`;
-          }
+        sourceLabel = `Firestore source: ${ref.path}`;
+        if (dbg) {
+          dbg.hidden = false;
+          dbg.textContent = sourceLabel;
         }
         const snap = await getDoc(ref);
         if (snap.exists()) {
           renderAll(snap.data() || {});
           return;
         }
+        if (dbg) {
+          dbg.textContent = `${sourceLabel} (doc missing)`;
+        }
       } catch (err) {
-        console.warn("Firestore load fallback:", err?.message || err);
+        const errMsg = err?.message || String(err);
+        console.warn("Firestore load fallback:", errMsg);
+        if (dbg) {
+          dbg.hidden = false;
+          dbg.textContent = `${sourceLabel} — ${errMsg}`;
+        }
       }
       renderAll({
         branding: { bizName: "Krueger Web Services", tagline: "Custom Websites & Master Admin Sync" },
