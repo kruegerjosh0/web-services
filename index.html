@@ -27,6 +27,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
@@ -79,11 +80,11 @@
       letter-spacing: -0.01em;
     }
     .brand-logo {
-      width: 38px;
       height: 38px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--primary);
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      flex-shrink: 0;
     }
     .brand-mono {
       width: 38px;
@@ -345,7 +346,7 @@
   <header class="site-header">
     <div class="nav-inner">
       <a class="brand-link" href="#top">
-        <img id="brand-logo" class="brand-logo" alt="Logo" hidden />
+        <img id="brand-logo" class="brand-logo" alt="" style="display: none;" hidden />
         <span id="brand-mono" class="brand-mono">KW</span>
         <span id="brand-name">Krueger Web Services</span>
       </a>
@@ -592,6 +593,14 @@
       return /^(https?:\/\/|\/|\.\/|\.\.\/|mailto:|tel:|sms:|#)/i.test(s) || /^[a-z0-9._-]+\.html/i.test(s);
     };
 
+    const isSafeImageUrl = (u) => {
+      const s = String(u || "").trim();
+      if (!s) return false;
+      if (/^data:image\/(png|jpe?g|webp|gif|ico|avif);base64,[a-z0-9+/=\s]+$/i.test(s)) return true;
+      if (/^(data:|javascript:|vbscript:|blob:)/i.test(s)) return false;
+      return /^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(s) || /^[a-z0-9._/-]+\.(png|jpe?g|webp|svg|gif|ico|avif)(\?[^\s"']*)?$/i.test(s);
+    };
+
     const isSafeHex = (c) => /^#[0-9a-f]{3,8}$/i.test(String(c || "").trim());
 
     const FONT_MAP = {
@@ -645,21 +654,62 @@
       const bizName = b.bizName || data.bizName || "Krueger Web Services";
       document.getElementById("brand-name").textContent = bizName;
       document.getElementById("footer-biz").textContent = bizName;
-      document.getElementById("brand-mono").textContent = bizName.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "KW";
 
-      const logoUrl = isSafeUrl(b.logoUrl || data.logoUrl) ? (b.logoUrl || data.logoUrl) : "";
       const logoEl = document.getElementById("brand-logo");
       const monoEl = document.getElementById("brand-mono");
-      if (logoUrl) {
-        logoEl.src = logoUrl;
+      monoEl.textContent = bizName.trim().split(/\s+/).filter(Boolean).map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "KW";
+
+      const rawLogoUrl = String(b.logoUrl || data.logoUrl || "").trim();
+      const logoUrl = isSafeImageUrl(rawLogoUrl) ? rawLogoUrl : "";
+
+      const showLogoOnly = () => {
+        logoEl.alt = `${bizName} logo`;
         logoEl.hidden = false;
+        logoEl.style.display = "block";
         monoEl.hidden = true;
-      } else {
+        monoEl.style.display = "none";
+      };
+
+      const showMonoOnly = () => {
+        logoEl.onload = null;
+        logoEl.onerror = null;
+        logoEl.removeAttribute("src");
+        logoEl.alt = "";
         logoEl.hidden = true;
+        logoEl.style.display = "none";
         monoEl.hidden = false;
+        monoEl.style.display = "inline-flex";
+      };
+
+      if (logoUrl) {
+        logoEl.onload = null;
+        logoEl.onerror = null;
+        logoEl.alt = "";
+        logoEl.hidden = true;
+        logoEl.style.display = "none";
+        monoEl.hidden = false;
+        monoEl.style.display = "inline-flex";
+
+        logoEl.onload = () => {
+          if (logoEl.naturalWidth > 0) {
+            showLogoOnly();
+          } else {
+            showMonoOnly();
+          }
+        };
+        logoEl.onerror = () => {
+          showMonoOnly();
+        };
+        logoEl.src = logoUrl;
+        if (logoEl.complete && logoEl.naturalWidth > 0) {
+          showLogoOnly();
+        }
+      } else {
+        showMonoOnly();
       }
 
-      const iconUrl = isSafeUrl(b.faviconUrl || data.faviconUrl) ? (b.faviconUrl || data.faviconUrl) : logoUrl;
+      const rawFaviconUrl = String(b.faviconUrl || data.faviconUrl || "").trim();
+      const iconUrl = isSafeImageUrl(rawFaviconUrl) ? rawFaviconUrl : logoUrl;
       const faviconEl = document.getElementById("dynamic-favicon");
       if (faviconEl && iconUrl) faviconEl.href = iconUrl;
 
