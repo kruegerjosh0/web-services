@@ -254,24 +254,25 @@ export function renderTradeHeroCompanion(preset, phoneText) {
   const cleanPhone = esc(phoneText || "(262) 555-0194");
 
   if (preset.heroArch === "sticky-dispatch" || preset.heroArch === "dispatch-banner") {
-    const items = preset.industryModule?.items?.slice(0, 3) || [];
+    const items = preset.industryModule?.items || [];
     return `
       <div class="hero-companion hero-companion-dispatch">
         <div class="companion-head">
           <span class="companion-dot"></span>
-          <span>${esc(preset.dispatchBar?.badge || "PRIORITY REQUEST")}</span>
+          <span>${esc(preset.dispatchBar?.badge || "PRIORITY DISPATCH")}</span>
         </div>
-        <h3>Need a tech today?</h3>
-        <p>Select your issue below for immediate routing or call <strong>${cleanPhone}</strong>.</p>
-        <div class="companion-quick-list">
-          ${items.map((it) => `
-            <button type="button" class="companion-quick-btn" data-prefill-note="${esc(it.note || it.label)}">
-              <span class="companion-btn-label">${renderIcon(it.icon, "bolt")}<span>${esc(it.label)}</span></span>
-              <span class="companion-eta">${esc(it.eta || "Fast ETA")}</span>
-            </button>
-          `).join("")}
-        </div>
-        <a class="btn btn-primary" href="#estimate" style="width:100%;margin-top:12px;">Schedule Priority Visit →</a>
+        <h3>Book a Plumber Today</h3>
+        <p>Fast callback or dispatch — or call <strong>${cleanPhone}</strong>.</p>
+        <form class="hero-inline-form" onsubmit="event.preventDefault(); const st=this.querySelector('.hero-form-status'); if(st){st.textContent='Request received — dispatch will call within 15 minutes.';} this.reset();">
+          <input class="input" type="text" name="name" placeholder="Your full name" required />
+          <input class="input" type="tel" name="phone" placeholder="(262) 555-0199" required />
+          <select class="input" name="issue">
+            ${items.map((it) => `<option value="${esc(it.label)}">${esc(it.label)}${it.eta ? ` (${esc(it.eta)})` : ""}</option>`).join("")}
+            <option value="General Plumbing Estimate">General Plumbing Estimate</option>
+          </select>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Request Dispatch →</button>
+          <div class="hero-form-status" role="status" aria-live="polite"></div>
+        </form>
       </div>
     `;
   }
@@ -395,7 +396,24 @@ export function renderIndustryModule(preset, sectionEl, onPrefillQuote) {
   let innerHtml = "";
 
   if (mod.type === "emergency-picker") {
+    const processStrip = preset.slug === "plumbing" ? `
+      <div class="plumb-process-strip">
+        <div class="plumb-process-step">
+          <span class="plumb-step-num">01</span>
+          <div><strong>Call or Request Online</strong><p>Same-day local routing with live ETA updates.</p></div>
+        </div>
+        <div class="plumb-process-step">
+          <span class="plumb-step-num">02</span>
+          <div><strong>Upfront Flat-Rate Quote</strong><p>Exact written price before any wrench turns.</p></div>
+        </div>
+        <div class="plumb-process-step">
+          <span class="plumb-step-num">03</span>
+          <div><strong>Fixed Same-Day &amp; Spotless</strong><p>Shoe covers, drop cloths, and 2-year warranty.</p></div>
+        </div>
+      </div>
+    ` : "";
     innerHtml = `
+      ${processStrip}
       <div class="emergency-picker-grid">
         ${(mod.items || []).map((it) => `
           <button type="button" class="emergency-card" data-prefill-note="${esc(it.note || it.label)}">
@@ -423,7 +441,50 @@ export function renderIndustryModule(preset, sectionEl, onPrefillQuote) {
       </div>
     `;
   } else if (mod.type === "before-after-strip") {
+    const roofExtras = preset.slug === "roofing" ? `
+      <div class="roof-float-card">
+        <div class="roof-float-copy">
+          <span class="roof-float-kicker">FREE 24-HR TURNAROUND</span>
+          <h3>Drone Storm Inspection &amp; Photo Report</h3>
+          <p>We document hail hits, lifted shingles, and flashing wear before your adjuster arrives.</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-prefill-note="Schedule free drone roof inspection & photo report">Schedule Free Inspection →</button>
+      </div>
+      <div class="shingle-compare-wrap">
+        <table class="shingle-compare-table">
+          <thead>
+            <tr>
+              <th>Roofing System</th>
+              <th>Wind Rating</th>
+              <th>Warranty</th>
+              <th>Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Architectural Shingle</strong></td>
+              <td>130 MPH</td>
+              <td>30-Yr Limited</td>
+              <td>Best overall value</td>
+            </tr>
+            <tr class="is-recommended">
+              <td><strong>Class 4 Impact Shingle</strong> <span class="tier-rec-tag">Popular</span></td>
+              <td>140 MPH</td>
+              <td>50-Yr Lifetime</td>
+              <td>Hail resistance &amp; insurance savings</td>
+            </tr>
+            <tr>
+              <td><strong>Standing Seam Metal</strong></td>
+              <td>160+ MPH</td>
+              <td>50-Yr Finish</td>
+              <td>Decades of low-maintenance protection</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    ` : "";
     innerHtml = `
+      ${roofExtras}
       <div class="ba-strip-grid">
         ${(mod.pairs || []).map((p) => `
           <article class="ba-card">
@@ -546,9 +607,10 @@ export function renderServicesByArchitecture(preset, servicesList, gridEl, onPre
   gridEl.dataset.arch = arch;
   gridEl.className = `services-arch services-arch--${arch}`;
 
-  // 1. Tabbed Service Menu (HVAC, Salon)
+  // 1. Tabbed Service Menu (Salon 2-column pricing sheet)
   if (arch === "tabbed-menu" && Array.isArray(preset.serviceTabs) && preset.serviceTabs.length > 0) {
     let activeTabId = preset.serviceTabs[0].id;
+    const isTwoCol = preset.slug === "salon";
     const drawTabs = () => {
       const current = preset.serviceTabs.find((t) => t.id === activeTabId) || preset.serviceTabs[0];
       gridEl.innerHTML = `
@@ -557,7 +619,7 @@ export function renderServicesByArchitecture(preset, servicesList, gridEl, onPre
             <button type="button" role="tab" class="service-tab-btn ${t.id === activeTabId ? "is-active" : ""}" data-tab-id="${esc(t.id)}">${esc(t.label)}</button>
           `).join("")}
         </div>
-        <div class="service-menu-list">
+        <div class="service-menu-list ${isTwoCol ? "service-menu-list--2col" : ""}">
           ${(current.items || []).map((item) => `
             <article class="service-menu-row">
               <div class="service-menu-info">
@@ -589,18 +651,110 @@ export function renderServicesByArchitecture(preset, servicesList, gridEl, onPre
     return;
   }
 
-  // 2. Tiered Package Matrix (Auto Detailing)
+  // 2. Tiered Package Matrix with Vehicle-Size Toggle (Auto Detailing)
   if (arch === "tiered-matrix" && Array.isArray(preset.detailTiers) && preset.detailTiers.length > 0) {
-    gridEl.innerHTML = preset.detailTiers.map((tier) => `
-      <article class="tier-matrix-card ${tier.popular ? "is-popular" : ""}">
-        ${tier.popular ? `<span class="popular-ribbon">Most Booked</span>` : ""}
-        <div class="tier-matrix-name">${esc(tier.name)}</div>
-        <div class="tier-matrix-price">${esc(tier.price)}</div>
-        <p class="tier-matrix-desc">${esc(tier.desc)}</p>
-        <ul class="feature-list">
-          ${(tier.features || []).map((f) => `<li><span>${esc(f)}</span></li>`).join("")}
-        </ul>
-        <button type="button" class="btn ${tier.popular ? "btn-primary" : "btn-secondary"}" style="width:100%;" data-prefill-note="Package requested: ${esc(tier.name)} (${esc(tier.price)})">Select ${esc(tier.name)} →</button>
+    const sizes = [
+      { id: "sedan", label: "Sedan / Coupe", mult: 1, addon: 0 },
+      { id: "suv", label: "SUV / Crossover", mult: 1.15, addon: 40 },
+      { id: "truck", label: "Truck / 3-Row", mult: 1.3, addon: 80 }
+    ];
+    let activeSizeId = "sedan";
+    const adjustPrice = (rawPrice, sz) => {
+      const m = String(rawPrice || "").match(/(\$)\s*([0-9,]+)(.*)/);
+      if (!m) return rawPrice || "";
+      const base = parseInt(m[2].replace(/,/g, ""), 10);
+      if (!Number.isFinite(base)) return rawPrice;
+      const adjusted = Math.round((base + sz.addon) / 5) * 5;
+      return `${m[1]}${adjusted.toLocaleString()}${m[3]}`;
+    };
+    const drawMatrix = () => {
+      const sz = sizes.find((s) => s.id === activeSizeId) || sizes[0];
+      gridEl.innerHTML = `
+        <div class="vehicle-toggle-bar" role="group" aria-label="Select vehicle size">
+          <span class="vehicle-toggle-lbl">Vehicle Size:</span>
+          <div class="vehicle-toggle-pills">
+            ${sizes.map((s) => `
+              <button type="button" class="vehicle-toggle-btn ${s.id === activeSizeId ? "is-active" : ""}" data-veh-size="${s.id}">${esc(s.label)}</button>
+            `).join("")}
+          </div>
+        </div>
+        <div class="tier-matrix-grid">
+          ${preset.detailTiers.map((tier) => {
+            const displayPrice = adjustPrice(tier.price, sz);
+            return `
+              <article class="tier-matrix-card ${tier.popular ? "is-popular" : ""}">
+                ${tier.popular ? `<span class="popular-ribbon">Most Booked</span>` : ""}
+                <div class="tier-matrix-name">${esc(tier.name)}</div>
+                <div class="tier-matrix-price">${esc(displayPrice)}</div>
+                <p class="tier-matrix-desc">${esc(tier.desc)}</p>
+                <ul class="feature-list">
+                  ${(tier.features || []).map((f) => `<li><span>${esc(f)}</span></li>`).join("")}
+                </ul>
+                <button type="button" class="btn ${tier.popular ? "btn-primary" : "btn-secondary"}" style="width:100%;" data-prefill-note="Package requested: ${esc(tier.name)} for ${esc(sz.label)} (${esc(displayPrice)})">Book ${esc(tier.name)} →</button>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      `;
+      gridEl.querySelectorAll("[data-veh-size]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSizeId = btn.dataset.vehSize;
+          drawMatrix();
+        });
+      });
+      gridEl.querySelectorAll("[data-prefill-note]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (typeof onPrefillQuote === "function") onPrefillQuote(btn.dataset.prefillNote);
+        });
+      });
+    };
+    drawMatrix();
+    return;
+  }
+
+  // 2b. Stacked Flat-Rate Service Rows (Plumbing / HVAC)
+  if (arch === "stacked-rows") {
+    gridEl.innerHTML = servicesList.map((s) => `
+      <article class="service-stacked-row">
+        <div class="service-stacked-left">
+          <span class="service-h-icon">${renderIcon(s.icon, "wrench")}</span>
+          <div>
+            <h3>${esc(s.title || "")}</h3>
+            <p>${esc(s.description || "")}</p>
+          </div>
+        </div>
+        <div class="service-stacked-right">
+          ${s.meta ? `<span class="service-h-meta">${esc(s.meta)}</span>` : `<span class="service-h-meta">Flat-Rate Quote</span>`}
+          <button type="button" class="btn btn-secondary btn-sm" data-prefill-note="Service needed: ${esc(s.title || "")}">Book →</button>
+        </div>
+      </article>
+    `).join("");
+    gridEl.querySelectorAll("[data-prefill-note]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (typeof onPrefillQuote === "function") onPrefillQuote(btn.dataset.prefillNote);
+      });
+    });
+    return;
+  }
+
+  // 2c. Staggered Room / Finish Cards (Painting / Drywall)
+  if (arch === "staggered-rooms") {
+    const swatches = [
+      "linear-gradient(135deg, #334155, #1e293b)",
+      "linear-gradient(135deg, #475569, #292524)",
+      "linear-gradient(135deg, #854d0e, #3f3f46)"
+    ];
+    gridEl.innerHTML = servicesList.map((s, idx) => `
+      <article class="staggered-room-card ${idx % 2 === 1 ? "is-offset" : ""}">
+        <div class="staggered-room-swatch" style="background: ${swatches[idx % swatches.length]};">
+          <span class="staggered-room-icon">${renderIcon(s.icon, "palette")}</span>
+          <span class="staggered-room-tag">${esc(s.tag || `Finish 0${idx + 1}`)}</span>
+        </div>
+        <div class="staggered-room-body">
+          <h3>${esc(s.title || "")}</h3>
+          <p>${esc(s.description || "")}</p>
+          <button type="button" class="btn btn-secondary btn-sm" data-prefill-note="Walkthrough request for: ${esc(s.title || "")}">Estimate Walkthrough →</button>
+        </div>
       </article>
     `).join("");
     gridEl.querySelectorAll("[data-prefill-note]").forEach((btn) => {

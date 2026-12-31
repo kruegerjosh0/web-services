@@ -136,7 +136,7 @@ export const DEMO_TRADE_PRESETS = {
 
     // Distinct Architecture
     heroArch: "sticky-dispatch",
-    serviceArch: "icon-list-2col",
+    serviceArch: "stacked-rows",
     galleryArch: "spec-grid",
     shapeLanguage: "sharp-clean",
     radius: "4px",
@@ -297,7 +297,7 @@ export const DEMO_TRADE_PRESETS = {
     accentColor: "#f59e0b",
 
     heroArch: "full-bleed-banner",
-    serviceArch: "flat-cards-3col",
+    serviceArch: "zigzag-rows",
     galleryArch: "before-after-strip",
     shapeLanguage: "sharp-heavy",
     radius: "0px",
@@ -572,7 +572,7 @@ export const DEMO_TRADE_PRESETS = {
     heroWhite: "Fresh Styles.",
     heroYellow: "Relaxed Appointments.",
     heroDesc: "Lived-in dimensional color, precision haircuts, seamless balayage, and structured builder-gel manicures inside a calm, boutique neighborhood studio.",
-    primaryCtaLabel: "Book an Appointment",
+    primaryCtaLabel: "Book Now",
     secondaryCtaLabel: "Explore Service Menu",
     booking: { label: "Book Online", url: "#estimate" },
     proof: [
@@ -650,7 +650,7 @@ export const DEMO_TRADE_PRESETS = {
     accentColor: "#38bdf8",
 
     heroArch: "split-showcase",
-    serviceArch: "zigzag-rows",
+    serviceArch: "staggered-rooms",
     galleryArch: "asymmetric-bento",
     shapeLanguage: "architectural",
     radius: "6px",
@@ -661,12 +661,12 @@ export const DEMO_TRADE_PRESETS = {
     headingFont: "Manrope",
     bodyFont: "Inter",
     numFont: "Inter",
-    sectionOrder: ["hero", "services", "industryModule", "gallery", "reviews", "faq", "estimate"],
+    sectionOrder: ["hero", "gallery", "services", "industryModule", "reviews", "faq", "estimate"],
 
     heroWhite: "Clean Lines.",
     heroYellow: "Durable Finishes.",
     heroDesc: "Laser-sharp interior repaints, weather-tough exterior siding & trim, and factory-smooth sprayed kitchen cabinets finished on schedule.",
-    primaryCtaLabel: "Request Painting Estimate",
+    primaryCtaLabel: "Estimate Walkthrough",
     secondaryCtaLabel: "View Craft Process",
     proof: [
       { value: "3-Yr", label: "Written Craft Warranty" },
