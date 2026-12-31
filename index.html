@@ -2632,6 +2632,247 @@
       .service-menu-row { flex-direction: column; align-items: flex-start; }
       .service-menu-aside { flex-direction: row; align-items: center; width: 100%; justify-content: space-between; }
     }
+    /* ============================================================
+       5 SELECTABLE CAROUSEL / MULTI-CARD GALLERY STYLES
+       coverflow | two-up | orbit | deck | before-after
+       ============================================================ */
+    .gs-wrap {
+      width: 100%;
+      position: relative;
+    }
+    .gs-track-stage {
+      position: relative;
+      height: 360px;
+      width: 100%;
+      overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .gs-slide {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(360px, 84vw);
+      margin: 0;
+      cursor: pointer;
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, box-shadow 0.3s ease;
+      will-change: transform, opacity;
+    }
+    .gs-slide.is-center {
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
+      border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+    }
+    .gs-track--two-up .gs-slide {
+      width: min(380px, 44vw);
+    }
+    .gs-track--orbit {
+      height: 390px;
+    }
+    .gs-track--orbit .gs-slide {
+      border-radius: 22px;
+      overflow: hidden;
+    }
+
+    /* Controls & Dots */
+    .gs-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .gs-nav-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .gs-nav-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .gs-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .gs-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--border-strong, #64748b);
+      opacity: 0.45;
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.25s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+    .gs-dot.is-active {
+      width: 24px;
+      opacity: 1;
+      background: var(--primary);
+    }
+    .gs-counter {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Stacked Card Deck */
+    .gs-deck-stage {
+      position: relative;
+      height: 360px;
+      max-width: 430px;
+      margin: 0 auto;
+      touch-action: pan-y;
+    }
+    .gs-deck-card {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      cursor: pointer;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22);
+    }
+    .gs-deck-card[data-pos="0"] { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+    .gs-deck-card[data-pos="1"] { transform: translate(16px, 12px) rotate(3deg) scale(0.96); opacity: 0.86; }
+    .gs-deck-card[data-pos="2"] { transform: translate(-14px, 22px) rotate(-3deg) scale(0.92); opacity: 0.65; }
+    .gs-deck-card[data-pos="3"] { transform: translate(0, 30px) scale(0.88); opacity: 0; }
+
+    /* Before / After Split Slider */
+    .gs-wrap--before-after {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .gs-ba-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--card-radius, 12px);
+      overflow: hidden;
+    }
+    .gs-ba-stage {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      background: var(--surface-alt);
+      user-select: none;
+    }
+    .gs-ba-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gs-ba-after {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 26%, var(--surface)), var(--surface-alt));
+    }
+    .gs-ba-before {
+      clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0);
+      background: linear-gradient(135deg, #27272a, #3f3f46);
+    }
+    .gs-ba-layer.has-photo {
+      background-color: #111827;
+    }
+    .gs-ba-fallback {
+      text-align: center;
+      padding: 18px;
+      max-width: 82%;
+    }
+    .gs-ba-fallback strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .gs-ba-fallback span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .gs-ba-fallback-before strong,
+    .gs-ba-fallback-before span {
+      color: #f4f4f5;
+    }
+    .gs-ba-chip {
+      position: absolute;
+      top: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 4px;
+      z-index: 3;
+    }
+    .gs-ba-chip-before {
+      left: 12px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+    }
+    .gs-ba-chip-after {
+      right: 12px;
+      background: var(--primary);
+      color: var(--primary-ink, #0b0d10);
+    }
+    .gs-ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--split, 50%);
+      width: 2px;
+      background: #fff;
+      z-index: 4;
+      pointer-events: none;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.45);
+    }
+    .gs-ba-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: #fff;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    .gs-ba-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 5;
+      margin: 0;
+    }
+
+    @media (max-width: 768px) {
+      .gs-track--two-up .gs-slide {
+        width: 84vw;
+      }
+      .gs-track-stage,
+      .gs-deck-stage {
+        height: 340px;
+      }
+    }
   </style>
 </head>
 <body data-button-style="solid">
@@ -2771,7 +3012,7 @@
             <h2>Preview real industry layouts before you spend a dime.</h2>
             <p>Click any layout to test the full interactive Desktop and Mobile experience.</p>
           </div>
-          <a class="btn btn-secondary" href="#work">View All 10 Trade Demos →</a>
+          <a class="btn btn-secondary" href="#work">View All 7 Trade Demos →</a>
         </div>
         <div id="home-demos-grid" class="browser-grid"></div>
       </div>
@@ -2783,9 +3024,9 @@
     <section id="showcase" data-section-id="showcase" data-default-page="work">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">10 Interactive Trade Demos</span>
+          <span class="eyebrow">8 Distinct Template Layouts</span>
           <h2 id="templates-heading">Start with a proven layout. Tailored around your trade.</h2>
-          <p id="templates-sub">Filter by industry below and launch our live Desktop / Mobile previewer—every color, section, and feature customizes to your brand.</p>
+          <p id="templates-sub">Filter by industry below and launch our live Desktop / Mobile previewer—every color, section, and carousel style customizes to your brand.</p>
         </div>
         <div id="demo-filter-pills" class="filter-pills" role="tablist" aria-label="Filter Demos by Trade Category"></div>
         <div id="showroom-grid" class="browser-grid"></div>
@@ -3043,11 +3284,12 @@
         <div id="footer-demos-col">
           <span class="footer-col-title">Popular Demos</span>
           <div class="footer-nav-list">
-            <a href="?demo=painting">Painting Contractor</a>
-            <a href="?demo=plumbing">Plumbing &amp; Drain</a>
-            <a href="?demo=electrical">Electrical &amp; EV</a>
-            <a href="?demo=detailing">Mobile Auto Detailing</a>
-            <a href="?demo=salon">Salon &amp; Studio</a>
+            <a href="?demo=plumbing">Plumbing — Emergency Dispatch</a>
+            <a href="?demo=roofing">Roofing — Photo Showcase</a>
+            <a href="?demo=painting">Painting — Portfolio &amp; Quote</a>
+            <a href="?demo=handyman">Handyman — Punchlist Grid</a>
+            <a href="?demo=detailing">Auto Detailing — Dark Hero</a>
+            <a href="?demo=salon">Salon / Beauty — Editorial Light</a>
           </div>
         </div>
 
@@ -3076,6 +3318,8 @@
       DEMO_TRADE_PRESETS,
       DEMO_ALIAS_MAP,
       ALL_DEMO_KEYS,
+      ALL_TEMPLATE_KEYS,
+      getShowroomDropdownLabel,
       getTemplatePreset
     } from "./templates.js";
     import {
@@ -3710,7 +3954,7 @@
     // ==========================================
     // HERO INTERACTIVE 3D MOCKUP CONTROLLER
     // ==========================================
-    const HERO_SHOWCASE_KEYS = ["painting", "plumbing", "electrical", "detailing", "salon"];
+    const HERO_SHOWCASE_KEYS = ["plumbing", "roofing", "painting", "detailing", "salon"];
     let activeHeroDemoSlug = activeDemoKey || "painting";
     let heroAutoTimer = null;
 
@@ -3823,9 +4067,8 @@
     // ALL_DEMO_KEYS imported from ./templates.js
     let modalCurrentSlug = "painting";
 
-    modalSelect.innerHTML = ALL_DEMO_KEYS.map((k) => {
-      const p = DEMO_TRADE_PRESETS[k];
-      return `<option value="${esc(k)}">${esc(p.label)} — ${esc(p.bizName)}</option>`;
+    modalSelect.innerHTML = ALL_TEMPLATE_KEYS.map((k) => {
+      return `<option value="${esc(k)}">${esc(getShowroomDropdownLabel(k))}</option>`;
     }).join("");
 
     function setModalDevice(mode) {
@@ -4155,10 +4398,10 @@
         .filter((s) => s && normalizePageSlug(s.page, "") !== "hidden");
 
       const categories = [
-        { id: "all", label: "All 10 Demos" },
-        { id: "mechanical", label: "Home & Mechanical (4)" },
+        { id: "all", label: "All 7 Trade Demos" },
+        { id: "mechanical", label: "Home & Mechanical (2)" },
         { id: "exterior", label: "Painting, Roofing & Yard (3)" },
-        { id: "specialty", label: "Auto, Cleaning & Salon (3)" }
+        { id: "specialty", label: "Auto & Salon (2)" }
       ];
       let activeCat = "all";
 
@@ -4467,17 +4710,20 @@
         })).join("");
       }
 
-      // Upgraded Proof-of-Work Gallery (Wired to Firestore/Cloudinary URLs)
+      // Upgraded Proof-of-Work Gallery (Wired to Firestore/Cloudinary URLs + 5 carousel styles)
+      const activeGalleryStyle = (params.get("galleryStyle") || data.theme?.galleryStyle || data.galleryStyle || "").trim();
       const rawGallery = (Array.isArray(data.gallery) ? data.gallery : [])
         .filter((g) => g && g.active !== false && normalizePageSlug(g.page, "") !== "hidden");
       const realUploadedGallery = rawGallery.filter((g) => isSafeImageUrl(g.imageUrl) && !isPlaceholderStubImage(g.imageUrl));
 
-      if (isTradeTemplateMode) {
+      if (isTradeTemplateMode || activeGalleryStyle) {
         const dp = activePreset;
-        document.getElementById("gallery-eyebrow").textContent = "Recent Completed Work";
-        document.getElementById("gallery-heading").textContent = `Featured ${dp.label} Craft`;
-        document.getElementById("gallery-sub").textContent = `Verified local results completed by ${b.bizName || dp.bizName}.`;
-        renderGalleryByArchitecture(dp, realUploadedGallery, document.getElementById("gallery-grid"));
+        if (isTradeTemplateMode) {
+          document.getElementById("gallery-eyebrow").textContent = "Recent Completed Work";
+          document.getElementById("gallery-heading").textContent = `Featured ${dp.label} Craft`;
+          document.getElementById("gallery-sub").textContent = `Verified local results completed by ${b.bizName || dp.bizName}.`;
+        }
+        renderGalleryByArchitecture(dp, realUploadedGallery, document.getElementById("gallery-grid"), activeGalleryStyle);
       } else if (realUploadedGallery.length > 0) {
         document.getElementById("gallery-grid").innerHTML = realUploadedGallery.map((g, idx) => {
           const fallbackSlug = HERO_SHOWCASE_KEYS[idx % HERO_SHOWCASE_KEYS.length];
@@ -4821,13 +5067,16 @@
       backLink.href = `${baseStudioUrl.toString()}#work`;
       useLink.href = `${baseStudioUrl.toString()}#contact`;
 
-      sel.innerHTML = ALL_DEMO_KEYS.map((k) => {
-        const p = DEMO_TRADE_PRESETS[k];
-        return `<option value="${esc(k)}" ${k === activeDemoKey ? "selected" : ""}>${esc(p.label)} — ${esc(p.bizName)}</option>`;
+      sel.innerHTML = ALL_TEMPLATE_KEYS.map((k) => {
+        return `<option value="${esc(k)}" ${k === activeDemoKey ? "selected" : ""}>${esc(getShowroomDropdownLabel(k))}</option>`;
       }).join("");
 
       sel.addEventListener("change", () => {
         const nextUrl = new URL(baseStudioUrl.toString());
+        if (sel.value === "web-services") {
+          window.location.href = nextUrl.toString();
+          return;
+        }
         nextUrl.searchParams.set("demo", sel.value);
         window.location.href = nextUrl.toString();
       });

@@ -33,12 +33,6 @@ export const DEMO_ALIAS_MAP = {
   // Legacy & style-name aliases for backwards compatibility
   "trade-bold": "plumbing",
   "dispatch-light": "plumbing",
-  "voltage-sharp": "electrical",
-  "voltage-industrial": "electrical",
-  "climate-split": "hvac",
-  "climate-corporate": "hvac",
-  "modern-clean": "cleaning",
-  "airy-clean": "cleaning",
   "earth-organic": "landscaping",
   "earth-editorial": "landscaping",
   "heavy-slate": "roofing",
@@ -50,11 +44,42 @@ export const DEMO_ALIAS_MAP = {
   "salon-soft": "salon",
   "boutique-editorial": "salon",
   "craft-block": "painting",
-  "craft-architectural": "painting"
+  "craft-architectural": "painting",
+  // Removed repetitive presets mapped safely to nearest active layout
+  electrical: "handyman",
+  "voltage-sharp": "handyman",
+  "voltage-industrial": "handyman",
+  hvac: "plumbing",
+  "climate-split": "plumbing",
+  "climate-corporate": "plumbing",
+  cleaning: "roofing",
+  "modern-clean": "roofing",
+  "airy-clean": "roofing"
 };
 
+// Short dropdown labels ONLY (no fake company names inside menus)
+export const SHOWROOM_DROPDOWN_LABELS = {
+  plumbing: "Plumbing — Emergency Dispatch",
+  roofing: "Roofing — Photo Showcase",
+  painting: "Painting — Portfolio & Quote",
+  handyman: "Handyman — Punchlist Grid",
+  landscaping: "Landscaping — Seasonal Split",
+  detailing: "Auto Detailing — Dark Hero",
+  salon: "Salon / Beauty — Editorial Light",
+  "web-services": "Web Services — Agency Hub"
+};
+
+// Selectable carousel / multi-card gallery styles
+export const GALLERY_STYLE_OPTIONS = [
+  { id: "coverflow", label: "Coverflow / Depth Carousel" },
+  { id: "two-up", label: "2-Up Spotlight Carousel" },
+  { id: "orbit", label: "Infinite Rounded Orbit" },
+  { id: "deck", label: "Stacked Card Deck" },
+  { id: "before-after", label: "Before / After Split Slider" }
+];
+
 // ============================================================
-// 10 INDUSTRY TRADE TEMPLATES + 1 AGENCY STUDIO TEMPLATE (11)
+// 7 DISTINCT TRADE TEMPLATES + 1 AGENCY STUDIO TEMPLATE (8)
 // Each preset defines its own polarity, hero architecture,
 // service layout, gallery layout, shape language, typography,
 // section ordering, and purpose-built industry module.
@@ -142,262 +167,6 @@ export const DEMO_TRADE_PRESETS = {
       { author: "Greg H.", role: "Homeowner", rating: 5, quote: "Water heater gave out at 7am—Badger Pipe had a new tankless unit running by mid-afternoon for the exact price quoted." },
       { author: "Kendra S.", role: "Property Manager", rating: 5, quote: "Fast dispatch, clean boot covers inside, and clear photos of every repair. Our go-to plumbing crew." },
       { author: "Tom D.", role: "Restaurant Owner", rating: 5, quote: "Hydro-jetted our kitchen main line before dinner rush and showed us the clean camera feed. Straight shooters." }
-    ]
-  },
-
-  electrical: {
-    slug: "electrical",
-    category: "mechanical",
-    label: "Electrical",
-    layoutStyle: "voltage-industrial",
-    domain: "voltlineelectric.com",
-    bizName: "VoltLine Electric",
-    tagline: "Master Electricians · Panel, EV & Shop Power",
-
-    // Bold Dark Slate Surface Polarity
-    themeMode: "dark",
-    bgColor: "#0a0e14",
-    surfaceColor: "#111824",
-    surfaceAltColor: "#162030",
-    textColor: "#f1f5f9",
-    mutedColor: "#94a3b8",
-    borderColor: "#263348",
-    primaryColor: "#f59e0b",
-    accentColor: "#38bdf8",
-
-    heroArch: "industrial-split",
-    serviceArch: "flat-cards-3col",
-    galleryArch: "asymmetric-bento",
-    shapeLanguage: "sharp-industrial",
-    radius: "2px",
-    cardRadius: "2px",
-    buttonStyle: "solid",
-    cardElevation: "bordered",
-    headingFont: "Space Grotesk",
-    bodyFont: "IBM Plex Sans",
-    sectionOrder: ["hero", "services", "industryModule", "gallery", "reviews", "faq", "estimate"],
-
-    heroWhite: "Safe Power Upgrades",
-    heroYellow: "for Home & Shop.",
-    heroDesc: "Code-compliant 200A panel upgrades, Level 2 EV charger installs, recessed LED lighting, and commercial troubleshooting by master electricians.",
-    primaryCtaLabel: "Request Electrical Quote",
-    secondaryCtaLabel: "Inspect Service Specs",
-    proof: [
-      { value: "Master", label: "Licensed & Insured" },
-      { value: "200A", label: "Panel & EV Specialists" },
-      { value: "5.0 ★", label: "Verified Google Rating" }
-    ],
-
-    industryModule: {
-      type: "panel-checker",
-      eyebrow: "Quick Load & EV Readiness",
-      heading: "Planning a charger, hot tub, or shop upgrade?",
-      sub: "Select your current electrical setup to jump directly to a tailored estimate request.",
-      items: [
-        { id: "ev-l2", label: "EV Level 2 Charger", spec: "40A–60A Circuit", note: "Interested in a dedicated Level 2 EV charger install (garage wall connector)." },
-        { id: "panel-200", label: "100A → 200A Upgrade", spec: "Full Service Change", note: "Looking to upgrade an older 100A panel to a 200A breaker box with surge protection." },
-        { id: "subpanel", label: "Garage / Pole-Barn Subpanel", spec: "60A–100A Feed", note: "Need a subpanel, welder outlet, and high-bay LED lighting for a shop or garage." }
-      ]
-    },
-
-    services: [
-      { title: "200A Panel Upgrades", icon: "⚡", meta: "Permits Included", description: "Modern breaker panels, clean circuit labeling, grounding upgrades, and whole-home surge protection." },
-      { title: "EV Charger Installation", icon: "🔌", meta: "Tesla & J1772", description: "Dedicated Level 2 home and commercial garage EV charging stations wired neatly in conduit." },
-      { title: "Lighting & Shop Wiring", icon: "💡", meta: "LED Retrofits", description: "Recessed LEDs, pole-barn subpanels, ceiling fans, dimmer switches, and thorough safety inspections." }
-    ],
-
-    projects: [
-      { title: "200A Square D Panel & Whole-Home Surge", category: "Panel Upgrade", metric: "Passed 1st Inspection", summary: "Clean overhead mast rebuild, labeled AFCI/GFCI breakers, and Type-1 surge arrestor." },
-      { title: "Garage Tesla Universal Wall Connector", category: "EV Charging", metric: "60A Hardwired", summary: "Concealed EMT run directly to bay wall with load-sharing configuration." },
-      { title: "Pole-Barn 100A Subpanel & High-Bay LEDs", category: "Shop Wiring", metric: "14 Fixtures Wired", summary: "Trenched feeder, dedicated 240V compressor drop, and daylight workshop lighting." }
-    ],
-
-    reviews: [
-      { author: "Matt D.", role: "Homeowner", rating: 5, quote: "Upgraded our 1960s 100A box to a clean 200A panel plus a Level 2 EV charger. Inspector complimented how neat the conduit work was." },
-      { author: "Rachel T.", role: "Cafe Owner", rating: 5, quote: "Rewired our commercial espresso line after hours so we didn't miss a single morning rush." }
-    ]
-  },
-
-  hvac: {
-    slug: "hvac",
-    category: "mechanical",
-    label: "HVAC",
-    layoutStyle: "climate-corporate",
-    domain: "fourseasonscomfort.com",
-    bizName: "Four Seasons Comfort Air",
-    tagline: "Heating, Cooling & Air Quality Specialists",
-
-    // Clean Corporate Gray/White Surface Polarity
-    themeMode: "light",
-    bgColor: "#f8fafc",
-    surfaceColor: "#ffffff",
-    surfaceAltColor: "#eef2f6",
-    textColor: "#0f172a",
-    mutedColor: "#475569",
-    borderColor: "#d8e0ea",
-    primaryColor: "#0369a1",
-    accentColor: "#f97316",
-
-    heroArch: "dispatch-banner",
-    serviceArch: "tabbed-menu",
-    galleryArch: "spec-rows",
-    shapeLanguage: "crisp-corporate",
-    radius: "6px",
-    cardRadius: "8px",
-    buttonStyle: "solid",
-    cardElevation: "shadow",
-    headingFont: "Plus Jakarta Sans",
-    bodyFont: "Inter",
-    sectionOrder: ["hero", "industryModule", "services", "gallery", "reviews", "faq", "estimate"],
-
-    dispatchBar: {
-      badge: "PRIORITY SERVICE",
-      text: "No heat or AC out today? Stocked service vans dispatched same-day.",
-      cta: "Book Same-Day Tech"
-    },
-
-    heroWhite: "Heating & Cooling",
-    heroYellow: "Done Right Year-Round.",
-    heroDesc: "High-efficiency furnace installs, AC tune-ups, cold-climate heat pumps, and 24/7 no-heat emergency service with 10-year parts & labor backing.",
-    primaryCtaLabel: "Schedule HVAC Service",
-    secondaryCtaLabel: "Compare System Options",
-    proof: [
-      { value: "Same-Day", label: "No-Heat / No-Cool Calls" },
-      { value: "10-Yr", label: "Parts & Labor Warranty" },
-      { value: "98% AFUE", label: "High-Efficiency Systems" }
-    ],
-
-    industryModule: {
-      type: "emergency-picker",
-      eyebrow: "Fast Comfort Dispatch",
-      heading: "Choose heating, cooling, or urgent repair",
-      sub: "Tell us what your system is doing so we send the right technician and parts.",
-      items: [
-        { id: "no-heat", icon: "🔥", label: "Furnace Out / Blowing Cold", eta: "Same-day van", note: "No heat emergency — furnace failing to ignite or blowing cold air." },
-        { id: "no-ac", icon: "❄️", label: "AC Not Cooling", eta: "Same-day diagnostic", note: "Central AC or heat pump not keeping up / warm air from vents." },
-        { id: "replace", icon: "📊", label: "Free System Replacement Quote", eta: "0% Financing", note: "Interested in a high-efficiency furnace + AC or heat pump replacement quote." },
-        { id: "tuneup", icon: "🌬️", label: "Seasonal Tune-Up / Ducts", eta: "$89 Special", note: "Looking to book a seasonal furnace or AC tune-up and filter check." }
-      ]
-    },
-
-    serviceTabs: [
-      {
-        id: "heating",
-        label: "Heating",
-        items: [
-          { title: "Furnace Diagnostics & Repair", price: "Same-Day", description: "Ignitors, flame sensors, blower motors, control boards, and heat exchanger safety checks." },
-          { title: "98% Modulating Furnace Install", price: "Free Quote", description: "Ultra-quiet variable-speed heating engineered to cut winter gas bills noticeably." },
-          { title: "Boiler & Radiant Service", price: "Licensed", description: "Hydronic zone valves, circulator pumps, and annual efficiency flushes." }
-        ]
-      },
-      {
-        id: "cooling",
-        label: "Cooling & Heat Pumps",
-        items: [
-          { title: "Central AC Repair & Recharge", price: "Upfront", description: "Capacitors, refrigerant leak checks, coil cleaning, and condensate drain clearing." },
-          { title: "Cold-Climate Heat Pumps", price: "Dual-Fuel", description: "High-SEER inverter heat pumps that pair seamlessly with gas backup for winter savings." },
-          { title: "Ductless Mini-Splits", price: "Zone Control", description: "Targeted heating and cooling for bonus rooms, sunrooms, and home workshops." }
-        ]
-      },
-      {
-        id: "air-quality",
-        label: "Air Quality",
-        items: [
-          { title: "Whole-Home Humidifiers", price: "Installed", description: "Balanced winter humidity to protect hardwood floors and reduce dry indoor air." },
-          { title: "Media Air Cleaners & UV", price: "MERV-16", description: "Deep-pleated hospital-grade filtration for allergies, dust, and pet dander." },
-          { title: "Smart Thermostats & Zoning", price: "Pro Wired", description: "Ecobee and Nest calibration plus motorized damper balancing for even rooms." }
-        ]
-      }
-    ],
-
-    services: [
-      { title: "Furnace Repair & Install", icon: "🔥", description: "Reliable winter heating diagnostics and quiet variable-speed replacements." },
-      { title: "Air Conditioning & Heat Pumps", icon: "❄️", description: "Seasonal AC tune-ups, refrigerant diagnostics, and dual-fuel systems." },
-      { title: "Ductwork & Air Quality", icon: "🌬️", description: "Whole-home humidifiers, media air cleaners, and balanced room airflow." }
-    ],
-
-    projects: [
-      { title: "97% Modulating Furnace & AprilAire Humidifier", category: "Heating", metric: "24% Lower Gas Bill", summary: "Full sheet-metal plenum upgrade with whisper-quiet ECM blower and bypass humidifier." },
-      { title: "Dual-Zone Ductless Mini-Split Bonus Room", category: "Cooling", metric: "1-Day Install", summary: "Independent bedroom and office comfort zones with concealed exterior line-set cover." },
-      { title: "Smart Thermostat & Return Trunk Redesign", category: "Airflow", metric: "Balanced 2nd Floor", summary: "Expanded undersized return air trunk to eliminate upstairs hot and cold spots." }
-    ],
-
-    reviews: [
-      { author: "Brian K.", role: "Homeowner", rating: 5, quote: "Furnace quit during a January cold snap. Tech arrived within two hours, had the ignitor and board on the truck, and didn't upsell us." },
-      { author: "Linda W.", role: "Homeowner", rating: 5, quote: "Our new two-stage furnace and AC dropped our winter gas bill noticeably and fixed the cold upstairs bedrooms." }
-    ]
-  },
-
-  cleaning: {
-    slug: "cleaning",
-    category: "specialty",
-    label: "Cleaning",
-    layoutStyle: "airy-clean",
-    domain: "brightspaceclean.com",
-    bizName: "BrightSpace Commercial Cleaning",
-    tagline: "Spotless Offices · Bonded Night Crews",
-
-    // Airy Light Mint/White Polarity
-    themeMode: "light",
-    bgColor: "#f5fbfa",
-    surfaceColor: "#ffffff",
-    surfaceAltColor: "#e6f4f1",
-    textColor: "#0c2526",
-    mutedColor: "#426365",
-    borderColor: "#cde5e0",
-    primaryColor: "#059669",
-    accentColor: "#0891b2",
-
-    heroArch: "centered-clean",
-    serviceArch: "checklist-accordion",
-    galleryArch: "before-after-strip",
-    shapeLanguage: "soft-modern",
-    radius: "16px",
-    cardRadius: "16px",
-    buttonStyle: "solid",
-    cardElevation: "shadow",
-    headingFont: "DM Sans",
-    bodyFont: "Inter",
-    sectionOrder: ["hero", "industryModule", "services", "gallery", "reviews", "faq", "estimate"],
-
-    heroWhite: "Spotless Offices.",
-    heroYellow: "Reliable Night Crews.",
-    heroDesc: "Consistent commercial janitorial care, medical-office disinfecting, and floor maintenance tailored around your business hours—with photo-verified inspections.",
-    primaryCtaLabel: "Get a Cleaning Proposal",
-    secondaryCtaLabel: "View Janitorial Checklists",
-    proof: [
-      { value: "99.4%", label: "Client Retention Rate" },
-      { value: "Bonded", label: "Background-Checked Crews" },
-      { value: "Custom", label: "Nightly & Weekly Plans" }
-    ],
-
-    industryModule: {
-      type: "before-after-strip",
-      eyebrow: "Visible Reset Standard",
-      heading: "Before & After Facility Transformations",
-      sub: "Every crew follows a color-coded checklist and leaves surfaces disinfected, streak-free, and guest-ready.",
-      pairs: [
-        { area: "Lobby & Glass Entryways", before: "Smudged doors, tracked salt & dulled tile grout", after: "Streak-free glass, HEPA-mopped stone & sanitized handles" },
-        { area: "Medical & Dental Suites", before: "Standard wipe-down with inconsistent cross-check", after: "Hospital-grade dwell-time disinfecting & logged QA sheet" },
-        { area: "VCT & Showroom Floors", before: "Yellowed wax, black scuff marks & hazy finish", after: "Full machine strip, neutral rinse & 4-coat wet-look seal" }
-      ]
-    },
-
-    services: [
-      { title: "Nightly Office Janitorial", icon: "🧹", checklist: ["Restrooms sanitized & restocked", "Breakroom sinks, tables & appliances", "Trash/recycling liner rotation", "Entry glass & high-touch disinfection"], description: "Restrooms, breakrooms, glass entryways, and workstations cleaned quietly on your exact schedule." },
-      { title: "Floor Care & Extraction", icon: "✨", checklist: ["VCT stripping & high-gloss waxing", "Tile & grout rotary scrubbing", "Low-moisture commercial carpet care", "Auto-scrubber warehouse aisles"], description: "Extend the life of your commercial flooring with scheduled deep restoration." },
-      { title: "Post-Construction Turnover", icon: "🏢", checklist: ["Fine drywall dust HEPA vacuuming", "Sticker & paint-speck glass detail", "Cabinet interior & trim wipe-down", "Move-in walkthrough ready finish"], description: "Fine dust removal, interior glass detailing, and final move-in ready preparation." }
-    ],
-
-    projects: [
-      { title: "18,000 sq ft Dental & Medical Suite Care", category: "Medical Grade", metric: "5 Nights / Week", summary: "EPA-listed disinfecting protocol with zero missed rooms over 14 consecutive months." },
-      { title: "Showroom VCT Floor Strip & High-Gloss Seal", category: "Floor Care", metric: "4,200 sq ft Restored", summary: "Weekend turnaround delivering a durable mirror-bright floor ahead of Monday opening." },
-      { title: "New Tenant Build-Out Final Dust & Glass Detail", category: "Post-Build", metric: "Same-Week Turnkey", summary: "Two-pass HEPA dust extraction across offices, conference glass, and restrooms." }
-    ],
-
-    reviews: [
-      { author: "Stephanie L.", role: "Clinic Operations", rating: 5, quote: "We went through three flaky cleaning services before BrightSpace. Eight months in and our clinic sparkles every single Monday." },
-      { author: "David P.", role: "General Contractor", rating: 5, quote: "Their post-construction crew made our commercial turnover spotless ahead of the owner walkthrough." }
     ]
   },
 
@@ -927,16 +696,24 @@ export const AGENCY_TEMPLATE_PRESET = {
 
 export const ALL_DEMO_KEYS = [
   "plumbing",
-  "electrical",
-  "hvac",
-  "cleaning",
-  "landscaping",
   "roofing",
+  "painting",
   "handyman",
+  "landscaping",
   "detailing",
-  "salon",
-  "painting"
+  "salon"
 ];
+
+export const ALL_TEMPLATE_KEYS = [
+  ...ALL_DEMO_KEYS,
+  "web-services"
+];
+
+export function getShowroomDropdownLabel(slug) {
+  const key = String(slug || "").trim().toLowerCase();
+  const resolved = DEMO_ALIAS_MAP[key] || key;
+  return SHOWROOM_DROPDOWN_LABELS[resolved] || SHOWROOM_DROPDOWN_LABELS["web-services"];
+}
 
 export function getTemplatePreset(slug) {
   const key = String(slug || "").trim().toLowerCase();

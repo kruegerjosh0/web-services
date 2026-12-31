@@ -617,55 +617,298 @@ export function renderServicesByArchitecture(preset, servicesList, gridEl, onPre
 
 // ============================================================
 // GALLERY / PROOF OF WORK (Wired to Firestore/Cloudinary URLs)
-// Wired to real Firestore/Cloudinary gallery assets with trade-specific fallbacks.
+// Supports 5 interactive galleryStyle modes:
+//   coverflow | two-up | orbit | deck | before-after
 // ============================================================
-export function renderGalleryByArchitecture(preset, firestoreGallery, gridEl) {
+export function normalizeGalleryStyle(raw) {
+  const s = String(raw || "").trim().toLowerCase();
+  if (["coverflow", "two-up", "orbit", "deck", "before-after"].includes(s)) return s;
+  if (s === "2-up" || s === "twoup" || s === "spotlight") return "two-up";
+  if (s === "before_after" || s === "beforeafter" || s === "slider") return "before-after";
+  if (s === "stack" || s === "stacked") return "deck";
+  return "";
+}
+
+function buildGalleryCardInner(item, preset) {
+  const mediaBlock = item.imageUrl
+    ? `<div class="gal-media gal-media-photo" style="background-image:url('${esc(item.imageUrl.replace(/'/g, "%27"))}');"></div>`
+    : `<div class="gal-media gal-media-styled" style="--gal-accent:${esc(preset.primaryColor)};">
+         <span class="gal-cat-pill">${esc(item.category)}</span>
+         <span class="gal-metric-tag">${esc(item.metric)}</span>
+       </div>`;
+
+  return `
+    ${mediaBlock}
+    <div class="gal-body">
+      <div class="gal-meta">
+        <span class="trade-pill">${esc(item.category)}</span>
+        <span class="style-tag">${esc(item.metric)}</span>
+      </div>
+      <h3>${esc(item.title)}</h3>
+      <p>${esc(item.summary)}</p>
+    </div>
+  `;
+}
+
+// Wrap modular offset into [-half, +half] for infinite loops
+function circularOffset(index, active, total) {
+  let diff = index - active;
+  const half = total / 2;
+  while (diff > half) diff -= total;
+  while (diff < -half) diff += total;
+  return diff;
+}
+
+function bindSwipe(el, onPrev, onNext) {
+  let startX = 0;
+  let dragging = false;
+  el.addEventListener("pointerdown", (e) => {
+    startX = e.clientX;
+    dragging = true;
+  }, { passive: true });
+  el.addEventListener("pointerup", (e) => {
+    if (!dragging) return;
+    dragging = false;
+    const dx = e.clientX - startX;
+    if (dx > 45) onPrev();
+    else if (dx < -45) onNext();
+  }, { passive: true });
+}
+
+export function renderGalleryByArchitecture(preset, firestoreGallery, gridEl, galleryStyleOverride = "") {
   if (!gridEl) return;
-  const arch = preset?.galleryArch || "spec-grid";
-  gridEl.className = `gallery-arch gallery-arch--${arch}`;
+
+  const chosenStyle = normalizeGalleryStyle(galleryStyleOverride);
+  document.body.dataset.galleryStyle = chosenStyle || "grid";
 
   // Use real Firestore/Cloudinary uploaded images if available
   const uploaded = (Array.isArray(firestoreGallery) ? firestoreGallery : [])
     .filter((g) => g && g.active !== false && isSafeImageUrl(g.imageUrl) && !isPlaceholderStubImage(g.imageUrl));
 
-  const items = uploaded.length > 0
+  const baseItems = uploaded.length > 0
     ? uploaded.map((g) => ({
         title: g.title || `${preset.bizName} Completed Work`,
         category: g.category || g.album || preset.label,
         metric: g.album || "Verified Photo",
         summary: g.caption || "Completed on schedule with clean prep and quality inspection.",
-        imageUrl: g.imageUrl
+        imageUrl: g.imageUrl,
+        beforeImageUrl: isSafeImageUrl(g.beforeImageUrl) && !isPlaceholderStubImage(g.beforeImageUrl) ? g.beforeImageUrl : "",
+        afterImageUrl: isSafeImageUrl(g.afterImageUrl) && !isPlaceholderStubImage(g.afterImageUrl) ? g.afterImageUrl : g.imageUrl
       }))
     : (preset.projects || []).map((p) => ({
         title: p.title,
         category: p.category || preset.label,
         metric: p.metric || "Verified Craft",
         summary: p.summary || "Completed on schedule with full walkthrough.",
-        imageUrl: ""
+        imageUrl: "",
+        beforeImageUrl: "",
+        afterImageUrl: ""
       }));
 
-  gridEl.innerHTML = items.map((item, idx) => {
-    const mediaBlock = item.imageUrl
-      ? `<div class="gal-media gal-media-photo" style="background-image:url('${esc(item.imageUrl.replace(/'/g, "%27"))}');"></div>`
-      : `<div class="gal-media gal-media-styled" style="--gal-accent:${esc(preset.primaryColor)};">
-           <span class="gal-cat-pill">${esc(item.category)}</span>
-           <span class="gal-metric-tag">${esc(item.metric)}</span>
-         </div>`;
+  // Ensure carousels always have enough items to showcase side/peek cards cleanly
+  const items = (chosenStyle && chosenStyle !== "before-after" && baseItems.length > 0 && baseItems.length < 4)
+    ? [...baseItems, ...baseItems].slice(0, Math.max(4, baseItems.length * 2)).map((it, idx) =>
+        idx < baseItems.length ? it : { ...it, _dup: true }
+      )
+    : baseItems;
 
-    return `
-      <article class="gal-card ${arch === "asymmetric-bento" && idx === 0 ? "is-featured" : ""}">
-        ${mediaBlock}
-        <div class="gal-body">
-          <div class="gal-meta">
-            <span class="trade-pill">${esc(item.category)}</span>
-            <span class="style-tag">${esc(item.metric)}</span>
+  if (items.length === 0) {
+    gridEl.innerHTML = "";
+    return;
+  }
+
+  // -------------------------------------------------------
+  // STYLE 5: BEFORE / AFTER SPLIT SLIDER
+  // -------------------------------------------------------
+  if (chosenStyle === "before-after") {
+    gridEl.className = "gs-wrap gs-wrap--before-after";
+    const pairs = items.slice(0, 3);
+    gridEl.innerHTML = pairs.map((item, idx) => {
+      const hasBothPhotos = item.beforeImageUrl && item.afterImageUrl && item.beforeImageUrl !== item.afterImageUrl;
+      const beforeBg = hasBothPhotos
+        ? `style="background-image:url('${esc(item.beforeImageUrl.replace(/'/g, "%27"))}');"`
+        : "";
+      const afterBg = item.afterImageUrl
+        ? `style="background-image:url('${esc(item.afterImageUrl.replace(/'/g, "%27"))}');"`
+        : "";
+      return `
+        <article class="gs-ba-card" data-ba-index="${idx}">
+          <div class="gs-ba-stage" style="--split: 50%;">
+            <div class="gs-ba-layer gs-ba-after ${item.afterImageUrl ? "has-photo" : ""}" ${afterBg}>
+              <span class="gs-ba-chip gs-ba-chip-after">After</span>
+              ${!item.afterImageUrl ? `<div class="gs-ba-fallback"><strong>${esc(item.title)}</strong><span>${esc(item.metric)} · Finished Result</span></div>` : ""}
+            </div>
+            <div class="gs-ba-layer gs-ba-before ${hasBothPhotos ? "has-photo" : ""}" ${beforeBg}>
+              <span class="gs-ba-chip gs-ba-chip-before">Before</span>
+              ${!hasBothPhotos ? `<div class="gs-ba-fallback gs-ba-fallback-before"><strong>Prior Condition</strong><span>Wear, aging &amp; prep baseline before ${esc(preset.bizName)}</span></div>` : ""}
+            </div>
+            <div class="gs-ba-divider" aria-hidden="true">
+              <span class="gs-ba-handle">⇆</span>
+            </div>
+            <input type="range" class="gs-ba-range" min="5" max="95" value="50" aria-label="Drag to compare before and after for ${esc(item.title)}" />
           </div>
-          <h3>${esc(item.title)}</h3>
-          <p>${esc(item.summary)}</p>
-        </div>
-      </article>
+          <div class="gal-body">
+            <div class="gal-meta">
+              <span class="trade-pill">${esc(item.category)}</span>
+              <span class="style-tag">${esc(item.metric)}</span>
+            </div>
+            <h3>${esc(item.title)}</h3>
+            <p>${esc(item.summary)}</p>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    gridEl.querySelectorAll(".gs-ba-card").forEach((card) => {
+      const stage = card.querySelector(".gs-ba-stage");
+      const range = card.querySelector(".gs-ba-range");
+      if (stage && range) {
+        range.addEventListener("input", () => {
+          stage.style.setProperty("--split", `${range.value}%`);
+        });
+      }
+    });
+    return;
+  }
+
+  // -------------------------------------------------------
+  // STYLE 4: STACKED CARD DECK
+  // -------------------------------------------------------
+  if (chosenStyle === "deck") {
+    let active = 0;
+    const total = baseItems.length;
+    gridEl.className = "gs-wrap gs-wrap--deck";
+    gridEl.innerHTML = `
+      <div class="gs-deck-stage">
+        ${baseItems.map((item, idx) => `
+          <article class="gal-card gs-deck-card" data-idx="${idx}">
+            ${buildGalleryCardInner(item, preset)}
+          </article>
+        `).join("")}
+      </div>
+      <div class="gs-controls">
+        <button type="button" class="gs-nav-btn" data-dir="prev" aria-label="Previous card">←</button>
+        <span class="gs-counter" id="gs-deck-counter">1 / ${total} · Tap card to cycle</span>
+        <button type="button" class="gs-nav-btn" data-dir="next" aria-label="Next card">→</button>
+      </div>
     `;
-  }).join("");
+    const cards = Array.from(gridEl.querySelectorAll(".gs-deck-card"));
+    const counter = gridEl.querySelector("#gs-deck-counter");
+    const paint = () => {
+      cards.forEach((card, i) => {
+        const pos = (i - active + total) % total;
+        card.dataset.pos = String(Math.min(pos, 3));
+        card.style.zIndex = String(total - pos);
+        card.style.pointerEvents = pos === 0 ? "auto" : "none";
+      });
+      if (counter) counter.textContent = `${active + 1} / ${total} · Tap card to cycle`;
+    };
+    const next = () => { active = (active + 1) % total; paint(); };
+    const prev = () => { active = (active - 1 + total) % total; paint(); };
+    cards.forEach((card) => card.addEventListener("click", next));
+    gridEl.querySelector('[data-dir="prev"]')?.addEventListener("click", prev);
+    gridEl.querySelector('[data-dir="next"]')?.addEventListener("click", next);
+    bindSwipe(gridEl.querySelector(".gs-deck-stage"), prev, next);
+    paint();
+    return;
+  }
+
+  // -------------------------------------------------------
+  // STYLE 1: COVERFLOW | STYLE 2: TWO-UP | STYLE 3: ORBIT
+  // -------------------------------------------------------
+  if (chosenStyle === "coverflow" || chosenStyle === "two-up" || chosenStyle === "orbit") {
+    let active = 0;
+    const total = items.length;
+    gridEl.className = `gs-wrap gs-wrap--${chosenStyle}`;
+    gridEl.innerHTML = `
+      <div class="gs-track-stage gs-track--${chosenStyle}">
+        ${items.map((item, idx) => `
+          <article class="gal-card gs-slide" data-idx="${idx}">
+            ${buildGalleryCardInner(item, preset)}
+          </article>
+        `).join("")}
+      </div>
+      <div class="gs-controls">
+        <button type="button" class="gs-nav-btn" data-dir="prev" aria-label="Previous project">←</button>
+        <div class="gs-dots">
+          ${items.map((_, i) => `<button type="button" class="gs-dot" data-dot="${i}" aria-label="Go to slide ${i + 1}"></button>`).join("")}
+        </div>
+        <button type="button" class="gs-nav-btn" data-dir="next" aria-label="Next project">→</button>
+      </div>
+    `;
+
+    const slides = Array.from(gridEl.querySelectorAll(".gs-slide"));
+    const dots = Array.from(gridEl.querySelectorAll(".gs-dot"));
+
+    const paint = () => {
+      slides.forEach((slide, i) => {
+        const off = circularOffset(i, active, total);
+        const abs = Math.abs(off);
+
+        if (chosenStyle === "coverflow") {
+          slide.classList.toggle("is-center", off === 0);
+          const x = off * 58;
+          const rot = Math.max(-28, Math.min(28, off * -20));
+          const scale = off === 0 ? 1 : (abs === 1 ? 0.82 : 0.68);
+          const opacity = off === 0 ? 1 : (abs === 1 ? 0.72 : (abs === 2 ? 0.35 : 0));
+          slide.style.transform = `translate(-50%, -50%) translateX(${x}%) perspective(900px) rotateY(${rot}deg) scale(${scale})`;
+          slide.style.opacity = String(opacity);
+          slide.style.zIndex = String(20 - abs);
+          slide.style.pointerEvents = abs <= 2 ? "auto" : "none";
+        } else if (chosenStyle === "two-up") {
+          // 2 full-size centered side-by-side (-0.5 & +0.5 visually) + 1 faded peek left & right = 4 visible
+          const slot = off;
+          slide.classList.toggle("is-center", slot === 0 || slot === 1);
+          const shift = (slot - 0.5) * 102;
+          const isMain = slot === 0 || slot === 1;
+          const isPeek = slot === -1 || slot === 2;
+          const opacity = isMain ? 1 : (isPeek ? 0.38 : 0);
+          const scale = isMain ? 1 : 0.88;
+          slide.style.transform = `translate(-50%, -50%) translateX(${shift}%) scale(${scale})`;
+          slide.style.opacity = String(opacity);
+          slide.style.zIndex = String(isMain ? 15 : (isPeek ? 8 : 1));
+          slide.style.pointerEvents = (isMain || isPeek) ? "auto" : "none";
+        } else {
+          // Orbit: continuous looping arc with gentle depth curve, no hard end
+          slide.classList.toggle("is-center", off === 0);
+          const x = off * 66;
+          const arcY = Math.min(54, abs * abs * 18);
+          const rotZ = Math.max(-10, Math.min(10, off * 4.5));
+          const scale = Math.max(0.72, 1 - abs * 0.14);
+          const opacity = abs > 2.5 ? 0 : Math.max(0.32, 1 - abs * 0.28);
+          slide.style.transform = `translate(-50%, -50%) translateX(${x}%) translateY(${arcY}px) rotate(${rotZ}deg) scale(${scale})`;
+          slide.style.opacity = String(opacity);
+          slide.style.zIndex = String(20 - abs);
+          slide.style.pointerEvents = abs <= 2 ? "auto" : "none";
+        }
+      });
+      dots.forEach((d, i) => d.classList.toggle("is-active", i === active));
+    };
+
+    const next = () => { active = (active + 1) % total; paint(); };
+    const prev = () => { active = (active - 1 + total) % total; paint(); };
+
+    slides.forEach((slide, i) => {
+      slide.addEventListener("click", () => {
+        if (i !== active) { active = i; paint(); }
+      });
+    });
+    dots.forEach((d, i) => d.addEventListener("click", () => { active = i; paint(); }));
+    gridEl.querySelector('[data-dir="prev"]')?.addEventListener("click", prev);
+    gridEl.querySelector('[data-dir="next"]')?.addEventListener("click", next);
+    bindSwipe(gridEl.querySelector(".gs-track-stage"), prev, next);
+    paint();
+    return;
+  }
+
+  // Fallback: standard preset gallery architecture grid
+  const arch = preset?.galleryArch || "spec-grid";
+  gridEl.className = `gallery-arch gallery-arch--${arch}`;
+  gridEl.innerHTML = baseItems.map((item, idx) => `
+    <article class="gal-card ${arch === "asymmetric-bento" && idx === 0 ? "is-featured" : ""}">
+      ${buildGalleryCardInner(item, preset)}
+    </article>
+  `).join("");
 }
 
 // ============================================================
