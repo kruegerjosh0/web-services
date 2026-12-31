@@ -3,22 +3,50 @@
 // Krueger Web Studio · Safe standalone module (no Firestore writes)
 // ============================================================
 
+export const FONT_GROUPS = [
+  {
+    label: "Clean Sans",
+    fonts: ["Inter", "Plus Jakarta Sans", "DM Sans", "Outfit", "Manrope", "Work Sans", "Rubik", "Poppins"]
+  },
+  {
+    label: "Bold / Trade",
+    fonts: ["Barlow Condensed", "Oswald", "Montserrat", "Anton", "Bebas Neue", "Space Grotesk"]
+  },
+  {
+    label: "Editorial / Serif",
+    fonts: ["Playfair Display", "Merriweather", "Lora", "Cormorant Garamond"]
+  },
+  {
+    label: "Numbers / Tech",
+    fonts: ["Barlow", "JetBrains Mono"]
+  }
+];
+
 export const FONT_MAP = {
-  "Plus Jakarta Sans": "Plus+Jakarta+Sans:wght@400;500;600;700;800",
+  // Clean Sans
   "Inter": "Inter:wght@400;500;600;700;800",
-  "Barlow Condensed": "Barlow+Condensed:wght@600;700;800",
-  "Space Grotesk": "Space+Grotesk:wght@500;600;700",
-  "IBM Plex Sans": "IBM+Plex+Sans:wght@400;500;600;700",
+  "Plus Jakarta Sans": "Plus+Jakarta+Sans:wght@400;500;600;700;800",
   "DM Sans": "DM+Sans:wght@400;500;600;700",
-  "Fraunces": "Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800",
-  "Oswald": "Oswald:wght@500;600;700",
+  "Outfit": "Outfit:wght@400;500;600;700;800",
+  "Manrope": "Manrope:wght@400;500;600;700;800",
   "Work Sans": "Work+Sans:wght@400;500;600;700;800",
-  "Syne": "Syne:wght@600;700;800",
+  "Rubik": "Rubik:wght@400;500;600;700;800",
+  "Poppins": "Poppins:wght@400;500;600;700;800",
+  // Bold / Trade
+  "Barlow Condensed": "Barlow+Condensed:wght@500;600;700;800",
+  "Oswald": "Oswald:wght@400;500;600;700",
+  "Montserrat": "Montserrat:wght@400;500;600;700;800",
+  "Anton": "Anton:wght@400",
+  "Bebas Neue": "Bebas+Neue:wght@400",
+  "Space Grotesk": "Space+Grotesk:wght@400;500;600;700",
+  // Editorial / Serif
   "Playfair Display": "Playfair+Display:ital,wght@0,500;0,700;0,800;1,500",
-  "Manrope": "Manrope:wght@500;600;700;800",
-  "Montserrat": "Montserrat:wght@600;700;800",
-  "Outfit": "Outfit:wght@500;600;700;800",
-  "Roboto": "Roboto:wght@400;500;700"
+  "Merriweather": "Merriweather:wght@400;700;900",
+  "Lora": "Lora:wght@400;500;600;700",
+  "Cormorant Garamond": "Cormorant+Garamond:wght@400;500;600;700",
+  // Numbers / Tech
+  "Barlow": "Barlow:wght@400;500;600;700;800",
+  "JetBrains Mono": "JetBrains+Mono:wght@400;500;600;700"
 };
 
 export const DEMO_ALIAS_MAP = {
@@ -201,7 +229,7 @@ export const DEMO_TRADE_PRESETS = {
     buttonStyle: "solid",
     cardElevation: "bordered",
     brandFont: "DM Sans",
-    headingFont: "Fraunces",
+    headingFont: "Merriweather",
     bodyFont: "DM Sans",
     numFont: "DM Sans",
     sectionOrder: ["hero", "services", "industryModule", "gallery", "reviews", "faq", "estimate"],
@@ -438,7 +466,7 @@ export const DEMO_TRADE_PRESETS = {
     buttonStyle: "solid",
     cardElevation: "glow",
     brandFont: "Space Grotesk",
-    headingFont: "Syne",
+    headingFont: "Space Grotesk",
     bodyFont: "Inter",
     numFont: "Inter",
     sectionOrder: ["hero", "services", "industryModule", "gallery", "reviews", "faq", "estimate"],

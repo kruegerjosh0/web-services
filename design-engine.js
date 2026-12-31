@@ -183,27 +183,38 @@ export function applyDesignTokens(data, slug) {
   body.dataset.elevation = preset.cardElevation || "glass";
   body.dataset.buttonStyle = t.buttonStyle === "outline" ? "outline" : (preset.buttonStyle || "solid");
 
-  // 4 separate per-area font roles (per-template defaults + per-role Firestore overrides)
-  const headingFont = t.headingFont || preset.headingFont || t.fontFamily || "Plus Jakarta Sans";
-  const bodyFont = t.bodyFont || preset.bodyFont || t.fontFamily || "Inter";
-  const brandFont = t.brandFont || preset.brandFont || bodyFont || "Inter";
-  const numFont = t.numFont || t.priceFont || preset.numFont || bodyFont || "Inter";
+  // 3 independent per-area font fields (top-level sites/{siteId} or nested theme.*)
+  const fontHeading = data?.fontHeading || t.fontHeading || t.headingFont || preset.headingFont || t.fontFamily || "Plus Jakarta Sans";
+  const fontBody = data?.fontBody || t.fontBody || t.bodyFont || preset.bodyFont || t.fontFamily || "Inter";
+  const fontNum = data?.fontNum || t.fontNum || t.numFont || t.priceFont || preset.numFont || fontBody || "Inter";
 
-  const families = Array.from(new Set([
-    FONT_MAP[brandFont] || FONT_MAP.Inter,
-    FONT_MAP[headingFont] || FONT_MAP["Plus Jakarta Sans"],
-    FONT_MAP[bodyFont] || FONT_MAP.Inter,
-    FONT_MAP[numFont] || FONT_MAP.Inter,
-    "JetBrains+Mono:wght@500;700"
-  ]));
-  const fontLink = document.getElementById("dynamic-fonts-link");
-  if (fontLink) {
-    fontLink.href = `https://fonts.googleapis.com/css2?${families.map((f) => `family=${f}`).join("&")}&display=swap`;
+  // Dynamically load ONLY the 1–3 fonts actually selected (never preload all 20)
+  const selectedSpecs = Array.from(new Set(
+    [fontHeading, fontBody, fontNum]
+      .map((name) => FONT_MAP[name])
+      .filter(Boolean)
+  ));
+  if (selectedSpecs.length > 0) {
+    let fontLink = document.getElementById("dynamic-fonts-link");
+    if (!fontLink) {
+      fontLink = document.createElement("link");
+      fontLink.id = "dynamic-fonts-link";
+      fontLink.rel = "stylesheet";
+      document.head.appendChild(fontLink);
+    }
+    const nextHref = `https://fonts.googleapis.com/css2?${selectedSpecs.map((f) => `family=${f}`).join("&")}&display=swap`;
+    if (fontLink.href !== nextHref) {
+      fontLink.href = nextHref;
+    }
   }
-  root.setProperty("--font-brand", `"${brandFont}", system-ui, sans-serif`);
-  root.setProperty("--font-heading", `"${headingFont}", "Plus Jakarta Sans", system-ui, sans-serif`);
-  root.setProperty("--font-body", `"${bodyFont}", system-ui, sans-serif`);
-  root.setProperty("--font-num", `"${numFont}", system-ui, sans-serif`);
+
+  // fontHeading -> hero titles, section headings & header brand wordmark
+  root.setProperty("--font-heading", `"${fontHeading}", "Plus Jakarta Sans", system-ui, sans-serif`);
+  root.setProperty("--font-brand", `"${fontHeading}", "Plus Jakarta Sans", system-ui, sans-serif`);
+  // fontBody -> paragraphs, card descriptions, buttons & nav links
+  root.setProperty("--font-body", `"${fontBody}", system-ui, sans-serif`);
+  // fontNum -> prices, stats & ETAs with tabular-nums
+  root.setProperty("--font-num", `"${fontNum}", system-ui, sans-serif`);
 
   const metaTheme = document.getElementById("meta-theme-color");
   if (metaTheme) metaTheme.content = bg;
