@@ -3045,6 +3045,545 @@
       color: #f3f4f6;
       border-bottom: 1px solid #262b35;
     }
+
+    /* ============================================================
+       HERO DISTINCT PER-TRADE PREVIEW ARCHITECTURES (.ht-*)
+       Each tab renders its own real palette, polarity & structure
+       ============================================================ */
+    .hero-mockup-screen {
+      padding: 0;
+      min-height: 292px;
+      overflow: hidden;
+    }
+    .hero-mockup-footer-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .hero-mockup-live-link {
+      color: #9ca3af;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+    .hero-mockup-live-link:hover {
+      color: #f3f4f6;
+    }
+    .mini-site .ui-icon,
+    .ht-wrap .ui-icon {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+    .ht-wrap {
+      padding: 18px 20px 18px;
+      min-height: 292px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+    .ht-wrap * { box-sizing: border-box; min-width: 0; }
+
+    /* Salon: Light Editorial Ivory/Blush + Serif */
+    .ht-salon {
+      background: #fcf7f4;
+      color: #2b1c22;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .ht-salon-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eadbe1;
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #9d174d;
+      font-weight: 700;
+    }
+    .ht-salon-head {
+      text-align: center;
+      padding: 4px 0 2px;
+    }
+    .ht-salon-head h3 {
+      margin: 0 0 4px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.42rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #2b1c22;
+      letter-spacing: -0.015em;
+    }
+    .ht-salon-head p {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      color: #6b4c57;
+    }
+    .ht-salon-menu {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      font-family: var(--font-body);
+    }
+    .ht-salon-item {
+      background: #ffffff;
+      border: 1px solid #eadbe1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+    .ht-salon-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: #fdf2f8;
+      color: #be185d;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ht-salon-item strong {
+      display: block;
+      font-size: 0.7rem;
+      color: #2b1c22;
+      line-height: 1.25;
+    }
+    .ht-salon-item span {
+      display: block;
+      font-size: 0.65rem;
+      color: #9d174d;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .ht-salon-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f5e6ec;
+      border: 1px solid #e7ccd7;
+      border-radius: 999px;
+      padding: 6px 10px 6px 12px;
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      color: #4a2c38;
+      flex-wrap: wrap;
+    }
+    .ht-salon-cta {
+      background: #be185d;
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.66rem;
+      white-space: nowrap;
+    }
+
+    /* Plumbing: Crisp Light Slate/Navy Utility Layout */
+    .ht-plumbing {
+      background: #f3f6fa;
+      color: #0f172a;
+      padding: 0;
+      gap: 0;
+    }
+    .ht-plumb-bar {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+    }
+    .ht-plumb-bar .is-urgent {
+      color: #fb923c;
+    }
+    .ht-plumb-body {
+      padding: 15px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 11px;
+      flex: 1;
+    }
+    .ht-plumb-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ht-plumb-hero h3 {
+      margin: 0 0 3px;
+      font-size: 1.24rem;
+      line-height: 1.1;
+      color: #0f172a;
+      letter-spacing: -0.025em;
+    }
+    .ht-plumb-hero h3 span { color: #0284c7; }
+    .ht-plumb-hero p {
+      margin: 0;
+      font-size: 0.7rem;
+      color: #475569;
+    }
+    .ht-plumb-btn {
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+    .ht-plumb-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .ht-plumb-step {
+      background: #e2e8f0;
+      color: #0f172a;
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ht-plumb-step i {
+      font-style: normal;
+      font-family: var(--font-mono);
+      color: #0284c7;
+    }
+    .ht-plumb-plans {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .ht-plumb-plan {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 2px solid #0284c7;
+      border-radius: 8px;
+      padding: 8px 9px;
+    }
+    .ht-plumb-plan strong {
+      display: block;
+      font-size: 0.67rem;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+    .ht-plumb-plan span {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: #0284c7;
+      font-weight: 700;
+    }
+
+    /* Roofing: Bold Angled/Split Dark Hero + Storm Checklist + Material Row */
+    .ht-roofing {
+      background: #131519;
+      color: #f8fafc;
+      padding: 0;
+      gap: 0;
+    }
+    .ht-roof-hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      background: #1b1e24;
+      border-bottom: 1px solid #2b303a;
+      overflow: hidden;
+    }
+    .ht-roof-left {
+      padding: 16px 16px 14px 18px;
+    }
+    .ht-roof-left .ht-roof-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #f59e0b;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .ht-roof-left h3 {
+      margin: 0 0 8px;
+      font-size: 1.24rem;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+    .ht-roof-left h3 span { color: #ef4444; }
+    .ht-roof-cta {
+      display: inline-block;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+    .ht-roof-right {
+      background: linear-gradient(135deg, #271a1c 0%, #16181e 100%);
+      clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+      padding: 14px 14px 14px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.64rem;
+      color: #e2e8f0;
+    }
+    .ht-roof-check {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ht-roof-check .ui-icon { color: #f59e0b; width: 12px; height: 12px; }
+    .ht-roof-mats {
+      padding: 14px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ht-roof-mats-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+    }
+    .ht-roof-mat-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .ht-roof-mat {
+      background: #1b1e24;
+      border: 1px solid #2d333f;
+      border-radius: 8px;
+      padding: 9px 10px;
+    }
+    .ht-roof-mat strong {
+      display: block;
+      font-size: 0.68rem;
+      color: #f8fafc;
+      margin-bottom: 2px;
+    }
+    .ht-roof-mat span {
+      display: block;
+      font-size: 0.62rem;
+      color: #f59e0b;
+      font-family: var(--font-mono);
+    }
+
+    /* Painting: Gallery-Led Rooms + Finish-Sheen Guide + Estimate Bar */
+    .ht-painting {
+      background: #0e1014;
+      color: #f8fafc;
+    }
+    .ht-paint-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ht-paint-head h3 {
+      margin: 0;
+      font-size: 1.24rem;
+      letter-spacing: -0.02em;
+    }
+    .ht-paint-head h3 span { color: #eab308; }
+    .ht-paint-rooms {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .ht-paint-room {
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid #262b35;
+      background: #161920;
+    }
+    .ht-paint-swatch {
+      height: 44px;
+      display: flex;
+      align-items: flex-end;
+      padding: 5px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.9);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.55);
+    }
+    .ht-paint-room-meta {
+      padding: 7px 8px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ht-paint-room-meta .ui-icon { color: #eab308; }
+    .ht-sheen-guide {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: #161920;
+      border: 1px solid #262b35;
+      flex-wrap: wrap;
+    }
+    .ht-sheen-pills {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .ht-sheen-pill {
+      font-family: var(--font-mono);
+      font-size: 0.61rem;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid #303744;
+      color: #cbd5e1;
+      background: #0e1014;
+    }
+    .ht-sheen-pill.is-hot {
+      border-color: #eab308;
+      color: #eab308;
+    }
+    .ht-paint-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.68rem;
+      color: #9ca3af;
+    }
+    .ht-paint-cta {
+      background: #eab308;
+      color: #09090b;
+      font-weight: 800;
+      font-size: 0.66rem;
+      padding: 5px 10px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+
+    /* Auto Detailing: High-Contrast Dark Studio + Vehicle Selector + Tiers */
+    .ht-detailing {
+      background: #080a0e;
+      color: #f8fafc;
+    }
+    .ht-det-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ht-det-head h3 {
+      margin: 0;
+      font-size: 1.24rem;
+      letter-spacing: -0.025em;
+    }
+    .ht-det-head h3 span { color: #06b6d4; }
+    .ht-veh-pills {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background: #10141c;
+      border: 1px solid #1f2735;
+    }
+    .ht-veh-pill {
+      font-size: 0.63rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: #94a3b8;
+    }
+    .ht-veh-pill.is-active {
+      background: #06b6d4;
+      color: #080a0e;
+    }
+    .ht-det-tiers {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .ht-det-tier {
+      background: #10141c;
+      border: 1px solid #1f2735;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .ht-det-tier.is-featured {
+      border-color: rgba(6, 182, 212, 0.55);
+      background: #111824;
+    }
+    .ht-det-tier-top {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #06b6d4;
+    }
+    .ht-det-tier strong {
+      font-size: 0.69rem;
+      color: #f8fafc;
+      line-height: 1.2;
+    }
+    .ht-det-tier .ht-det-price {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #e2e8f0;
+    }
+    .ht-det-tier small {
+      font-size: 0.61rem;
+      color: #94a3b8;
+      line-height: 1.3;
+    }
+
+    @media (max-width: 520px) {
+      .ht-salon-menu,
+      .ht-plumb-steps,
+      .ht-plumb-plans,
+      .ht-roof-hero,
+      .ht-roof-mat-row,
+      .ht-paint-rooms,
+      .ht-det-tiers {
+        grid-template-columns: 1fr;
+      }
+      .ht-roof-right {
+        clip-path: none;
+        padding: 10px 16px 12px;
+        border-top: 1px solid #2b303a;
+      }
+    }
   </style>
 </head>
 <body data-button-style="solid">
@@ -3142,7 +3681,10 @@
             <div id="hero-mockup-screen" class="hero-mockup-screen"></div>
             <div class="hero-mockup-footer">
               <span id="hero-mockup-caption">Interactive layout preview</span>
-              <button type="button" id="hero-mockup-open-btn" class="hero-mockup-launch">Desktop / Mobile View ↗</button>
+              <span class="hero-mockup-footer-actions">
+                <button type="button" id="hero-mockup-open-btn" class="hero-mockup-launch">Desktop / Mobile Preview</button>
+                <a id="hero-mockup-live-link" class="hero-mockup-live-link" href="?demo=painting" target="_blank" rel="noopener">Open Live ↗</a>
+              </span>
             </div>
           </div>
         </div>
@@ -4054,30 +4596,40 @@
     // MINI BROWSER ARTWORK RENDERER
     // ==========================================
     function renderMiniTradePreview(preset) {
+      const isLight = preset.themeMode === "light";
       const initials = preset.bizName.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
       const allSvcs = preset.services || [];
       const svcs = allSvcs.slice(0, 2);
       const extraCount = Math.max(0, allSvcs.length - 2);
+      const bgStyle = isLight
+        ? `background: ${esc(preset.bgColor)};`
+        : `background: linear-gradient(155deg, ${esc(preset.bgColor)} 0%, #09090b 100%);`;
+      const inkMain = isLight ? (preset.textColor || "#0f172a") : "#f8fafc";
+      const inkMuted = isLight ? "rgba(15, 23, 42, 0.68)" : "rgba(248, 250, 252, 0.72)";
+      const chipStyle = isLight
+        ? `background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.12); color: ${esc(inkMain)};`
+        : `background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.1); color: rgba(248, 250, 252, 0.88);`;
+      const badgeInk = isLight ? "#ffffff" : "#09090b";
       return `
-        <div class="mini-site" style="background: linear-gradient(155deg, ${esc(preset.bgColor)} 0%, #09090b 100%);">
-          <div class="mini-site-glow" style="background: ${esc(preset.primaryColor)};"></div>
+        <div class="mini-site" style="${bgStyle}">
+          <div class="mini-site-glow" style="background: ${esc(preset.primaryColor)}; opacity: ${isLight ? "0.14" : "0.24"};"></div>
           <div class="mini-site-nav">
             <span class="mini-site-brand">
-              <span class="mini-site-badge-dot" style="background: ${esc(preset.primaryColor)};">${esc(initials)}</span>
-              <span style="color: #f8fafc;">${esc(preset.bizName)}</span>
+              <span class="mini-site-badge-dot" style="background: ${esc(preset.primaryColor)}; color: ${badgeInk};">${esc(initials)}</span>
+              <span style="color: ${esc(inkMain)};">${esc(preset.bizName)}</span>
             </span>
-            <span style="color: ${esc(preset.primaryColor)}; font-family: var(--font-mono); font-size: 0.62rem;">★★★★★ 5.0</span>
+            <span style="color: ${esc(preset.primaryColor)}; font-family: var(--font-mono); font-size: 0.62rem;">5.0 ★</span>
           </div>
           <div class="mini-site-hero">
             <h4>
-              <span style="color: #f8fafc; display: block;">${esc(preset.heroWhite)}</span>
+              <span style="color: ${esc(inkMain)}; display: block;">${esc(preset.heroWhite)}</span>
               <span style="color: ${esc(preset.primaryColor)}; display: block;">${esc(preset.heroYellow)}</span>
             </h4>
-            <p>${esc(preset.heroDesc)}</p>
+            <p style="color: ${esc(inkMuted)};">${esc(preset.heroDesc)}</p>
           </div>
           <div class="mini-site-chips">
-            ${svcs.map((s) => `<span class="mini-site-chip">${esc(s.icon || "•")} ${esc(s.title)}</span>`).join("")}
-            ${extraCount > 0 ? `<span class="mini-site-chip" style="flex-shrink:0;">+${extraCount}</span>` : ""}
+            ${svcs.map((s) => `<span class="mini-site-chip" style="${chipStyle}; display:inline-flex; align-items:center; gap:4px;"><span style="color:${esc(preset.primaryColor)}; display:inline-flex;">${renderIcon(s.icon, "sparkle")}</span> ${esc(s.title)}</span>`).join("")}
+            ${extraCount > 0 ? `<span class="mini-site-chip" style="${chipStyle}; flex-shrink:0;">+${extraCount}</span>` : ""}
           </div>
         </div>
       `;
@@ -4128,8 +4680,180 @@
     // HERO INTERACTIVE 3D MOCKUP CONTROLLER
     // ==========================================
     const HERO_SHOWCASE_KEYS = ["plumbing", "roofing", "painting", "detailing", "salon"];
-    let activeHeroDemoSlug = activeDemoKey || "painting";
+    let activeHeroDemoSlug = activeDemoKey || "salon";
     let heroAutoTimer = null;
+
+    function renderTradeHeroLayout(slug, p) {
+      if (slug === "salon") {
+        return `
+          <div class="ht-wrap ht-salon">
+            <div class="ht-salon-top">
+              <span>${esc(p.bizName)}</span>
+              <span>Editorial · Light</span>
+            </div>
+            <div class="ht-salon-head">
+              <h3>Fresh Styles. Relaxed Appointments.</h3>
+              <p>Hair, dimensional color &amp; nail care in a calm studio setting.</p>
+            </div>
+            <div class="ht-salon-menu">
+              <div class="ht-salon-item">
+                <span class="ht-salon-icon">${renderIcon("scissors")}</span>
+                <div><strong>Precision Cuts</strong><span>From $55</span></div>
+              </div>
+              <div class="ht-salon-item">
+                <span class="ht-salon-icon">${renderIcon("sparkle")}</span>
+                <div><strong>Balayage &amp; Color</strong><span>From $145</span></div>
+              </div>
+              <div class="ht-salon-item">
+                <span class="ht-salon-icon">${renderIcon("gem")}</span>
+                <div><strong>Structured Gel Nails</strong><span>From $48</span></div>
+              </div>
+              <div class="ht-salon-item">
+                <span class="ht-salon-icon">${renderIcon("heart")}</span>
+                <div><strong>Gloss &amp; Scalp Spa</strong><span>From $40</span></div>
+              </div>
+            </div>
+            <div class="ht-salon-strip">
+              <span><strong>Stylists:</strong> Elena · Maya · Jules</span>
+              <span class="ht-salon-cta">Next: Today 2:30 PM</span>
+            </div>
+          </div>
+        `;
+      }
+
+      if (slug === "plumbing") {
+        return `
+          <div class="ht-wrap ht-plumbing">
+            <div class="ht-plumb-bar">
+              <span>${esc(p.bizName.toUpperCase())}</span>
+              <span class="is-urgent">24/7 DISPATCH · 45 MIN ETA</span>
+            </div>
+            <div class="ht-plumb-body">
+              <div class="ht-plumb-hero">
+                <div>
+                  <h3>Fast Leaks Fixed. <span>Clean Work.</span></h3>
+                  <p>Licensed local plumbers · Upfront flat-rate pricing before we start.</p>
+                </div>
+                <span class="ht-plumb-btn">Call Dispatch</span>
+              </div>
+              <div class="ht-plumb-steps">
+                <div class="ht-plumb-step"><i>01</i> Call or Book</div>
+                <div class="ht-plumb-step"><i>02</i> Upfront Quote</div>
+                <div class="ht-plumb-step"><i>03</i> Fixed Today</div>
+              </div>
+              <div class="ht-plumb-plans">
+                <div class="ht-plumb-plan"><strong>Drain Shield</strong><span>$99 / visit</span></div>
+                <div class="ht-plumb-plan"><strong>Heater Care</strong><span>$149 / yr</span></div>
+                <div class="ht-plumb-plan"><strong>Annual Check</strong><span>$19 / mo</span></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (slug === "roofing") {
+        return `
+          <div class="ht-wrap ht-roofing">
+            <div class="ht-roof-hero">
+              <div class="ht-roof-left">
+                <div class="ht-roof-kicker">${esc(p.bizName)}</div>
+                <h3>Built for <span>Midwest Storms.</span></h3>
+                <span class="ht-roof-cta">Free Storm Inspection</span>
+              </div>
+              <div class="ht-roof-right">
+                <div class="ht-roof-check">${renderIcon("check")} Hail &amp; wind photo report</div>
+                <div class="ht-roof-check">${renderIcon("check")} Adjuster walk-through</div>
+                <div class="ht-roof-check">${renderIcon("check")} Insurance claim docs</div>
+              </div>
+            </div>
+            <div class="ht-roof-mats">
+              <div class="ht-roof-mats-label">Material Comparison</div>
+              <div class="ht-roof-mat-row">
+                <div class="ht-roof-mat"><strong>Arch. Shingle</strong><span>30-Yr · Best Value</span></div>
+                <div class="ht-roof-mat"><strong>Standing Seam</strong><span>50-Yr · Storm Rated</span></div>
+                <div class="ht-roof-mat"><strong>Flat EPDM</strong><span>Commercial Grade</span></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (slug === "painting") {
+        return `
+          <div class="ht-wrap ht-painting">
+            <div class="ht-paint-head">
+              <h3>Clean Lines. <span>Durable Finishes.</span></h3>
+              <span style="font-family:var(--font-mono);font-size:0.64rem;color:#9ca3af;">${esc(p.bizName)}</span>
+            </div>
+            <div class="ht-paint-rooms">
+              <div class="ht-paint-room">
+                <div class="ht-paint-swatch" style="background:linear-gradient(135deg,#334155,#1e293b);">Walls &amp; Trim</div>
+                <div class="ht-paint-room-meta">${renderIcon("palette")} Interior</div>
+              </div>
+              <div class="ht-paint-room">
+                <div class="ht-paint-swatch" style="background:linear-gradient(135deg,#475569,#292524);">Siding &amp; Decks</div>
+                <div class="ht-paint-room-meta">${renderIcon("home")} Exterior</div>
+              </div>
+              <div class="ht-paint-room">
+                <div class="ht-paint-swatch" style="background:linear-gradient(135deg,#854d0e,#3f3f46);">Factory Spray</div>
+                <div class="ht-paint-room-meta">${renderIcon("brush")} Cabinets</div>
+              </div>
+            </div>
+            <div class="ht-sheen-guide">
+              <span style="font-size:0.64rem;color:#9ca3af;font-weight:700;">Finish Sheen:</span>
+              <div class="ht-sheen-pills">
+                <span class="ht-sheen-pill">Matte</span>
+                <span class="ht-sheen-pill is-hot">Eggshell</span>
+                <span class="ht-sheen-pill">Satin</span>
+                <span class="ht-sheen-pill">Semi-Gloss</span>
+              </div>
+            </div>
+            <div class="ht-paint-bar">
+              <span>Written estimate within 24 hours</span>
+              <span class="ht-paint-cta">Get Paint Estimate →</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // Auto Detailing: High-contrast obsidian studio + vehicle selector + tiers
+      return `
+        <div class="ht-wrap ht-detailing">
+          <div class="ht-det-head">
+            <h3>Showroom <span>Finish.</span></h3>
+            <div class="ht-veh-pills">
+              <span class="ht-veh-pill">Sedan</span>
+              <span class="ht-veh-pill is-active">SUV</span>
+              <span class="ht-veh-pill">Truck</span>
+            </div>
+          </div>
+          <div class="ht-det-tiers">
+            <div class="ht-det-tier">
+              <div class="ht-det-tier-top">${renderIcon("car")}</div>
+              <strong>Full Reset</strong>
+              <span class="ht-det-price">$249</span>
+              <small>Deep interior + wash &amp; seal</small>
+            </div>
+            <div class="ht-det-tier is-featured">
+              <div class="ht-det-tier-top">${renderIcon("sparkle")}</div>
+              <strong>1-Step Polish</strong>
+              <span class="ht-det-price">$349</span>
+              <small>Swirl removal &amp; gloss</small>
+            </div>
+            <div class="ht-det-tier">
+              <div class="ht-det-tier-top">${renderIcon("shield")}</div>
+              <strong>5-Yr Ceramic</strong>
+              <span class="ht-det-price">$899</span>
+              <small>Hydrophobic paint armor</small>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.65rem;color:#94a3b8;padding-top:4px;border-top:1px solid #1f2735;">
+            <span>${esc(p.bizName)} · Mobile driveway service</span>
+            <span style="color:#06b6d4;font-weight:700;">Book Slot →</span>
+          </div>
+        </div>
+      `;
+    }
 
     function renderHeroInteractiveMockup() {
       const tabsWrap = document.getElementById("hero-mockup-tabs");
@@ -4137,6 +4861,7 @@
       const urlEl = document.getElementById("hero-mockup-url");
       const captionEl = document.getElementById("hero-mockup-caption");
       const openBtn = document.getElementById("hero-mockup-open-btn");
+      const liveLink = document.getElementById("hero-mockup-live-link");
       const cardEl = document.getElementById("hero-browser-mockup");
       if (!tabsWrap || !screenEl) return;
 
@@ -4144,14 +4869,15 @@
       tabsWrap.hidden = keysToRender.length <= 1;
 
       const drawHeroScreen = () => {
-        const p = DEMO_TRADE_PRESETS[activeHeroDemoSlug] || DEMO_TRADE_PRESETS.painting;
+        const slug = DEMO_TRADE_PRESETS[activeHeroDemoSlug] ? activeHeroDemoSlug : "salon";
+        const p = DEMO_TRADE_PRESETS[slug];
         urlEl.textContent = p.domain;
-        screenEl.style.background = `radial-gradient(circle 240px at 85% 20%, ${p.primaryColor}26, transparent 70%), linear-gradient(160deg, ${p.bgColor} 0%, #09090b 100%)`;
+        screenEl.style.background = "";
 
         if (!activeDemoKey) {
           tabsWrap.innerHTML = keysToRender.map((k) => {
             const item = DEMO_TRADE_PRESETS[k];
-            return `<button type="button" class="hero-mockup-tab ${k === activeHeroDemoSlug ? "is-active" : ""}" data-hero-demo="${esc(k)}">${esc(item.label)}</button>`;
+            return `<button type="button" class="hero-mockup-tab ${k === slug ? "is-active" : ""}" data-hero-demo="${esc(k)}">${esc(item.label)}</button>`;
           }).join("");
           tabsWrap.querySelectorAll("[data-hero-demo]").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -4162,57 +4888,29 @@
           });
         }
 
-        screenEl.innerHTML = `
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
-            <span style="font-family:var(--font-mono);font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;padding:3px 9px;border-radius:999px;background:${esc(p.primaryColor)}22;color:${esc(p.primaryColor)};border:1px solid ${esc(p.primaryColor)}55;">
-              ${esc(p.label)} Layout
-            </span>
-            <span style="font-size:0.74rem;color:#e2e8f0;font-weight:700;">${esc(p.bizName)}</span>
-          </div>
-          <h3 style="font-size:1.5rem;line-height:1.1;margin-bottom:8px;letter-spacing:-0.03em;">
-            <span style="color:#f8fafc;display:block;">${esc(p.heroWhite)}</span>
-            <span style="color:${esc(p.primaryColor)};display:block;">${esc(p.heroYellow)}</span>
-          </h3>
-          <p style="font-size:0.8rem;color:rgba(248,250,252,0.72);margin:0 0 15px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${esc(p.heroDesc)}</p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
-            <span style="background:${esc(p.primaryColor)};color:#09090b;font-weight:800;font-size:0.74rem;padding:7px 13px;border-radius:8px;">${esc(p.primaryCtaLabel)}</span>
-            <span style="background:rgba(255,255,255,0.07);color:#f8fafc;border:1px solid rgba(255,255,255,0.14);font-weight:700;font-size:0.74rem;padding:7px 12px;border-radius:8px;">24hr Quote Form</span>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
-            ${(p.services || []).slice(0, 3).map((sv) => `
-              <div style="padding:9px 10px;border-radius:9px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);">
-                <div style="font-size:0.95rem;margin-bottom:3px;">${esc(sv.icon)}</div>
-                <div style="font-size:0.7rem;font-weight:700;color:#f8fafc;line-height:1.25;">${esc(sv.title)}</div>
-              </div>
-            `).join("")}
-          </div>
-        `;
+        screenEl.innerHTML = renderTradeHeroLayout(slug, p);
+
+        if (liveLink) {
+          const liveUrl = new URL(window.location.href);
+          liveUrl.search = "";
+          liveUrl.hash = "";
+          liveUrl.searchParams.set("demo", slug);
+          liveLink.href = liveUrl.toString();
+          liveLink.hidden = Boolean(activeDemoKey);
+        }
 
         if (activeDemoKey) {
           captionEl.textContent = `${p.bizName} · Mobile-ready layout`;
           openBtn.textContent = "Request Estimate ↓";
           openBtn.onclick = () => navigateToHash("#estimate");
         } else {
-          captionEl.textContent = `Click tabs to test · ${p.bizName}`;
-          openBtn.textContent = "Desktop / Mobile Preview ↗";
-          openBtn.onclick = () => openDemoModal(activeHeroDemoSlug);
+          captionEl.textContent = `${p.bizName} · ${p.themeMode === "light" ? "Light" : "Dark"} layout`;
+          openBtn.textContent = "Desktop / Mobile Preview";
+          openBtn.onclick = () => openDemoModal(slug);
         }
       };
 
       drawHeroScreen();
-
-      // Subtle pointer-reactive 3D tilt on desktop
-      if (cardEl && window.matchMedia("(min-width: 961px) and (prefers-reduced-motion: no-preference)").matches) {
-        cardEl.onmousemove = (ev) => {
-          const rect = cardEl.getBoundingClientRect();
-          const x = (ev.clientX - rect.left) / rect.width - 0.5;
-          const y = (ev.clientY - rect.top) / rect.height - 0.5;
-          cardEl.style.transform = `rotateY(${(x * 7).toFixed(2)}deg) rotateX(${(-y * 6).toFixed(2)}deg) translateY(-3px)`;
-        };
-        cardEl.onmouseleave = () => {
-          cardEl.style.transform = "";
-        };
-      }
 
       clearInterval(heroAutoTimer);
       if (!activeDemoKey) {
@@ -4220,7 +4918,7 @@
           const idx = HERO_SHOWCASE_KEYS.indexOf(activeHeroDemoSlug);
           activeHeroDemoSlug = HERO_SHOWCASE_KEYS[(idx + 1) % HERO_SHOWCASE_KEYS.length];
           drawHeroScreen();
-        }, 5200);
+        }, 6000);
         cardEl?.addEventListener("mouseenter", () => clearInterval(heroAutoTimer), { once: true });
       }
     }
