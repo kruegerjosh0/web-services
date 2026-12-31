@@ -67,6 +67,61 @@ export function resolveThemeMode(preset, bgHex) {
 }
 
 // ============================================================
+// CLEAN INLINE SVG ICON SYSTEM (Zero-Emoji Defaults)
+// ============================================================
+export const ICON_SVGS = {
+  droplet: `<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>`,
+  flame: `<path d="M12 2c.5 3.5-2.5 5-2.5 8a3.5 3.5 0 0 0 7 0c0-2-1-3.5-1-3.5S19 9 19 13a7 7 0 1 1-14 0c0-4 3.5-7 7-11z"/>`,
+  pipe: `<path d="M4 9h10a3 3 0 0 1 3 3v8"/><path d="M4 13h10"/><path d="M14 20h6"/><path d="M4 6v10"/>`,
+  wrench: `<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>`,
+  shield: `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>`,
+  valve: `<circle cx="12" cy="12" r="4"/><path d="M12 2v6M12 16v6M4 12h4M16 12h4M8 2h8"/>`,
+  building: `<rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h2M14 6h2M8 10h2M14 10h2M8 14h2M14 14h2"/>`,
+  home: `<path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/>`,
+  leaf: `<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>`,
+  tree: `<path d="M12 2L6 10h3l-4 7h14l-4-7h3z"/><path d="M12 17v5"/>`,
+  layers: `<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>`,
+  "cloud-rain": `<path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.8A7 7 0 1 0 4 14.9"/><path d="M8 19v2M12 17v4M16 19v2"/>`,
+  grid: `<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>`,
+  hammer: `<path d="M15 12l-8.5 8.5a2.12 2.12 0 1 1-3-3L12 9"/><path d="M17.64 15L22 10.64"/><path d="M20.91 11.7l-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/>`,
+  tool: `<path d="M12 2l3 3-9 9-3-3z"/><path d="M15 5l4 4"/><path d="M5 19l-2 2"/><circle cx="17" cy="17" r="4"/>`,
+  stairs: `<path d="M4 20h16V4"/><path d="M4 20v-4h4v-4h4V8h4V4"/>`,
+  clipboard: `<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/>`,
+  car: `<path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/><path d="M9.5 17h5"/>`,
+  sparkle: `<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>`,
+  scissors: `<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/>`,
+  gem: `<polygon points="6 3 18 3 22 9 12 22 2 9 6 3"/><path d="M2 9h20"/>`,
+  palette: `<circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.12-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/>`,
+  brush: `<path d="M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/>`,
+  bolt: `<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>`,
+  target: `<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>`,
+  sliders: `<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>`,
+  check: `<polyline points="20 6 9 17 4 12"/>`,
+  star: `<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>`
+};
+
+const LEGACY_EMOJI_ICON_MAP = {
+  "💧": "droplet", "🔥": "flame", "🚿": "pipe", "🔧": "wrench",
+  "🛡️": "shield", "🛡": "shield", "🚰": "valve", "🏢": "building",
+  "🏠": "home", "🏡": "home", "🌿": "leaf", "🌳": "tree",
+  "🪨": "layers", "🌧️": "cloud-rain", "🌧": "cloud-rain", "🧱": "grid",
+  "🔨": "hammer", "🛠️": "tool", "🛠": "tool", "🪜": "stairs",
+  "📋": "clipboard", "🚘": "car", "✨": "sparkle", "✂️": "scissors",
+  "✂": "scissors", "💇": "sparkle", "💅": "gem", "🎨": "palette",
+  "🖌️": "brush", "🖌": "brush", "⚡": "bolt", "🎯": "target",
+  "🎛️": "sliders", "🎛": "sliders", "✓": "check", "✦": "sparkle"
+};
+
+export function renderIcon(nameOrLegacy, fallback = "sparkle") {
+  const raw = String(nameOrLegacy || "").trim();
+  const key = ICON_SVGS[raw]
+    ? raw
+    : (LEGACY_EMOJI_ICON_MAP[raw] || fallback);
+  const paths = ICON_SVGS[key] || ICON_SVGS.sparkle;
+  return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+}
+
+// ============================================================
 // APPLY THEME TOKENS, POLARITY & LAYOUT ARCHITECTURE
 // ============================================================
 export function applyDesignTokens(data, slug) {
@@ -128,20 +183,27 @@ export function applyDesignTokens(data, slug) {
   body.dataset.elevation = preset.cardElevation || "glass";
   body.dataset.buttonStyle = t.buttonStyle === "outline" ? "outline" : (preset.buttonStyle || "solid");
 
-  // Load distinct industry font pairing
+  // 4 separate per-area font roles (per-template defaults + per-role Firestore overrides)
   const headingFont = t.headingFont || preset.headingFont || t.fontFamily || "Plus Jakarta Sans";
   const bodyFont = t.bodyFont || preset.bodyFont || t.fontFamily || "Inter";
+  const brandFont = t.brandFont || preset.brandFont || bodyFont || "Inter";
+  const numFont = t.numFont || t.priceFont || preset.numFont || bodyFont || "Inter";
+
   const families = Array.from(new Set([
+    FONT_MAP[brandFont] || FONT_MAP.Inter,
     FONT_MAP[headingFont] || FONT_MAP["Plus Jakarta Sans"],
     FONT_MAP[bodyFont] || FONT_MAP.Inter,
+    FONT_MAP[numFont] || FONT_MAP.Inter,
     "JetBrains+Mono:wght@500;700"
   ]));
   const fontLink = document.getElementById("dynamic-fonts-link");
   if (fontLink) {
     fontLink.href = `https://fonts.googleapis.com/css2?${families.map((f) => `family=${f}`).join("&")}&display=swap`;
   }
+  root.setProperty("--font-brand", `"${brandFont}", system-ui, sans-serif`);
   root.setProperty("--font-heading", `"${headingFont}", "Plus Jakarta Sans", system-ui, sans-serif`);
   root.setProperty("--font-body", `"${bodyFont}", system-ui, sans-serif`);
+  root.setProperty("--font-num", `"${numFont}", system-ui, sans-serif`);
 
   const metaTheme = document.getElementById("meta-theme-color");
   if (metaTheme) metaTheme.content = bg;
@@ -193,7 +255,7 @@ export function renderTradeHeroCompanion(preset, phoneText) {
         <div class="companion-quick-list">
           ${items.map((it) => `
             <button type="button" class="companion-quick-btn" data-prefill-note="${esc(it.note || it.label)}">
-              <span>${esc(it.icon || "⚡")} ${esc(it.label)}</span>
+              <span class="companion-btn-label">${renderIcon(it.icon, "bolt")}<span>${esc(it.label)}</span></span>
               <span class="companion-eta">${esc(it.eta || "Fast ETA")}</span>
             </button>
           `).join("")}
@@ -235,7 +297,7 @@ export function renderTradeHeroCompanion(preset, phoneText) {
           <span>Half &amp; Full Day Rates</span>
         </div>
         <ul class="ticket-list">
-          ${checks.map((c) => `<li><span>✓</span> ${esc(c)}</li>`).join("")}
+          ${checks.map((c) => `<li><span class="check-icon">${renderIcon("check")}</span> ${esc(c)}</li>`).join("")}
         </ul>
         <a class="btn btn-primary" href="#estimate" style="width:100%;margin-top:14px;">Text or Send Your List →</a>
       </div>
@@ -327,7 +389,7 @@ export function renderIndustryModule(preset, sectionEl, onPrefillQuote) {
         ${(mod.items || []).map((it) => `
           <button type="button" class="emergency-card" data-prefill-note="${esc(it.note || it.label)}">
             <div class="emergency-card-top">
-              <span class="emergency-icon">${esc(it.icon || "⚡")}</span>
+              <span class="emergency-icon">${renderIcon(it.icon, "bolt")}</span>
               <span class="emergency-eta">${esc(it.eta || "Fast Dispatch")}</span>
             </div>
             <h3>${esc(it.label)}</h3>
@@ -403,7 +465,7 @@ export function renderIndustryModule(preset, sectionEl, onPrefillQuote) {
       <div class="feature-strip-grid">
         ${(mod.items || []).map((it) => `
           <article class="feature-strip-card">
-            <span class="feature-strip-icon">${esc(it.icon || "✦")}</span>
+            <span class="feature-strip-icon">${renderIcon(it.icon, "sparkle")}</span>
             <h3>${esc(it.title)}</h3>
             <p>${esc(it.desc)}</p>
           </article>
@@ -542,7 +604,7 @@ export function renderServicesByArchitecture(preset, servicesList, gridEl, onPre
   if (arch === "icon-list-2col") {
     gridEl.innerHTML = servicesList.map((s) => `
       <article class="service-h-item">
-        <span class="service-h-icon">${esc(s.icon || "✦")}</span>
+        <span class="service-h-icon">${renderIcon(s.icon, "wrench")}</span>
         <div class="service-h-body">
           <div class="service-h-top">
             <h3>${esc(s.title || "")}</h3>
@@ -561,7 +623,7 @@ export function renderServicesByArchitecture(preset, servicesList, gridEl, onPre
       <details class="service-acc-item" ${idx === 0 ? "open" : ""}>
         <summary>
           <span class="service-acc-left">
-            <span class="service-acc-icon">${esc(s.icon || "✓")}</span>
+            <span class="service-acc-icon">${renderIcon(s.icon, "check")}</span>
             <strong>${esc(s.title || "")}</strong>
           </span>
           <span class="service-acc-toggle">Checklist</span>
@@ -570,7 +632,7 @@ export function renderServicesByArchitecture(preset, servicesList, gridEl, onPre
           <p>${esc(s.description || "")}</p>
           ${Array.isArray(s.checklist) && s.checklist.length > 0 ? `
             <ul class="service-acc-checklist">
-              ${s.checklist.map((item) => `<li><span>✓</span> ${esc(item)}</li>`).join("")}
+              ${s.checklist.map((item) => `<li><span class="check-icon">${renderIcon("check")}</span> ${esc(item)}</li>`).join("")}
             </ul>
           ` : ""}
         </div>
@@ -584,7 +646,7 @@ export function renderServicesByArchitecture(preset, servicesList, gridEl, onPre
     gridEl.innerHTML = servicesList.map((s, idx) => `
       <article class="service-zigzag-row ${idx % 2 === 1 ? "is-reversed" : ""}">
         <div class="zigzag-visual">
-          <span class="zigzag-big-icon">${esc(s.icon || "✦")}</span>
+          <span class="zigzag-big-icon">${renderIcon(s.icon, "sparkle")}</span>
           <span class="zigzag-tag">${esc(s.tag || `Specialty 0${idx + 1}`)}</span>
         </div>
         <div class="zigzag-copy">
@@ -606,7 +668,7 @@ export function renderServicesByArchitecture(preset, servicesList, gridEl, onPre
   gridEl.innerHTML = servicesList.map((s) => `
     <article class="value-pillar">
       <div class="value-pillar-top">
-        <span class="value-icon-chip">${esc(s.icon || "✦")}</span>
+        <span class="value-icon-chip">${renderIcon(s.icon, "sparkle")}</span>
         ${s.meta ? `<span class="service-h-meta">${esc(s.meta)}</span>` : ""}
       </div>
       <h3>${esc(s.title || "")}</h3>

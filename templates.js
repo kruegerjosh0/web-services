@@ -114,8 +114,10 @@ export const DEMO_TRADE_PRESETS = {
     cardRadius: "4px",
     buttonStyle: "solid",
     cardElevation: "bordered",
+    brandFont: "Inter",
     headingFont: "Barlow Condensed",
     bodyFont: "Inter",
+    numFont: "Inter",
     sectionOrder: ["hero", "industryModule", "services", "gallery", "reviews", "faq", "estimate"],
 
     dispatchBar: {
@@ -131,7 +133,7 @@ export const DEMO_TRADE_PRESETS = {
     secondaryCtaLabel: "Request Flat-Rate Quote",
     proof: [
       { value: "24/7", label: "Emergency Dispatch" },
-      { value: "4.9 ★", label: "210+ Local Reviews" },
+      { value: "4.9 / 5", label: "210+ Local Reviews" },
       { value: "Flat-Rate", label: "Upfront Written Quotes" }
     ],
 
@@ -141,20 +143,20 @@ export const DEMO_TRADE_PRESETS = {
       heading: "What issue can we solve right now?",
       sub: "Tap your plumbing emergency to pre-fill your quote or jump straight to priority dispatch.",
       items: [
-        { id: "leak", icon: "💧", label: "Active Leak / Burst Pipe", eta: "60–90 min ETA", note: "Emergency water leak or burst pipe — need fast shutoff & repair." },
-        { id: "water-heater", icon: "🔥", label: "No Hot Water / Heater Out", eta: "Same-day install", note: "Water heater out or leaking — need tank or tankless quote." },
-        { id: "drain", icon: "🚿", label: "Main Sewer or Drain Clog", eta: "Hydro-jet ready", note: "Backed-up drain or main sewer line clog needing camera/clearing." },
-        { id: "sump", icon: "🏠", label: "Sump Pump / Basement Water", eta: "Priority route", note: "Sump pump failure or backup battery check requested." }
+        { id: "leak", icon: "droplet", label: "Active Leak / Burst Pipe", eta: "60–90 min ETA", note: "Emergency water leak or burst pipe — need fast shutoff & repair." },
+        { id: "water-heater", icon: "flame", label: "No Hot Water / Heater Out", eta: "Same-day install", note: "Water heater out or leaking — need tank or tankless quote." },
+        { id: "drain", icon: "pipe", label: "Main Sewer or Drain Clog", eta: "Hydro-jet ready", note: "Backed-up drain or main sewer line clog needing camera/clearing." },
+        { id: "sump", icon: "home", label: "Sump Pump / Basement Water", eta: "Priority route", note: "Sump pump failure or backup battery check requested." }
       ]
     },
 
     services: [
-      { title: "Leak Detection & Pipe Repair", icon: "🔧", meta: "Copper & PEX", description: "Pinpoint diagnostics and durable copper or PEX pipe repairs without tearing out unnecessary drywall." },
-      { title: "Water Heater Installation", icon: "🔥", meta: "Same-Day", description: "Tank and high-efficiency tankless water heater replacements, expansion tanks, and annual flushes." },
-      { title: "Drain Cleaning & Hydro-Jetting", icon: "🚿", meta: "Camera Included", description: "Clearing stubborn kitchen, bath, and main sewer line clogs with full HD video verification." },
-      { title: "Sump Pumps & Backups", icon: "🛡️", meta: "Battery Backup", description: "Heavy-duty cast-iron sump pumps and water-powered backup systems built for spring thaws." },
-      { title: "Fixture & Valve Upgrades", icon: "🚰", meta: "Upfront Flat Fee", description: "Quarter-turn shutoff valves, hose bibbs, kitchen faucets, disposals, and comfort-height toilets." },
-      { title: "Commercial Service Plumbing", icon: "🏢", meta: "Net-30 Accounts", description: "Grease-line jetting, backflow testing, and priority maintenance for restaurants and property managers." }
+      { title: "Leak Detection & Pipe Repair", icon: "wrench", meta: "Copper & PEX", description: "Pinpoint diagnostics and durable copper or PEX pipe repairs without tearing out unnecessary drywall." },
+      { title: "Water Heater Installation", icon: "flame", meta: "Same-Day", description: "Tank and high-efficiency tankless water heater replacements, expansion tanks, and annual flushes." },
+      { title: "Drain Cleaning & Hydro-Jetting", icon: "pipe", meta: "Camera Included", description: "Clearing stubborn kitchen, bath, and main sewer line clogs with full HD video verification." },
+      { title: "Sump Pumps & Backups", icon: "shield", meta: "Battery Backup", description: "Heavy-duty cast-iron sump pumps and water-powered backup systems built for spring thaws." },
+      { title: "Fixture & Valve Upgrades", icon: "valve", meta: "Upfront Flat Fee", description: "Quarter-turn shutoff valves, hose bibbs, kitchen faucets, disposals, and comfort-height toilets." },
+      { title: "Commercial Service Plumbing", icon: "building", meta: "Net-30 Accounts", description: "Grease-line jetting, backflow testing, and priority maintenance for restaurants and property managers." }
     ],
 
     projects: [
@@ -198,8 +200,10 @@ export const DEMO_TRADE_PRESETS = {
     cardRadius: "18px",
     buttonStyle: "solid",
     cardElevation: "bordered",
+    brandFont: "DM Sans",
     headingFont: "Fraunces",
     bodyFont: "DM Sans",
+    numFont: "DM Sans",
     sectionOrder: ["hero", "services", "industryModule", "gallery", "reviews", "faq", "estimate"],
 
     heroWhite: "Crisp Cuts.",
@@ -210,7 +214,7 @@ export const DEMO_TRADE_PRESETS = {
     proof: [
       { value: "Same-Day", label: "Weekly Mow Route" },
       { value: "140+", label: "Local Properties" },
-      { value: "5.0 ★", label: "Neighborhood Favorite" }
+      { value: "5.0 / 5", label: "Neighborhood Favorite" }
     ],
 
     industryModule: {
@@ -226,9 +230,9 @@ export const DEMO_TRADE_PRESETS = {
     },
 
     services: [
-      { title: "Weekly Mowing & Crisp Edging", icon: "🌿", tag: "Residential & HOA", description: "Reliable weekly cuts with sharp blades, vertical sidewalk edging, string trimming around trees, and spotless blown driveways." },
-      { title: "Mulch, Shrubs & Seasonal Cleanups", icon: "🌳", tag: "Curb Appeal", description: "Spring and fall leaf cleanups, ornamental shrub sculpting, weed-barrier prep, and rich dark-dyed hardwood mulch installations." },
-      { title: "Paver Patios & Retaining Walls", icon: "🪨", tag: "Hardscaping", description: "Built-to-last front walkways, backyard seating patios, fire pits, natural stone borders, and yard drainage grading." }
+      { title: "Weekly Mowing & Crisp Edging", icon: "leaf", tag: "Residential & HOA", description: "Reliable weekly cuts with sharp blades, vertical sidewalk edging, string trimming around trees, and spotless blown driveways." },
+      { title: "Mulch, Shrubs & Seasonal Cleanups", icon: "tree", tag: "Curb Appeal", description: "Spring and fall leaf cleanups, ornamental shrub sculpting, weed-barrier prep, and rich dark-dyed hardwood mulch installations." },
+      { title: "Paver Patios & Retaining Walls", icon: "layers", tag: "Hardscaping", description: "Built-to-last front walkways, backyard seating patios, fire pits, natural stone borders, and yard drainage grading." }
     ],
 
     projects: [
@@ -271,8 +275,10 @@ export const DEMO_TRADE_PRESETS = {
     cardRadius: "0px",
     buttonStyle: "solid",
     cardElevation: "bordered",
+    brandFont: "Inter",
     headingFont: "Oswald",
     bodyFont: "Inter",
+    numFont: "Inter",
     sectionOrder: ["hero", "industryModule", "services", "gallery", "reviews", "faq", "estimate"],
 
     dispatchBar: {
@@ -305,9 +311,9 @@ export const DEMO_TRADE_PRESETS = {
     },
 
     services: [
-      { title: "Full Roof Replacement", icon: "🏠", meta: "50-Yr Warranty", description: "Owens Corning architectural shingles, full ice & water shield, ridge ventilation, and spotless tarped cleanup." },
-      { title: "Storm & Flashing Repair", icon: "🌧️", meta: "Honest Diagnostics", description: "Chimney flashing, valley leaks, pipe boots, and wind-damaged shingle repairs without pushy upsells." },
-      { title: "Seamless Gutters & Guards", icon: "💧", meta: "6-Inch Custom", description: "Site-rolled heavy aluminum gutters, oversized downspouts, and surgical stainless micro-mesh guards." }
+      { title: "Full Roof Replacement", icon: "home", meta: "50-Yr Warranty", description: "Owens Corning architectural shingles, full ice & water shield, ridge ventilation, and spotless tarped cleanup." },
+      { title: "Storm & Flashing Repair", icon: "cloud-rain", meta: "Honest Diagnostics", description: "Chimney flashing, valley leaks, pipe boots, and wind-damaged shingle repairs without pushy upsells." },
+      { title: "Seamless Gutters & Guards", icon: "droplet", meta: "6-Inch Custom", description: "Site-rolled heavy aluminum gutters, oversized downspouts, and surgical stainless micro-mesh guards." }
     ],
 
     projects: [
@@ -350,8 +356,10 @@ export const DEMO_TRADE_PRESETS = {
     cardRadius: "6px",
     buttonStyle: "solid",
     cardElevation: "bordered",
+    brandFont: "Work Sans",
     headingFont: "Work Sans",
     bodyFont: "Inter",
+    numFont: "Inter",
     sectionOrder: ["hero", "industryModule", "services", "gallery", "reviews", "faq", "estimate"],
 
     heroWhite: "One Call for Your",
@@ -362,7 +370,7 @@ export const DEMO_TRADE_PRESETS = {
     proof: [
       { value: "Half / Full", label: "Transparent Day Rates" },
       { value: "Text Photo", label: "Fast Ballpark Quotes" },
-      { value: "5.0 ★", label: "Repeat Local Clients" }
+      { value: "5.0 / 5", label: "Repeat Local Clients" }
     ],
 
     industryModule: {
@@ -381,12 +389,12 @@ export const DEMO_TRADE_PRESETS = {
     },
 
     services: [
-      { title: "Drywall Patching & Texture", icon: "🧱", meta: "Paint-Ready", description: "Seamless hole repairs, water-stain ceiling patches, tape seams, and knockdown texture matching." },
-      { title: "Trim, Baseboards & Doors", icon: "🔨", meta: "Finish Carpentry", description: "Interior pre-hung doors, sticking patio sliders, shoe molding, locksets, and casing upgrades." },
-      { title: "Fixtures, Fans & Mounting", icon: "🛠️", meta: "Clean Installs", description: "TV wall mounting with hidden cords, ceiling fans, smart locks, towel bars, and garage shelving." },
-      { title: "Minor Plumbing & Caulk", icon: "🚰", meta: "Leak-Free", description: "Kitchen/bath faucets, under-sink traps, tub recaulking, grout touch-ups, and showerheads." },
-      { title: "Deck & Exterior Fixes", icon: "🪜", meta: "Weatherproof", description: "Rotted deck board replacement, stair treads, composite rails, fascia trim, and storm doors." },
-      { title: "Realtor Inspection Lists", icon: "📋", meta: "Fast Turnaround", description: "Reliable pre-listing prep and home-inspection repair punch lists completed before closing." }
+      { title: "Drywall Patching & Texture", icon: "grid", meta: "Paint-Ready", description: "Seamless hole repairs, water-stain ceiling patches, tape seams, and knockdown texture matching." },
+      { title: "Trim, Baseboards & Doors", icon: "hammer", meta: "Finish Carpentry", description: "Interior pre-hung doors, sticking patio sliders, shoe molding, locksets, and casing upgrades." },
+      { title: "Fixtures, Fans & Mounting", icon: "tool", meta: "Clean Installs", description: "TV wall mounting with hidden cords, ceiling fans, smart locks, towel bars, and garage shelving." },
+      { title: "Minor Plumbing & Caulk", icon: "valve", meta: "Leak-Free", description: "Kitchen/bath faucets, under-sink traps, tub recaulking, grout touch-ups, and showerheads." },
+      { title: "Deck & Exterior Fixes", icon: "stairs", meta: "Weatherproof", description: "Rotted deck board replacement, stair treads, composite rails, fascia trim, and storm doors." },
+      { title: "Realtor Inspection Lists", icon: "clipboard", meta: "Fast Turnaround", description: "Reliable pre-listing prep and home-inspection repair punch lists completed before closing." }
     ],
 
     projects: [
@@ -429,8 +437,10 @@ export const DEMO_TRADE_PRESETS = {
     cardRadius: "12px",
     buttonStyle: "solid",
     cardElevation: "glow",
+    brandFont: "Space Grotesk",
     headingFont: "Syne",
     bodyFont: "Inter",
+    numFont: "Inter",
     sectionOrder: ["hero", "services", "industryModule", "gallery", "reviews", "faq", "estimate"],
 
     heroWhite: "Showroom Shine",
@@ -441,7 +451,7 @@ export const DEMO_TRADE_PRESETS = {
     proof: [
       { value: "100% Mobile", label: "Onboard Spot-Free Water" },
       { value: "5-Year", label: "Ceramic Protection" },
-      { value: "4.9 ★", label: "180+ Enthusiasts" }
+      { value: "4.9 / 5", label: "180+ Enthusiasts" }
     ],
 
     industryModule: {
@@ -450,9 +460,9 @@ export const DEMO_TRADE_PRESETS = {
       heading: "We bring our own power, steam & deionized water",
       sub: "Zero hose hookups or garage outlets required—park in your driveway or office lot and come back to a mirror finish.",
       items: [
-        { icon: "💧", title: "Deionized Rinse", desc: "Zero mineral water spots even in direct sun." },
-        { icon: "🔥", title: "212°F Heated Steam", desc: "Deep-cleans leather, vents & salt-stained carpets." },
-        { icon: "🛡️", title: "SiO₂ Ceramic Shield", desc: "Blocks road salt, bug acid & UV clearcoat fade." }
+        { icon: "droplet", title: "Deionized Rinse", desc: "Zero mineral water spots even in direct sun." },
+        { icon: "flame", title: "212°F Heated Steam", desc: "Deep-cleans leather, vents & salt-stained carpets." },
+        { icon: "shield", title: "SiO₂ Ceramic Shield", desc: "Blocks road salt, bug acid & UV clearcoat fade." }
       ]
     },
 
@@ -479,9 +489,9 @@ export const DEMO_TRADE_PRESETS = {
     ],
 
     services: [
-      { title: "Full Interior & Exterior Reset", icon: "🚘", description: "pH-neutral foam bath, iron decon, steam sanitation, and heated carpet extraction." },
-      { title: "Paint Correction & Gloss Polish", icon: "✨", description: "Machine removal of wash swirls, oxidation, and light surface scratches." },
-      { title: "Ceramic Coating Packages", icon: "🛡️", description: "Slick hydrophobic shield against Midwest road salt, bug acid, and UV fade." }
+      { title: "Full Interior & Exterior Reset", icon: "car", description: "pH-neutral foam bath, iron decon, steam sanitation, and heated carpet extraction." },
+      { title: "Paint Correction & Gloss Polish", icon: "sparkle", description: "Machine removal of wash swirls, oxidation, and light surface scratches." },
+      { title: "Ceramic Coating Packages", icon: "shield", description: "Slick hydrophobic shield against Midwest road salt, bug acid, and UV fade." }
     ],
 
     projects: [
@@ -524,8 +534,10 @@ export const DEMO_TRADE_PRESETS = {
     cardRadius: "24px",
     buttonStyle: "solid",
     cardElevation: "soft-shadow",
+    brandFont: "DM Sans",
     headingFont: "Playfair Display",
     bodyFont: "DM Sans",
+    numFont: "DM Sans",
     sectionOrder: ["hero", "services", "gallery", "reviews", "faq", "estimate"],
 
     heroWhite: "Fresh Styles.",
@@ -536,7 +548,7 @@ export const DEMO_TRADE_PRESETS = {
     booking: { label: "Book Online", url: "#estimate" },
     proof: [
       { value: "Online", label: "24/7 Easy Booking" },
-      { value: "5.0 ★", label: "320+ Guest Reviews" },
+      { value: "5.0 / 5", label: "320+ Guest Reviews" },
       { value: "Boutique", label: "1-on-1 Chair Time" }
     ],
 
@@ -571,9 +583,9 @@ export const DEMO_TRADE_PRESETS = {
     ],
 
     services: [
-      { title: "Precision Cuts & Blowouts", icon: "✂️", description: "Tailored haircuts, scalp massage, and signature bouncy blowout styling." },
-      { title: "Dimensional Color & Balayage", icon: "💇", description: "Lived-in blonding, root melts, custom glosses, and grey blending." },
-      { title: "Structured Gel & Nail Care", icon: "💅", description: "Clean cuticle care, builder gel overlays, and minimal editorial nail art." }
+      { title: "Precision Cuts & Blowouts", icon: "scissors", description: "Tailored haircuts, scalp massage, and signature bouncy blowout styling." },
+      { title: "Dimensional Color & Balayage", icon: "sparkle", description: "Lived-in blonding, root melts, custom glosses, and grey blending." },
+      { title: "Structured Gel & Nail Care", icon: "gem", description: "Clean cuticle care, builder gel overlays, and minimal editorial nail art." }
     ],
 
     projects: [
@@ -616,8 +628,10 @@ export const DEMO_TRADE_PRESETS = {
     cardRadius: "8px",
     buttonStyle: "solid",
     cardElevation: "bordered",
+    brandFont: "Manrope",
     headingFont: "Manrope",
     bodyFont: "Inter",
+    numFont: "Inter",
     sectionOrder: ["hero", "services", "industryModule", "gallery", "reviews", "faq", "estimate"],
 
     heroWhite: "Clean Lines.",
@@ -628,7 +642,7 @@ export const DEMO_TRADE_PRESETS = {
     proof: [
       { value: "3-Yr", label: "Written Craft Warranty" },
       { value: "Dust-Free", label: "HEPA Sanding Prep" },
-      { value: "5.0 ★", label: "Top-Rated Local Crew" }
+      { value: "5.0 / 5", label: "Top-Rated Local Crew" }
     ],
 
     industryModule: {
@@ -646,9 +660,9 @@ export const DEMO_TRADE_PRESETS = {
     },
 
     services: [
-      { title: "Interior Walls, Ceilings & Trim", icon: "🎨", tag: "HEPA Dust-Free Prep", description: "Thorough drywall patching, crisp taped cut lines, HEPA sanding, and washable premium matte or eggshell coatings." },
-      { title: "Exterior Siding, Brick & Decks", icon: "🏡", tag: "Weather-Shield", description: "Soft power washing, thorough scraping, oil/bonding primers, and UV-resistant architectural topcoats built for Midwest winters." },
-      { title: "Factory-Smooth Cabinet Refinishing", icon: "🖌️", tag: "KCMA Enamel", description: "Degreased, disassembled, primed, and fine-finish HVLP sprayed in a dust-controlled booth for a rock-hard custom cabinet finish." }
+      { title: "Interior Walls, Ceilings & Trim", icon: "palette", tag: "HEPA Dust-Free Prep", description: "Thorough drywall patching, crisp taped cut lines, HEPA sanding, and washable premium matte or eggshell coatings." },
+      { title: "Exterior Siding, Brick & Decks", icon: "home", tag: "Weather-Shield", description: "Soft power washing, thorough scraping, oil/bonding primers, and UV-resistant architectural topcoats built for Midwest winters." },
+      { title: "Factory-Smooth Cabinet Refinishing", icon: "brush", tag: "KCMA Enamel", description: "Degreased, disassembled, primed, and fine-finish HVLP sprayed in a dust-controlled booth for a rock-hard custom cabinet finish." }
     ],
 
     projects: [
@@ -690,8 +704,10 @@ export const AGENCY_TEMPLATE_PRESET = {
   cardRadius: "16px",
   buttonStyle: "solid",
   cardElevation: "glass",
+  brandFont: "Plus Jakarta Sans",
   headingFont: "Plus Jakarta Sans",
-  bodyFont: "Inter"
+  bodyFont: "Inter",
+  numFont: "Inter"
 };
 
 export const ALL_DEMO_KEYS = [

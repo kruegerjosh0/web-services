@@ -2873,6 +2873,119 @@
         height: 340px;
       }
     }
+    /* ============================================================
+       PER-AREA FONT ROLES & CLEAN INLINE SVG ICONS
+       --font-brand (wordmark) | --font-heading | --font-body | --font-num
+       ============================================================ */
+    :root {
+      --font-brand: "Plus Jakarta Sans", system-ui, sans-serif;
+      --font-num: "Inter", system-ui, sans-serif;
+    }
+    .brand-name-text {
+      font-family: var(--font-brand);
+      font-size: clamp(0.9rem, 2.5vw, 1.06rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: visible;
+      text-overflow: clip;
+    }
+    @media (max-width: 480px) {
+      .brand-name-text {
+        font-size: 0.88rem;
+        white-space: normal;
+        max-width: 170px;
+      }
+    }
+    .price-amount,
+    .tier-matrix-price,
+    .service-menu-price,
+    .arch-price,
+    .proof-val,
+    .industrial-metric-val,
+    .addon-price,
+    .companion-eta,
+    .emergency-eta,
+    .gs-counter {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .ui-icon {
+      width: 1.12em;
+      height: 1.12em;
+      display: inline-block;
+      vertical-align: -0.18em;
+      flex-shrink: 0;
+    }
+    .companion-btn-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .companion-btn-label .ui-icon {
+      color: var(--primary);
+    }
+    .check-icon {
+      display: inline-flex;
+      align-items: center;
+      color: var(--primary);
+      margin-right: 4px;
+    }
+    .check-icon .ui-icon {
+      width: 0.95em;
+      height: 0.95em;
+    }
+    .emergency-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius, 6px);
+      background: color-mix(in srgb, var(--primary) 12%, transparent);
+      color: var(--primary);
+    }
+    .feature-strip-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius, 8px);
+      background: color-mix(in srgb, var(--primary) 12%, transparent);
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .zigzag-big-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 10px;
+      border-radius: var(--radius, 12px);
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+    }
+    .zigzag-big-icon .ui-icon {
+      width: 28px;
+      height: 28px;
+    }
+    .service-h-icon .ui-icon,
+    .service-acc-icon .ui-icon,
+    .value-icon-chip .ui-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--primary);
+    }
+    .review-stars .ui-icon {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      margin-right: 2px;
+    }
   </style>
 </head>
 <body data-button-style="solid">
@@ -3329,7 +3442,8 @@
       renderIndustryModule,
       renderServicesByArchitecture,
       renderGalleryByArchitecture,
-      applySectionOrder
+      applySectionOrder,
+      renderIcon
     } from "./design-engine.js";
 
     // Configure per template clone (or pass ?site=slug / ?demo=slug in URL)
@@ -3360,17 +3474,17 @@
       ],
       valuePillars: [
         {
-          icon: "⚡",
+          icon: "bolt",
           title: "Instant Mobile Speed",
           description: "Hand-crafted clean HTML/CSS/JS that loads in under a second on cell connections—no sluggish WordPress plugins."
         },
         {
-          icon: "🎯",
+          icon: "target",
           title: "Built to Convert Calls",
           description: "Sticky tap-to-call actions, fast quote intake forms, and local trust signals placed exactly where homeowners look."
         },
         {
-          icon: "🎛️",
+          icon: "sliders",
           title: "Easy Live Control Panel",
           description: "Swap job photos, post seasonal promos, edit pricing, or toggle sections anytime without paying hourly developer fees."
         }
@@ -4853,7 +4967,7 @@
       document.getElementById("reviews-grid").innerHTML = reviewsToRender.map((r) => {
         const authorName = r.displayAuthor || r.author || "Verified Client";
         const initials = authorName.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-        const stars = "★".repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)));
+        const stars = renderIcon("star").repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)));
         return `
           <article class="review-card">
             <div>
