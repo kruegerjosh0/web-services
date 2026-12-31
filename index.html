@@ -3973,10 +3973,18 @@
     // ==========================================
     // THEME, BRANDING & MUTUALLY EXCLUSIVE LOGO
     // ==========================================
+    function resolveActiveTemplateSlug(data) {
+      if (activeDemoKey) return getTemplatePreset(activeDemoKey).slug;
+      const rawFirestoreLayout = data?.theme?.layoutStyle || data?.layoutStyle || "";
+      if (rawFirestoreLayout) return getTemplatePreset(rawFirestoreLayout).slug;
+      if (isAgencySite) return "web-services";
+      return getTemplatePreset(activeSiteId).slug;
+    }
+
     function applyThemeAndBranding(data) {
       const b = data.branding || {};
       const t = data.theme || {};
-      const templateSlug = activeDemoKey || (isAgencySite ? "web-services" : activeSiteId);
+      const templateSlug = resolveActiveTemplateSlug(data);
       const preset = applyDesignTokens(data, templateSlug);
       const bg = t.bgColor || b.colorBg || preset.bgColor || "#090b10";
 
@@ -4354,7 +4362,9 @@
         </div>
       `).join("");
 
-      const activePreset = getTemplatePreset(activeDemoKey || (isAgencySite ? "web-services" : activeSiteId));
+      const resolvedSlug = resolveActiveTemplateSlug(data);
+      const activePreset = getTemplatePreset(resolvedSlug);
+      const isTradeTemplateMode = Boolean(activeDemoKey || resolvedSlug !== "web-services");
       const prefillQuoteAndScroll = (noteText) => {
         const projEl = document.getElementById("f-project");
         if (projEl) {
@@ -4369,12 +4379,12 @@
       };
 
       // Sticky Emergency / Storm Dispatch Top Bar (Plumbing, HVAC, Roofing)
-      renderDispatchBar(activeDemoKey ? activePreset : null, document.getElementById("dispatch-bar"));
+      renderDispatchBar(isTradeTemplateMode ? activePreset : null, document.getElementById("dispatch-bar"));
 
-      // Hero Right Column: Interactive 3D Browser Mockup (Agency) vs Purpose-Built Trade Companion (Demos)
+      // Hero Right Column: Interactive 3D Browser Mockup (Agency) vs Purpose-Built Trade Companion (Trade Layouts)
       const companionEl = document.getElementById("hero-trade-companion");
       const agencyMockupEl = document.getElementById("hero-browser-mockup");
-      if (activeDemoKey) {
+      if (isTradeTemplateMode) {
         const compHtml = renderTradeHeroCompanion(activePreset, b.phone);
         if (companionEl && compHtml) {
           companionEl.innerHTML = compHtml;
@@ -4394,13 +4404,13 @@
 
       // Industry-Specific Module (Emergency Picker, Before/After Strip, Punch-List, Swatches, etc.)
       renderIndustryModule(
-        activeDemoKey ? activePreset : null,
+        isTradeTemplateMode ? activePreset : null,
         document.getElementById("industry-module-section"),
         prefillQuoteAndScroll
       );
 
-      // Reorder sections on standalone trade demos for genuinely distinct page flow
-      if (activeDemoKey) {
+      // Reorder sections on standalone trade demos & trade-styled sites
+      if (isTradeTemplateMode) {
         applySectionOrder(activePreset, true);
       }
 
@@ -4432,17 +4442,17 @@
       }
 
       // Services (Distinct DOM architectures per industry template)
-      if (activeDemoKey) {
-        const dp = DEMO_TRADE_PRESETS[activeDemoKey];
+      if (isTradeTemplateMode) {
+        const dp = activePreset;
         document.getElementById("services-eyebrow").textContent = `${dp.label} Services`;
         document.getElementById("services-heading").textContent = dp.serviceArch === "tabbed-menu"
-          ? `${dp.bizName} Service Menu`
+          ? `${b.bizName || dp.bizName} Service Menu`
           : (dp.serviceArch === "tiered-matrix" ? "Compare Service Packages" : `Professional ${dp.label} Done Right`);
-        document.getElementById("services-sub").textContent = dp.tagline || `Upfront pricing, clear communication, and dependable workmanship on every call.`;
+        document.getElementById("services-sub").textContent = b.tagline || dp.tagline || `Upfront pricing, clear communication, and dependable workmanship on every call.`;
       }
       const rawServices = (Array.isArray(data.services) ? data.services : [])
         .filter((s) => s && s.active !== false && normalizePageSlug(s.page, "") !== "hidden");
-      const servicesToRender = rawServices.length > 0 ? rawServices : AGENCY_DEFAULTS.valuePillars;
+      const servicesToRender = rawServices.length > 0 ? rawServices : (isTradeTemplateMode ? (activePreset.services || []) : AGENCY_DEFAULTS.valuePillars);
       renderServicesByArchitecture(activePreset, servicesToRender, document.getElementById("services-grid"), prefillQuoteAndScroll);
 
       // Photo Sliders
@@ -4462,11 +4472,11 @@
         .filter((g) => g && g.active !== false && normalizePageSlug(g.page, "") !== "hidden");
       const realUploadedGallery = rawGallery.filter((g) => isSafeImageUrl(g.imageUrl) && !isPlaceholderStubImage(g.imageUrl));
 
-      if (activeDemoKey) {
-        const dp = DEMO_TRADE_PRESETS[activeDemoKey];
+      if (isTradeTemplateMode) {
+        const dp = activePreset;
         document.getElementById("gallery-eyebrow").textContent = "Recent Completed Work";
         document.getElementById("gallery-heading").textContent = `Featured ${dp.label} Craft`;
-        document.getElementById("gallery-sub").textContent = `Verified local results completed by ${dp.bizName}.`;
+        document.getElementById("gallery-sub").textContent = `Verified local results completed by ${b.bizName || dp.bizName}.`;
         renderGalleryByArchitecture(dp, realUploadedGallery, document.getElementById("gallery-grid"));
       } else if (realUploadedGallery.length > 0) {
         document.getElementById("gallery-grid").innerHTML = realUploadedGallery.map((g, idx) => {

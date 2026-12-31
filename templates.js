@@ -28,7 +28,29 @@ export const DEMO_ALIAS_MAP = {
   carpentry: "handyman",
   lawn: "landscaping",
   agency: "web-services",
-  studio: "web-services"
+  studio: "web-services",
+  "studio-slate": "web-services",
+  // Legacy & style-name aliases for backwards compatibility
+  "trade-bold": "plumbing",
+  "dispatch-light": "plumbing",
+  "voltage-sharp": "electrical",
+  "voltage-industrial": "electrical",
+  "climate-split": "hvac",
+  "climate-corporate": "hvac",
+  "modern-clean": "cleaning",
+  "airy-clean": "cleaning",
+  "earth-organic": "landscaping",
+  "earth-editorial": "landscaping",
+  "heavy-slate": "roofing",
+  "heavy-storm": "roofing",
+  "industrial-grid": "handyman",
+  "craft-workshop": "handyman",
+  "chrome-sleek": "detailing",
+  "chrome-obsidian": "detailing",
+  "salon-soft": "salon",
+  "boutique-editorial": "salon",
+  "craft-block": "painting",
+  "craft-architectural": "painting"
 };
 
 // ============================================================
