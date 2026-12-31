@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#09090b" id="meta-theme-color" />
-  <meta name="description" content="Krueger Web Studio builds fast, custom, mobile-first websites for contractors, trades, and local service businesses—flat-rate pricing, zero WordPress bloat." />
-  <link rel="icon" id="dynamic-favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b' stroke='%23facc15' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='26' fill='%23facc15'%3EKW%3C/text%3E%3C/svg%3E" />
-  <title>Krueger Web Studio | Custom Websites Built for Local Trades</title>
+  <meta name="description" content="WashCo Web builds fast, custom, mobile-first websites for contractors, trades, and local service businesses—flat-rate pricing, zero WordPress bloat." />
+  <link rel="icon" id="dynamic-favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b' stroke='%23facc15' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='26' fill='%23facc15'%3EWW%3C/text%3E%3C/svg%3E" />
+  <title>WashCo Web | Custom Websites Built for Local Trades</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link id="dynamic-fonts-link" rel="stylesheet" />
@@ -2998,7 +2998,7 @@
         <select id="demo-banner-select" class="demo-banner-select" aria-label="Switch Trade Demo"></select>
       </div>
       <div class="demo-banner-actions">
-        <a id="demo-back-studio" class="demo-banner-link" href="./">← Krueger Web Studio</a>
+        <a id="demo-back-studio" class="demo-banner-link" href="./">← WashCo Web</a>
         <a id="demo-use-style" class="demo-banner-cta" href="./#contact">Build a Site Like This →</a>
       </div>
     </div>
@@ -3011,8 +3011,8 @@
     <div class="nav-inner">
       <a class="brand-link" id="brand-home-link" href="#home">
         <img id="brand-logo" class="brand-logo" alt="" style="display: none;" hidden />
-        <span id="brand-mono" class="brand-mono">KW</span>
-        <span id="brand-name" class="brand-name-text">Krueger Web Studio</span>
+        <span id="brand-mono" class="brand-mono">WW</span>
+        <span id="brand-name" class="brand-name-text">WashCo Web</span>
       </a>
 
       <nav id="primary-nav" class="nav-links" aria-label="Primary">
@@ -3378,7 +3378,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <strong id="footer-biz" style="color: var(--text); font-family: var(--font-heading); font-size: 1.08rem;">Krueger Web Studio</strong>
+          <strong id="footer-biz" style="color: var(--text); font-family: var(--font-heading); font-size: 1.08rem;">WashCo Web</strong>
           <div id="footer-tagline" class="footer-tagline"></div>
           <div id="footer-areas" style="margin-top: 8px; font-size: 0.84rem;"></div>
         </div>
@@ -3418,7 +3418,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span>© <span id="footer-year">2026</span> <span id="footer-copy-biz">Krueger Web Studio</span>. Custom-built for speed &amp; local conversions.</span>
+        <span>© <span id="footer-year">2026</span> <span id="footer-copy-biz">WashCo Web</span>. Custom-built for speed &amp; local conversions.</span>
         <div id="footer-doc-debug" style="font-family: var(--font-mono); font-size: 0.74rem; opacity: 0.78;" hidden></div>
       </div>
     </div>
@@ -3457,8 +3457,8 @@
         appId: "1:489955386353:web:57ff0a92fb9dc3bd189a50",
         measurementId: "G-PV7PNYLMB4"
       },
-      siteId: "web-services", // e.g. "web-services", "krueger-web", "test-plumbing", "studio-glow"
-      useMainSiteDoc: false   // Strictly false for web-services & all demo sites
+      siteId: "washco-web", // e.g. "washco-web", "test-plumbing", "studio-glow"
+      useMainSiteDoc: false   // Strictly false for washco-web & all demo sites
     };
 
     // Template definitions live in ./templates.js (10 trade presets + agency studio preset)
@@ -3563,7 +3563,7 @@
           author: "Marcus V.",
           role: "Owner · Valley Ridge Painting",
           rating: 5,
-          quote: "We ditched a slow WordPress site that cost us $175 every month. Krueger Web Studio had our new site live in five days, it loads instantly on phones, and we booked four exterior estimates the first week."
+          quote: "We ditched a slow WordPress site that cost us $175 every month. WashCo Web had our new site live in five days, it loads instantly on phones, and we booked four exterior estimates the first week."
         },
         {
           author: "Danielle K.",
@@ -3659,7 +3659,7 @@
     const overrideSite = (params.get("site") || "").trim().toLowerCase();
     const useMainSite = false;
     const activeSiteId = overrideSite || SITE_CONFIG.siteId;
-    const isAgencySite = !activeDemoKey && activeSiteId === "web-services";
+    const isAgencySite = !activeDemoKey && activeSiteId === "washco-web";
 
     const esc = (v) => String(v ?? "")
       .replace(/&/g, "&amp;")
@@ -3938,8 +3938,8 @@
       if (isAgencySite && !baseSeoTitle) {
         const meta = ROUTE_META[currentRoute] || ROUTE_META.home;
         document.title = currentRoute === "home"
-          ? `Krueger Web Studio | ${meta.titleSuffix}`
-          : `${meta.label} | Krueger Web Studio`;
+          ? `WashCo Web | ${meta.titleSuffix}`
+          : `${meta.label} | WashCo Web`;
       }
 
       // Close mobile drawer whenever navigating
@@ -4040,7 +4040,7 @@
         <article class="browser-card">
           <div class="browser-chrome">
             <div class="browser-dots"><i></i><i></i><i></i></div>
-            <div class="browser-url">${esc(domain || (preset ? preset.domain : "kruegerwebstudio.com"))}</div>
+            <div class="browser-url">${esc(domain || (preset ? preset.domain : "washcoweb.com"))}</div>
             <span class="style-tag">${esc(styleTag || (preset ? preset.layoutStyle : "custom"))}</span>
           </div>
           <div class="browser-card-viewport" ${previewActionAttr} role="button" tabindex="0" aria-label="Preview ${esc(title)}">
@@ -4334,7 +4334,7 @@
       if (activeDemoKey) return getTemplatePreset(activeDemoKey).slug;
       const rawFirestoreLayout = data?.theme?.layoutStyle || data?.layoutStyle || "";
       if (rawFirestoreLayout) return getTemplatePreset(rawFirestoreLayout).slug;
-      if (isAgencySite) return "web-services";
+      if (isAgencySite) return "washco-web";
       return getTemplatePreset(activeSiteId).slug;
     }
 
@@ -4348,7 +4348,7 @@
       const metaTheme = document.getElementById("meta-theme-color");
       if (metaTheme) metaTheme.content = bg;
 
-      const bizName = b.bizName || data.bizName || "Krueger Web Studio";
+      const bizName = b.bizName || data.bizName || "WashCo Web";
       document.getElementById("brand-name").textContent = bizName;
       document.getElementById("footer-biz").textContent = bizName;
       document.getElementById("footer-copy-biz").textContent = bizName;
@@ -4356,7 +4356,7 @@
 
       const logoEl = document.getElementById("brand-logo");
       const monoEl = document.getElementById("brand-mono");
-      monoEl.textContent = bizName.trim().split(/\s+/).filter(Boolean).map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "KW";
+      monoEl.textContent = bizName.trim().split(/\s+/).filter(Boolean).map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "WW";
 
       const rawLogoUrl = String(b.logoUrl || data.logoUrl || "").trim();
       const isAutoSeedLogoStub = /placehold\.co\/\d+x\d+\/[^?]+\?text=.*\+Logo$/i.test(rawLogoUrl);
@@ -4721,7 +4721,7 @@
 
       const resolvedSlug = resolveActiveTemplateSlug(data);
       const activePreset = getTemplatePreset(resolvedSlug);
-      const isTradeTemplateMode = Boolean(activeDemoKey || resolvedSlug !== "web-services");
+      const isTradeTemplateMode = Boolean(activeDemoKey || resolvedSlug !== "washco-web");
       const prefillQuoteAndScroll = (noteText) => {
         const projEl = document.getElementById("f-project");
         if (projEl) {
@@ -5187,7 +5187,7 @@
 
       sel.addEventListener("change", () => {
         const nextUrl = new URL(baseStudioUrl.toString());
-        if (sel.value === "web-services") {
+        if (sel.value === "washco-web") {
           window.location.href = nextUrl.toString();
           return;
         }
@@ -5244,10 +5244,10 @@
 
       renderAll({
         branding: {
-          bizName: "Krueger Web Studio",
+          bizName: "WashCo Web",
           tagline: "Boutique Web Design for Local Trades",
           phone: "(262) 555-0100",
-          email: "hello@kruegerwebstudio.com",
+          email: "hello@washcoweb.com",
           serviceAreas: "Wisconsin & Nationwide"
         },
         hero: {

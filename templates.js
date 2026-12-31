@@ -1,6 +1,6 @@
 // ============================================================
 // templates.js — Distinct Industry Layout Presets & Definitions
-// Krueger Web Studio · Safe standalone module (no Firestore writes)
+// WashCo Web · Safe standalone module (no Firestore writes)
 // ============================================================
 
 export const FONT_GROUPS = [
@@ -55,9 +55,10 @@ export const DEMO_ALIAS_MAP = {
   beauty: "salon",
   carpentry: "handyman",
   lawn: "landscaping",
-  agency: "web-services",
-  studio: "web-services",
-  "studio-slate": "web-services",
+  agency: "washco-web",
+  studio: "washco-web",
+  "studio-slate": "washco-web",
+  "web-services": "washco-web",
   // Legacy & style-name aliases for backwards compatibility
   "trade-bold": "plumbing",
   "dispatch-light": "plumbing",
@@ -94,7 +95,7 @@ export const SHOWROOM_DROPDOWN_LABELS = {
   landscaping: "Landscaping — Seasonal Split",
   detailing: "Auto Detailing — Dark Hero",
   salon: "Salon / Beauty — Editorial Light",
-  "web-services": "Web Services — Agency Hub"
+  "washco-web": "WashCo Web — Agency Hub"
 };
 
 // Selectable carousel / multi-card gallery styles
@@ -706,14 +707,14 @@ export const DEMO_TRADE_PRESETS = {
   }
 };
 
-// Dedicated agency preset for the main Krueger Web Studio hub (`web-services`)
+// Dedicated agency preset for the main WashCo Web hub (`washco-web`)
 export const AGENCY_TEMPLATE_PRESET = {
-  slug: "web-services",
+  slug: "washco-web",
   category: "agency",
-  label: "Web Services Studio",
+  label: "WashCo Web",
   layoutStyle: "studio-slate",
-  domain: "kruegerwebstudio.com",
-  bizName: "Krueger Web Studio",
+  domain: "washcoweb.com",
+  bizName: "WashCo Web",
   tagline: "Boutique Web Design for Local Trades",
   themeMode: "dark",
   bgColor: "#090b10",
@@ -750,18 +751,18 @@ export const ALL_DEMO_KEYS = [
 
 export const ALL_TEMPLATE_KEYS = [
   ...ALL_DEMO_KEYS,
-  "web-services"
+  "washco-web"
 ];
 
 export function getShowroomDropdownLabel(slug) {
   const key = String(slug || "").trim().toLowerCase();
   const resolved = DEMO_ALIAS_MAP[key] || key;
-  return SHOWROOM_DROPDOWN_LABELS[resolved] || SHOWROOM_DROPDOWN_LABELS["web-services"];
+  return SHOWROOM_DROPDOWN_LABELS[resolved] || SHOWROOM_DROPDOWN_LABELS["washco-web"];
 }
 
 export function getTemplatePreset(slug) {
   const key = String(slug || "").trim().toLowerCase();
   const resolved = DEMO_ALIAS_MAP[key] || key;
-  if (resolved === "web-services" || !resolved) return AGENCY_TEMPLATE_PRESET;
+  if (resolved === "washco-web" || !resolved) return AGENCY_TEMPLATE_PRESET;
   return DEMO_TRADE_PRESETS[resolved] || AGENCY_TEMPLATE_PRESET;
 }
