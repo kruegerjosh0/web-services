@@ -739,24 +739,24 @@ export function renderServicesByArchitecture(preset, servicesList, gridEl, onPre
 
   // 2c. Staggered Room / Finish Cards (Painting / Drywall)
   if (arch === "staggered-rooms") {
-    const swatches = [
-      "linear-gradient(135deg, #334155, #1e293b)",
-      "linear-gradient(135deg, #475569, #292524)",
-      "linear-gradient(135deg, #854d0e, #3f3f46)"
-    ];
-    gridEl.innerHTML = servicesList.map((s, idx) => `
-      <article class="staggered-room-card ${idx % 2 === 1 ? "is-offset" : ""}">
-        <div class="staggered-room-swatch" style="background: ${swatches[idx % swatches.length]};">
-          <span class="staggered-room-icon">${renderIcon(s.icon, "palette")}</span>
-          <span class="staggered-room-tag">${esc(s.tag || `Finish 0${idx + 1}`)}</span>
-        </div>
-        <div class="staggered-room-body">
-          <h3>${esc(s.title || "")}</h3>
-          <p>${esc(s.description || "")}</p>
-          <button type="button" class="btn btn-secondary btn-sm" data-prefill-note="Walkthrough request for: ${esc(s.title || "")}">Estimate Walkthrough →</button>
-        </div>
-      </article>
-    `).join("");
+    gridEl.innerHTML = servicesList.map((s, idx) => {
+      const hasImg = isSafeImageUrl(s.imageUrl) && !isPlaceholderStubImage(s.imageUrl);
+      return `
+        <article class="staggered-room-card ${idx % 2 === 1 ? "is-offset" : ""}">
+          <div class="staggered-room-swatch ${hasImg ? "has-photo" : ""}">
+            ${hasImg ? `<img class="card-cover-img" src="${esc(s.imageUrl)}" alt="${esc(s.title || "")}" loading="lazy" />` : ""}
+            <span class="card-photo-scrim" aria-hidden="true"></span>
+            <span class="staggered-room-icon">${renderIcon(s.icon, "palette")}</span>
+            <span class="staggered-room-tag">${esc(s.tag || `Finish 0${idx + 1}`)}</span>
+          </div>
+          <div class="staggered-room-body">
+            <h3>${esc(s.title || "")}</h3>
+            <p>${esc(s.description || "")}</p>
+            <button type="button" class="btn btn-secondary btn-sm" data-prefill-note="Walkthrough request for: ${esc(s.title || "")}">Estimate Walkthrough →</button>
+          </div>
+        </article>
+      `;
+    }).join("");
     gridEl.querySelectorAll("[data-prefill-note]").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (typeof onPrefillQuote === "function") onPrefillQuote(btn.dataset.prefillNote);
@@ -806,21 +806,25 @@ export function renderServicesByArchitecture(preset, servicesList, gridEl, onPre
     return;
   }
 
-  // 5. Alternating Left/Right Zig-Zag Narrative Rows (Landscaping, Painting)
+  // 5. Alternating Left/Right Zig-Zag Narrative Rows (Landscaping, Roofing)
   if (arch === "zigzag-rows") {
-    gridEl.innerHTML = servicesList.map((s, idx) => `
-      <article class="service-zigzag-row ${idx % 2 === 1 ? "is-reversed" : ""}">
-        <div class="zigzag-visual">
-          <span class="zigzag-big-icon">${renderIcon(s.icon, "sparkle")}</span>
-          <span class="zigzag-tag">${esc(s.tag || `Specialty 0${idx + 1}`)}</span>
-        </div>
-        <div class="zigzag-copy">
-          <h3>${esc(s.title || "")}</h3>
-          <p>${esc(s.description || "")}</p>
-          <button type="button" class="btn btn-secondary btn-sm" data-prefill-note="Quote request for: ${esc(s.title || "")}">Request Estimate →</button>
-        </div>
-      </article>
-    `).join("");
+    gridEl.innerHTML = servicesList.map((s, idx) => {
+      const hasImg = isSafeImageUrl(s.imageUrl) && !isPlaceholderStubImage(s.imageUrl);
+      return `
+        <article class="service-zigzag-row ${idx % 2 === 1 ? "is-reversed" : ""}">
+          <div class="zigzag-visual ${hasImg ? "has-photo" : ""}">
+            ${hasImg ? `<img class="card-cover-img" src="${esc(s.imageUrl)}" alt="${esc(s.title || "")}" loading="lazy" />` : `<span class="zigzag-big-icon">${renderIcon(s.icon, "sparkle")}</span>`}
+            <span class="card-photo-scrim" aria-hidden="true"></span>
+            <span class="zigzag-tag">${esc(s.tag || s.meta || `Specialty 0${idx + 1}`)}</span>
+          </div>
+          <div class="zigzag-copy">
+            <h3>${esc(s.title || "")}</h3>
+            <p>${esc(s.description || "")}</p>
+            <button type="button" class="btn btn-secondary btn-sm" data-prefill-note="Quote request for: ${esc(s.title || "")}">Request Estimate →</button>
+          </div>
+        </article>
+      `;
+    }).join("");
     gridEl.querySelectorAll("[data-prefill-note]").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (typeof onPrefillQuote === "function") onPrefillQuote(btn.dataset.prefillNote);
@@ -858,7 +862,12 @@ export function normalizeGalleryStyle(raw) {
 
 function buildGalleryCardInner(item, preset) {
   const mediaBlock = item.imageUrl
-    ? `<div class="gal-media gal-media-photo" style="background-image:url('${esc(item.imageUrl.replace(/'/g, "%27"))}');"></div>`
+    ? `<div class="gal-media gal-media-photo has-photo">
+         <img class="card-cover-img" src="${esc(item.imageUrl)}" alt="${esc(item.title || preset.bizName)}" loading="lazy" />
+         <span class="card-photo-scrim" aria-hidden="true"></span>
+         <span class="gal-cat-pill gal-overlay-pill">${esc(item.category)}</span>
+         <span class="gal-metric-tag gal-overlay-pill">${esc(item.metric)}</span>
+       </div>`
     : `<div class="gal-media gal-media-styled" style="--gal-accent:${esc(preset.primaryColor)};">
          <span class="gal-cat-pill">${esc(item.category)}</span>
          <span class="gal-metric-tag">${esc(item.metric)}</span>
@@ -922,15 +931,18 @@ export function renderGalleryByArchitecture(preset, firestoreGallery, gridEl, ga
         beforeImageUrl: isSafeImageUrl(g.beforeImageUrl) && !isPlaceholderStubImage(g.beforeImageUrl) ? g.beforeImageUrl : "",
         afterImageUrl: isSafeImageUrl(g.afterImageUrl) && !isPlaceholderStubImage(g.afterImageUrl) ? g.afterImageUrl : g.imageUrl
       }))
-    : (preset.projects || []).map((p) => ({
-        title: p.title,
-        category: p.category || preset.label,
-        metric: p.metric || "Verified Craft",
-        summary: p.summary || "Completed on schedule with full walkthrough.",
-        imageUrl: "",
-        beforeImageUrl: "",
-        afterImageUrl: ""
-      }));
+    : (preset.projects || []).map((p) => {
+        const safeImg = isSafeImageUrl(p.imageUrl) && !isPlaceholderStubImage(p.imageUrl) ? p.imageUrl : "";
+        return {
+          title: p.title,
+          category: p.category || preset.label,
+          metric: p.metric || "Verified Craft",
+          summary: p.summary || "Completed on schedule with full walkthrough.",
+          imageUrl: safeImg,
+          beforeImageUrl: isSafeImageUrl(p.beforeImageUrl) && !isPlaceholderStubImage(p.beforeImageUrl) ? p.beforeImageUrl : "",
+          afterImageUrl: isSafeImageUrl(p.afterImageUrl) && !isPlaceholderStubImage(p.afterImageUrl) ? p.afterImageUrl : safeImg
+        };
+      });
 
   // Ensure carousels always have enough items to showcase side/peek cards cleanly
   const items = (chosenStyle && chosenStyle !== "before-after" && baseItems.length > 0 && baseItems.length < 4)

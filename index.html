@@ -3967,6 +3967,111 @@
         padding: 20px;
       }
     }
+    /* ============================================================
+       REAL PHOTO COVER SYSTEM (Services & Gallery Cards)
+       Consistent aspect ratio, object-fit cover, scrim & dark pills
+       ============================================================ */
+    .staggered-room-swatch.has-photo,
+    .zigzag-visual.has-photo,
+    .gal-media-photo.has-photo {
+      position: relative;
+      overflow: hidden;
+      background-color: #16191f;
+    }
+    .staggered-room-swatch.has-photo {
+      aspect-ratio: 16 / 10;
+      height: auto;
+      min-height: 168px;
+      padding: 14px;
+    }
+    .zigzag-visual.has-photo {
+      aspect-ratio: 16 / 10;
+      min-height: 185px;
+      height: 100%;
+      padding: 14px;
+      align-items: flex-end;
+      justify-content: flex-start;
+    }
+    .gal-media-photo.has-photo {
+      aspect-ratio: 16 / 10;
+      height: auto;
+      min-height: 195px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 12px 14px;
+      gap: 8px;
+    }
+    .card-cover-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .staggered-room-card:hover .card-cover-img,
+    .service-zigzag-row:hover .card-cover-img,
+    .gal-card:hover .card-cover-img {
+      transform: scale(1.04);
+    }
+    .card-photo-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(9, 11, 16, 0.08) 0%, rgba(9, 11, 16, 0.62) 100%);
+      z-index: 1;
+    }
+    .staggered-room-swatch.has-photo .staggered-room-icon,
+    .staggered-room-swatch.has-photo .staggered-room-tag,
+    .zigzag-visual.has-photo .zigzag-tag,
+    .gal-overlay-pill {
+      position: relative;
+      z-index: 2;
+      background: rgba(9, 11, 16, 0.72) !important;
+      color: #f8fafc !important;
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .staggered-room-swatch.has-photo .staggered-room-icon {
+      padding: 0;
+      border-radius: 9px;
+      color: var(--primary) !important;
+    }
+    .ht-paint-swatch.has-photo {
+      position: relative;
+      overflow: hidden;
+      background-color: #161920;
+      height: 58px;
+    }
+    .ht-paint-swatch.has-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ht-paint-swatch.has-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9, 11, 16, 0.08) 0%, rgba(9, 11, 16, 0.72) 100%);
+    }
+    .ht-paint-swatch.has-photo span {
+      position: relative;
+      z-index: 1;
+    }
   </style>
 </head>
 <body data-button-style="solid">
@@ -5170,15 +5275,15 @@
             </div>
             <div class="ht-paint-rooms">
               <div class="ht-paint-room">
-                <div class="ht-paint-swatch" style="background:linear-gradient(135deg,#334155,#1e293b);">Walls &amp; Trim</div>
+                <div class="ht-paint-swatch has-photo"><img src="https://images.pexels.com/photos/4846094/pexels-photo-4846094.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Interior Walls and Trim" loading="lazy" /><span>Walls &amp; Trim</span></div>
                 <div class="ht-paint-room-meta">${renderIcon("palette")} Interior</div>
               </div>
               <div class="ht-paint-room">
-                <div class="ht-paint-swatch" style="background:linear-gradient(135deg,#475569,#292524);">Siding &amp; Decks</div>
+                <div class="ht-paint-swatch has-photo"><img src="https://images.pexels.com/photos/5008399/pexels-photo-5008399.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Exterior Siding and Decks" loading="lazy" /><span>Siding &amp; Decks</span></div>
                 <div class="ht-paint-room-meta">${renderIcon("home")} Exterior</div>
               </div>
               <div class="ht-paint-room">
-                <div class="ht-paint-swatch" style="background:linear-gradient(135deg,#854d0e,#3f3f46);">Factory Spray</div>
+                <div class="ht-paint-swatch has-photo"><img src="https://images.pexels.com/photos/16249144/pexels-photo-16249144.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Kitchen Cabinet Refinishing" loading="lazy" /><span>Factory Spray</span></div>
                 <div class="ht-paint-room-meta">${renderIcon("brush")} Cabinets</div>
               </div>
             </div>

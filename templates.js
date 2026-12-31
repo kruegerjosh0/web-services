@@ -180,18 +180,18 @@ export const DEMO_TRADE_PRESETS = {
     },
 
     services: [
-      { title: "Leak Detection & Pipe Repair", icon: "wrench", meta: "Copper & PEX", description: "Pinpoint diagnostics and durable copper or PEX pipe repairs without tearing out unnecessary drywall." },
-      { title: "Water Heater Installation", icon: "flame", meta: "Same-Day", description: "Tank and high-efficiency tankless water heater replacements, expansion tanks, and annual flushes." },
-      { title: "Drain Cleaning & Hydro-Jetting", icon: "pipe", meta: "Camera Included", description: "Clearing stubborn kitchen, bath, and main sewer line clogs with full HD video verification." },
-      { title: "Sump Pumps & Backups", icon: "shield", meta: "Battery Backup", description: "Heavy-duty cast-iron sump pumps and water-powered backup systems built for spring thaws." },
-      { title: "Fixture & Valve Upgrades", icon: "valve", meta: "Upfront Flat Fee", description: "Quarter-turn shutoff valves, hose bibbs, kitchen faucets, disposals, and comfort-height toilets." },
-      { title: "Commercial Service Plumbing", icon: "building", meta: "Net-30 Accounts", description: "Grease-line jetting, backflow testing, and priority maintenance for restaurants and property managers." }
+      { title: "Leak Detection & Pipe Repair", icon: "wrench", meta: "Copper & PEX", imageUrl: "https://images.pexels.com/photos/6419128/pexels-photo-6419128.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Pinpoint diagnostics and durable copper or PEX pipe repairs without tearing out unnecessary drywall." },
+      { title: "Water Heater Installation", icon: "flame", meta: "Same-Day", imageUrl: "https://images.pexels.com/photos/29226620/pexels-photo-29226620.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Tank and high-efficiency tankless water heater replacements, expansion tanks, and annual flushes." },
+      { title: "Drain Cleaning & Hydro-Jetting", icon: "pipe", meta: "Camera Included", imageUrl: "https://images.pexels.com/photos/12142829/pexels-photo-12142829.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Clearing stubborn kitchen, bath, and main sewer line clogs with full HD video verification." },
+      { title: "Sump Pumps & Backups", icon: "shield", meta: "Battery Backup", imageUrl: "https://images.pexels.com/photos/8488035/pexels-photo-8488035.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Heavy-duty cast-iron sump pumps and water-powered backup systems built for spring thaws." },
+      { title: "Fixture & Valve Upgrades", icon: "valve", meta: "Upfront Flat Fee", imageUrl: "https://images.pexels.com/photos/10961064/pexels-photo-10961064.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Quarter-turn shutoff valves, hose bibbs, kitchen faucets, disposals, and comfort-height toilets." },
+      { title: "Commercial Service Plumbing", icon: "building", meta: "Net-30 Accounts", imageUrl: "https://images.pexels.com/photos/13312223/pexels-photo-13312223.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Grease-line jetting, backflow testing, and priority maintenance for restaurants and property managers." }
     ],
 
     projects: [
-      { title: "Tankless Navien Upgrade & Copper Manifold", category: "Water Heaters", metric: "Completed in 6 hrs", summary: "Replaced failing 50-gal tank with high-efficiency tankless unit and labeled isolation manifold." },
-      { title: "Whole-Home PEX Repipe & Shutoff Valves", category: "Pipe Repair", metric: "Zero drywall damage", summary: "Upgraded galvanized basement trunk lines to Type-L copper headers and Uponor PEX runs." },
-      { title: "Commercial Kitchen Main Line Hydro-Jet", category: "Drain Service", metric: "4,000 PSI Clear", summary: "Cleared heavy grease buildup and documented flow restoration with HD sewer camera." }
+      { title: "Tankless Navien Upgrade & Copper Manifold", category: "Water Heaters", metric: "Completed in 6 hrs", imageUrl: "https://images.pexels.com/photos/29226620/pexels-photo-29226620.jpeg?auto=compress&cs=tinysrgb&w=1200", summary: "Replaced failing 50-gal tank with high-efficiency tankless unit and labeled isolation manifold." },
+      { title: "Whole-Home PEX Repipe & Shutoff Valves", category: "Pipe Repair", metric: "Zero drywall damage", imageUrl: "https://images.pexels.com/photos/6419128/pexels-photo-6419128.jpeg?auto=compress&cs=tinysrgb&w=1200", summary: "Upgraded galvanized basement trunk lines to Type-L copper headers and Uponor PEX runs." },
+      { title: "Commercial Kitchen Main Line Hydro-Jet", category: "Drain Service", metric: "4,000 PSI Clear", imageUrl: "https://images.pexels.com/photos/10961064/pexels-photo-10961064.jpeg?auto=compress&cs=tinysrgb&w=1200", summary: "Cleared heavy grease buildup and documented flow restoration with HD sewer camera." }
     ],
 
     reviews: [
@@ -259,15 +259,15 @@ export const DEMO_TRADE_PRESETS = {
     },
 
     services: [
-      { title: "Weekly Mowing & Crisp Edging", icon: "leaf", tag: "Residential & HOA", description: "Reliable weekly cuts with sharp blades, vertical sidewalk edging, string trimming around trees, and spotless blown driveways." },
-      { title: "Mulch, Shrubs & Seasonal Cleanups", icon: "tree", tag: "Curb Appeal", description: "Spring and fall leaf cleanups, ornamental shrub sculpting, weed-barrier prep, and rich dark-dyed hardwood mulch installations." },
-      { title: "Paver Patios & Retaining Walls", icon: "layers", tag: "Hardscaping", description: "Built-to-last front walkways, backyard seating patios, fire pits, natural stone borders, and yard drainage grading." }
+      { title: "Weekly Mowing & Crisp Edging", icon: "leaf", tag: "Residential & HOA", imageUrl: "https://images.pexels.com/photos/12087398/pexels-photo-12087398.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Reliable weekly cuts with sharp blades, vertical sidewalk edging, string trimming around trees, and spotless blown driveways." },
+      { title: "Mulch, Shrubs & Seasonal Cleanups", icon: "tree", tag: "Curb Appeal", imageUrl: "https://images.pexels.com/photos/17208219/pexels-photo-17208219.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Spring and fall leaf cleanups, ornamental shrub sculpting, weed-barrier prep, and rich dark-dyed hardwood mulch installations." },
+      { title: "Paver Patios & Retaining Walls", icon: "layers", tag: "Hardscaping", imageUrl: "https://images.pexels.com/photos/33547062/pexels-photo-33547062.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Built-to-last front walkways, backyard seating patios, fire pits, natural stone borders, and yard drainage grading." }
     ],
 
     projects: [
-      { title: "Unilock Backyard Patio & Seat Wall", category: "Hardscaping", metric: "420 sq ft Patio", summary: "Compacted limestone base, curved soldier-course border, and recessed step lighting." },
-      { title: "Full Front Foundation Regrade & Mulch Beds", category: "Curb Appeal", metric: "2-Day Makeover", summary: "Removed overgrown shrubs, installed clean stone edging, hydrangeas, and 8 yards of mulch." },
-      { title: "HOA Commons Weekly Turf & Bed Program", category: "Maintenance", metric: "14 Acres Managed", summary: "Consistent Thursday route with monthly photo report for board members." }
+      { title: "Unilock Backyard Patio & Seat Wall", category: "Hardscaping", metric: "420 sq ft Patio", imageUrl: "https://images.pexels.com/photos/33547062/pexels-photo-33547062.jpeg?auto=compress&cs=tinysrgb&w=1200", summary: "Compacted limestone base, curved soldier-course border, and recessed step lighting." },
+      { title: "Full Front Foundation Regrade & Mulch Beds", category: "Curb Appeal", metric: "2-Day Makeover", imageUrl: "https://images.pexels.com/photos/17208219/pexels-photo-17208219.jpeg?auto=compress&cs=tinysrgb&w=1200", summary: "Removed overgrown shrubs, installed clean stone edging, hydrangeas, and 8 yards of mulch." },
+      { title: "HOA Commons Weekly Turf & Bed Program", category: "Maintenance", metric: "14 Acres Managed", imageUrl: "https://images.pexels.com/photos/11400230/pexels-photo-11400230.jpeg?auto=compress&cs=tinysrgb&w=1200", summary: "Consistent Thursday route with monthly photo report for board members." }
     ],
 
     reviews: [
@@ -340,15 +340,15 @@ export const DEMO_TRADE_PRESETS = {
     },
 
     services: [
-      { title: "Full Roof Replacement", icon: "home", meta: "50-Yr Warranty", description: "Owens Corning architectural shingles, full ice & water shield, ridge ventilation, and spotless tarped cleanup." },
-      { title: "Storm & Flashing Repair", icon: "cloud-rain", meta: "Honest Diagnostics", description: "Chimney flashing, valley leaks, pipe boots, and wind-damaged shingle repairs without pushy upsells." },
-      { title: "Seamless Gutters & Guards", icon: "droplet", meta: "6-Inch Custom", description: "Site-rolled heavy aluminum gutters, oversized downspouts, and surgical stainless micro-mesh guards." }
+      { title: "Full Roof Replacement", icon: "home", meta: "50-Yr Warranty", imageUrl: "https://images.pexels.com/photos/31771166/pexels-photo-31771166.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Owens Corning architectural shingles, full ice & water shield, ridge ventilation, and spotless tarped cleanup." },
+      { title: "Storm & Flashing Repair", icon: "cloud-rain", meta: "Honest Diagnostics", imageUrl: "https://images.pexels.com/photos/33404248/pexels-photo-33404248.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Chimney flashing, valley leaks, pipe boots, and wind-damaged shingle repairs without pushy upsells." },
+      { title: "Seamless Gutters & Guards", icon: "droplet", meta: "6-Inch Custom", imageUrl: "https://images.pexels.com/photos/20113440/pexels-photo-20113440.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Site-rolled heavy aluminum gutters, oversized downspouts, and surgical stainless micro-mesh guards." }
     ],
 
     projects: [
-      { title: "38-Square Onyx Black Architectural Tear-Off", category: "Full Roof", metric: "Completed in 1 Day", summary: "Two-layer tear-off, 6 sheets of replaced decking, and complete ridge vent upgrade." },
-      { title: "Cedar Shake to Standing-Seam Porch Accent", category: "Metal & Shingle", metric: "24-Gauge Steel", summary: "Custom standing-seam metal porch roof paired with matching storm-rated main roof." },
-      { title: "6-Inch Black Seamless Gutters & Leaf Guards", category: "Gutters", metric: "240 Linear Feet", summary: "Eliminated basement window overflow with hidden hangers and micro-mesh protection." }
+      { title: "38-Square Onyx Black Architectural Tear-Off", category: "Full Roof", metric: "Completed in 1 Day", imageUrl: "https://images.pexels.com/photos/33404080/pexels-photo-33404080.jpeg?auto=compress&cs=tinysrgb&w=1200", summary: "Two-layer tear-off, 6 sheets of replaced decking, and complete ridge vent upgrade." },
+      { title: "Cedar Shake to Standing-Seam Porch Accent", category: "Metal & Shingle", metric: "24-Gauge Steel", imageUrl: "https://images.pexels.com/photos/12319412/pexels-photo-12319412.jpeg?auto=compress&cs=tinysrgb&w=1200", summary: "Custom standing-seam metal porch roof paired with matching storm-rated main roof." },
+      { title: "6-Inch Black Seamless Gutters & Leaf Guards", category: "Gutters", metric: "240 Linear Feet", imageUrl: "https://images.pexels.com/photos/20113440/pexels-photo-20113440.jpeg?auto=compress&cs=tinysrgb&w=1200", summary: "Eliminated basement window overflow with hidden hangers and micro-mesh protection." }
     ],
 
     reviews: [
@@ -418,18 +418,18 @@ export const DEMO_TRADE_PRESETS = {
     },
 
     services: [
-      { title: "Drywall Patching & Texture", icon: "grid", meta: "Paint-Ready", description: "Seamless hole repairs, water-stain ceiling patches, tape seams, and knockdown texture matching." },
-      { title: "Trim, Baseboards & Doors", icon: "hammer", meta: "Finish Carpentry", description: "Interior pre-hung doors, sticking patio sliders, shoe molding, locksets, and casing upgrades." },
-      { title: "Fixtures, Fans & Mounting", icon: "tool", meta: "Clean Installs", description: "TV wall mounting with hidden cords, ceiling fans, smart locks, towel bars, and garage shelving." },
-      { title: "Minor Plumbing & Caulk", icon: "valve", meta: "Leak-Free", description: "Kitchen/bath faucets, under-sink traps, tub recaulking, grout touch-ups, and showerheads." },
-      { title: "Deck & Exterior Fixes", icon: "stairs", meta: "Weatherproof", description: "Rotted deck board replacement, stair treads, composite rails, fascia trim, and storm doors." },
-      { title: "Realtor Inspection Lists", icon: "clipboard", meta: "Fast Turnaround", description: "Reliable pre-listing prep and home-inspection repair punch lists completed before closing." }
+      { title: "Drywall Patching & Texture", icon: "grid", meta: "Paint-Ready", imageUrl: "https://images.pexels.com/photos/7218577/pexels-photo-7218577.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Seamless hole repairs, water-stain ceiling patches, tape seams, and knockdown texture matching." },
+      { title: "Trim, Baseboards & Doors", icon: "hammer", meta: "Finish Carpentry", imageUrl: "https://images.pexels.com/photos/5691518/pexels-photo-5691518.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Interior pre-hung doors, sticking patio sliders, shoe molding, locksets, and casing upgrades." },
+      { title: "Fixtures, Fans & Mounting", icon: "tool", meta: "Clean Installs", imageUrl: "https://images.pexels.com/photos/15406523/pexels-photo-15406523.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "TV wall mounting with hidden cords, ceiling fans, smart locks, towel bars, and garage shelving." },
+      { title: "Minor Plumbing & Caulk", icon: "valve", meta: "Leak-Free", imageUrl: "https://images.pexels.com/photos/10961064/pexels-photo-10961064.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Kitchen/bath faucets, under-sink traps, tub recaulking, grout touch-ups, and showerheads." },
+      { title: "Deck & Exterior Fixes", icon: "stairs", meta: "Weatherproof", imageUrl: "https://images.pexels.com/photos/5862141/pexels-photo-5862141.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Rotted deck board replacement, stair treads, composite rails, fascia trim, and storm doors." },
+      { title: "Realtor Inspection Lists", icon: "clipboard", meta: "Fast Turnaround", imageUrl: "https://images.pexels.com/photos/30413428/pexels-photo-30413428.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Reliable pre-listing prep and home-inspection repair punch lists completed before closing." }
     ],
 
     projects: [
-      { title: "Mudroom Built-In Bench & Coat Hooks", category: "Carpentry", metric: "Custom Fit", summary: "Poplar shiplap backing, soft-close cubby bench, and satin painted trim." },
-      { title: "Ceiling Leak Drywall Texture Match & Paint", category: "Drywall", metric: "Invisible Blend", summary: "Cut out damaged bay, primed stain-block, blended texture, and repainted ceiling corner." },
-      { title: "Cedar Deck Stair Rebuild & Composite Rail", category: "Exterior", metric: "Code-Safe", summary: "Replaced weathered stringers and added solid composite handrails." }
+      { title: "Mudroom Built-In Bench & Coat Hooks", category: "Carpentry", metric: "Custom Fit", imageUrl: "https://images.pexels.com/photos/5691518/pexels-photo-5691518.jpeg?auto=compress&cs=tinysrgb&w=1200", summary: "Poplar shiplap backing, soft-close cubby bench, and satin painted trim." },
+      { title: "Ceiling Leak Drywall Texture Match & Paint", category: "Drywall", metric: "Invisible Blend", imageUrl: "https://images.pexels.com/photos/7218567/pexels-photo-7218567.jpeg?auto=compress&cs=tinysrgb&w=1200", summary: "Cut out damaged bay, primed stain-block, blended texture, and repainted ceiling corner." },
+      { title: "Cedar Deck Stair Rebuild & Composite Rail", category: "Exterior", metric: "Code-Safe", imageUrl: "https://images.pexels.com/photos/5862141/pexels-photo-5862141.jpeg?auto=compress&cs=tinysrgb&w=1200", summary: "Replaced weathered stringers and added solid composite handrails." }
     ],
 
     reviews: [
@@ -518,15 +518,15 @@ export const DEMO_TRADE_PRESETS = {
     ],
 
     services: [
-      { title: "Full Interior & Exterior Reset", icon: "car", description: "pH-neutral foam bath, iron decon, steam sanitation, and heated carpet extraction." },
-      { title: "Paint Correction & Gloss Polish", icon: "sparkle", description: "Machine removal of wash swirls, oxidation, and light surface scratches." },
-      { title: "Ceramic Coating Packages", icon: "shield", description: "Slick hydrophobic shield against Midwest road salt, bug acid, and UV fade." }
+      { title: "Full Interior & Exterior Reset", icon: "car", imageUrl: "https://images.pexels.com/photos/11588682/pexels-photo-11588682.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "pH-neutral foam bath, iron decon, steam sanitation, and heated carpet extraction." },
+      { title: "Paint Correction & Gloss Polish", icon: "sparkle", imageUrl: "https://images.pexels.com/photos/20042050/pexels-photo-20042050.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Machine removal of wash swirls, oxidation, and light surface scratches." },
+      { title: "Ceramic Coating Packages", icon: "shield", imageUrl: "https://images.pexels.com/photos/7154633/pexels-photo-7154633.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Slick hydrophobic shield against Midwest road salt, bug acid, and UV fade." }
     ],
 
     projects: [
-      { title: "Ford F-150 2-Step Correction & 5-Yr Ceramic", category: "Ceramic Coating", metric: "92% Swirl Removal", summary: "Restored deep black mirror reflections and sealed paint, glass, and matte trim." },
-      { title: "3-Row Family SUV Full Interior Steam Reset", category: "Interior Detail", metric: "Salt & Stain Free", summary: "Complete carpet extraction, leather reconditioning, and odor neutralization." },
-      { title: "Porsche 911 Gloss Enhancement & Wheel Off Coat", category: "Paint Correction", metric: "Concours Finish", summary: "Jeweled clearcoat polish with high-temp ceramic on calipers and barrels." }
+      { title: "Ford F-150 2-Step Correction & 5-Yr Ceramic", category: "Ceramic Coating", metric: "92% Swirl Removal", imageUrl: "https://images.pexels.com/photos/7154633/pexels-photo-7154633.jpeg?auto=compress&cs=tinysrgb&w=1200", summary: "Restored deep black mirror reflections and sealed paint, glass, and matte trim." },
+      { title: "3-Row Family SUV Full Interior Steam Reset", category: "Interior Detail", metric: "Salt & Stain Free", imageUrl: "https://images.pexels.com/photos/15822324/pexels-photo-15822324.jpeg?auto=compress&cs=tinysrgb&w=1200", summary: "Complete carpet extraction, leather reconditioning, and odor neutralization." },
+      { title: "Porsche 911 Gloss Enhancement & Wheel Off Coat", category: "Paint Correction", metric: "Concours Finish", imageUrl: "https://images.pexels.com/photos/20042050/pexels-photo-20042050.jpeg?auto=compress&cs=tinysrgb&w=1200", summary: "Jeweled clearcoat polish with high-temp ceramic on calipers and barrels." }
     ],
 
     reviews: [
@@ -612,15 +612,15 @@ export const DEMO_TRADE_PRESETS = {
     ],
 
     services: [
-      { title: "Precision Cuts & Blowouts", icon: "scissors", description: "Tailored haircuts, scalp massage, and signature bouncy blowout styling." },
-      { title: "Dimensional Color & Balayage", icon: "sparkle", description: "Lived-in blonding, root melts, custom glosses, and grey blending." },
-      { title: "Structured Gel & Nail Care", icon: "gem", description: "Clean cuticle care, builder gel overlays, and minimal editorial nail art." }
+      { title: "Precision Cuts & Blowouts", icon: "scissors", imageUrl: "https://images.pexels.com/photos/3992875/pexels-photo-3992875.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Tailored haircuts, scalp massage, and signature bouncy blowout styling." },
+      { title: "Dimensional Color & Balayage", icon: "sparkle", imageUrl: "https://images.pexels.com/photos/18367682/pexels-photo-18367682.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Lived-in blonding, root melts, custom glosses, and grey blending." },
+      { title: "Structured Gel & Nail Care", icon: "gem", imageUrl: "https://images.pexels.com/photos/16363470/pexels-photo-16363470.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Clean cuticle care, builder gel overlays, and minimal editorial nail art." }
     ],
 
     projects: [
-      { title: "Warm Honey Lived-In Balayage & Gloss", category: "Color", metric: "14-Week Grow-Out", summary: "Softly rooted honey ribbons blended for low-maintenance seasonal brightness." },
-      { title: "Textured Lob Cut & Silk Blowout", category: "Cut & Style", metric: "60-Min Session", summary: "Blunt-perimeter movement with subtle internal layering for effortless air-drying." },
-      { title: "Sheer Neutral Builder Gel Manicure", category: "Nail Studio", metric: "3+ Week Wear", summary: "Clean apex structure finished in a milky neutral gloss." }
+      { title: "Warm Honey Lived-In Balayage & Gloss", category: "Color", metric: "14-Week Grow-Out", imageUrl: "https://images.pexels.com/photos/18367682/pexels-photo-18367682.jpeg?auto=compress&cs=tinysrgb&w=1200", summary: "Softly rooted honey ribbons blended for low-maintenance seasonal brightness." },
+      { title: "Textured Lob Cut & Silk Blowout", category: "Cut & Style", metric: "60-Min Session", imageUrl: "https://images.pexels.com/photos/3993443/pexels-photo-3993443.jpeg?auto=compress&cs=tinysrgb&w=1200", summary: "Blunt-perimeter movement with subtle internal layering for effortless air-drying." },
+      { title: "Sheer Neutral Builder Gel Manicure", category: "Nail Studio", metric: "3+ Week Wear", imageUrl: "https://images.pexels.com/photos/17280274/pexels-photo-17280274.jpeg?auto=compress&cs=tinysrgb&w=1200", summary: "Clean apex structure finished in a milky neutral gloss." }
     ],
 
     reviews: [
@@ -689,15 +689,15 @@ export const DEMO_TRADE_PRESETS = {
     },
 
     services: [
-      { title: "Interior Walls, Ceilings & Trim", icon: "palette", tag: "HEPA Dust-Free Prep", description: "Thorough drywall patching, crisp taped cut lines, HEPA sanding, and washable premium matte or eggshell coatings." },
-      { title: "Exterior Siding, Brick & Decks", icon: "home", tag: "Weather-Shield", description: "Soft power washing, thorough scraping, oil/bonding primers, and UV-resistant architectural topcoats built for Midwest winters." },
-      { title: "Factory-Smooth Cabinet Refinishing", icon: "brush", tag: "KCMA Enamel", description: "Degreased, disassembled, primed, and fine-finish HVLP sprayed in a dust-controlled booth for a rock-hard custom cabinet finish." }
+      { title: "Interior Walls, Ceilings & Trim", icon: "palette", tag: "HEPA Dust-Free Prep", imageUrl: "https://images.pexels.com/photos/4846094/pexels-photo-4846094.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Thorough drywall patching, crisp taped cut lines, HEPA sanding, and washable premium matte or eggshell coatings." },
+      { title: "Exterior Siding, Brick & Decks", icon: "home", tag: "Weather-Shield", imageUrl: "https://images.pexels.com/photos/5008399/pexels-photo-5008399.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Soft power washing, thorough scraping, oil/bonding primers, and UV-resistant architectural topcoats built for Midwest winters." },
+      { title: "Factory-Smooth Cabinet Refinishing", icon: "brush", tag: "KCMA Enamel", imageUrl: "https://images.pexels.com/photos/16249144/pexels-photo-16249144.jpeg?auto=compress&cs=tinysrgb&w=1200", description: "Degreased, disassembled, primed, and fine-finish HVLP sprayed in a dust-controlled booth for a rock-hard custom cabinet finish." }
     ],
 
     projects: [
-      { title: "Oak Kitchen to Satin Alabaster Sprayed Cabinets", category: "Cabinets", metric: "42 Doors Sprayed", summary: "Full grain-fill prep and KCMA-rated catalyzed enamel delivering a factory-new finish." },
-      { title: "Two-Story Cedar Siding & Trim Exterior Refresh", category: "Exterior", metric: "10-Yr System", summary: "Scraped, oil-primed bare cedar, caulked all joints, and sprayed two heavy finish coats." },
-      { title: "Open-Concept Great Room & Stairwell Repaint", category: "Interior", metric: "Completed in 3 Days", summary: "18-ft vaulted ceilings, razor-sharp beam cut lines, and zero furniture disruption." }
+      { title: "Oak Kitchen to Satin Alabaster Sprayed Cabinets", category: "Cabinets", metric: "42 Doors Sprayed", imageUrl: "https://images.pexels.com/photos/6636303/pexels-photo-6636303.jpeg?auto=compress&cs=tinysrgb&w=1200", summary: "Full grain-fill prep and KCMA-rated catalyzed enamel delivering a factory-new finish." },
+      { title: "Two-Story Cedar Siding & Trim Exterior Refresh", category: "Exterior", metric: "10-Yr System", imageUrl: "https://images.pexels.com/photos/5524336/pexels-photo-5524336.jpeg?auto=compress&cs=tinysrgb&w=1200", summary: "Scraped, oil-primed bare cedar, caulked all joints, and sprayed two heavy finish coats." },
+      { title: "Open-Concept Great Room & Stairwell Repaint", category: "Interior", metric: "Completed in 3 Days", imageUrl: "https://images.pexels.com/photos/4846097/pexels-photo-4846097.jpeg?auto=compress&cs=tinysrgb&w=1200", summary: "18-ft vaulted ceilings, razor-sharp beam cut lines, and zero furniture disruption." }
     ],
 
     reviews: [
