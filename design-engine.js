@@ -714,10 +714,15 @@ export function renderServicesByArchitecture(preset, servicesList, gridEl, onPre
 
   // 2b. Stacked Flat-Rate Service Rows (Plumbing / HVAC)
   if (arch === "stacked-rows") {
-    gridEl.innerHTML = servicesList.map((s) => `
+    gridEl.innerHTML = servicesList.map((s) => {
+      const hasImg = isSafeImageUrl(s.imageUrl) && !isPlaceholderStubImage(s.imageUrl);
+      const mediaHtml = hasImg
+        ? `<div class="service-row-thumb"><img src="${esc(s.imageUrl)}" alt="${esc(s.title || "")}" loading="lazy" /></div>`
+        : `<span class="service-h-icon">${renderIcon(s.icon, "wrench")}</span>`;
+      return `
       <article class="service-stacked-row">
         <div class="service-stacked-left">
-          <span class="service-h-icon">${renderIcon(s.icon, "wrench")}</span>
+          ${mediaHtml}
           <div>
             <h3>${esc(s.title || "")}</h3>
             <p>${esc(s.description || "")}</p>
@@ -728,7 +733,8 @@ export function renderServicesByArchitecture(preset, servicesList, gridEl, onPre
           <button type="button" class="btn btn-secondary btn-sm" data-prefill-note="Service needed: ${esc(s.title || "")}">Book →</button>
         </div>
       </article>
-    `).join("");
+      `;
+    }).join("");
     gridEl.querySelectorAll("[data-prefill-note]").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (typeof onPrefillQuote === "function") onPrefillQuote(btn.dataset.prefillNote);
@@ -765,11 +771,16 @@ export function renderServicesByArchitecture(preset, servicesList, gridEl, onPre
     return;
   }
 
-  // 3. 2-Column Horizontal Icon List (Plumbing, Handyman)
+  // 3. 2-Column Horizontal Photo List (Handyman)
   if (arch === "icon-list-2col") {
-    gridEl.innerHTML = servicesList.map((s) => `
-      <article class="service-h-item">
-        <span class="service-h-icon">${renderIcon(s.icon, "wrench")}</span>
+    gridEl.innerHTML = servicesList.map((s) => {
+      const hasImg = isSafeImageUrl(s.imageUrl) && !isPlaceholderStubImage(s.imageUrl);
+      const mediaHtml = hasImg
+        ? `<div class="service-row-thumb service-row-thumb--lg"><img src="${esc(s.imageUrl)}" alt="${esc(s.title || "")}" loading="lazy" /></div>`
+        : `<span class="service-h-icon">${renderIcon(s.icon, "wrench")}</span>`;
+      return `
+      <article class="service-h-item ${hasImg ? "has-thumb" : ""}">
+        ${mediaHtml}
         <div class="service-h-body">
           <div class="service-h-top">
             <h3>${esc(s.title || "")}</h3>
@@ -778,7 +789,8 @@ export function renderServicesByArchitecture(preset, servicesList, gridEl, onPre
           <p>${esc(s.description || "")}</p>
         </div>
       </article>
-    `).join("");
+      `;
+    }).join("");
     return;
   }
 
@@ -833,17 +845,28 @@ export function renderServicesByArchitecture(preset, servicesList, gridEl, onPre
     return;
   }
 
-  // 6. Default: Crisp 3-Column Bordered Flat Cards (Electrical, Roofing, Studio)
-  gridEl.innerHTML = servicesList.map((s) => `
-    <article class="value-pillar">
-      <div class="value-pillar-top">
-        <span class="value-icon-chip">${renderIcon(s.icon, "sparkle")}</span>
-        ${s.meta ? `<span class="service-h-meta">${esc(s.meta)}</span>` : ""}
-      </div>
+  // 6. Default: Crisp 3-Column Bordered Flat Cards (Studio / Fallback)
+  gridEl.innerHTML = servicesList.map((s) => {
+    const hasImg = isSafeImageUrl(s.imageUrl) && !isPlaceholderStubImage(s.imageUrl);
+    return `
+    <article class="value-pillar ${hasImg ? "has-photo" : ""}">
+      ${hasImg ? `
+        <div class="value-pillar-photo">
+          <img class="card-cover-img" src="${esc(s.imageUrl)}" alt="${esc(s.title || "")}" loading="lazy" />
+          <span class="card-photo-scrim" aria-hidden="true"></span>
+          ${s.meta ? `<span class="gal-overlay-pill">${esc(s.meta)}</span>` : ""}
+        </div>
+      ` : `
+        <div class="value-pillar-top">
+          <span class="value-icon-chip">${renderIcon(s.icon, "sparkle")}</span>
+          ${s.meta ? `<span class="service-h-meta">${esc(s.meta)}</span>` : ""}
+        </div>
+      `}
       <h3>${esc(s.title || "")}</h3>
       <p>${esc(s.description || "")}</p>
     </article>
-  `).join("");
+    `;
+  }).join("");
 }
 
 // ============================================================

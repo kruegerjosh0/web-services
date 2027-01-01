@@ -159,6 +159,7 @@ export const DEMO_TRADE_PRESETS = {
     heroYellow: "Clean Work Guaranteed.",
     heroDesc: "Licensed residential and commercial plumbing, water heaters, drain cleaning, and leak detection with upfront flat-rate pricing before we turn a wrench.",
     primaryCtaLabel: "Dispatch Emergency Plumber",
+    heroBg: "https://images.pexels.com/photos/6419128/pexels-photo-6419128.jpeg?auto=compress&cs=tinysrgb&w=1600",
     secondaryCtaLabel: "Request Flat-Rate Quote",
     proof: [
       { value: "24/7", label: "Emergency Dispatch" },
@@ -239,6 +240,7 @@ export const DEMO_TRADE_PRESETS = {
     heroYellow: "Sharp Curb Appeal.",
     heroDesc: "Weekly turf maintenance, deep hardwood mulching, paver borders, and seasonal yard cleanups for homeowners and HOAs who take pride in their property.",
     primaryCtaLabel: "Get a Lawn & Yard Quote",
+    heroBg: "https://images.pexels.com/photos/33547062/pexels-photo-33547062.jpeg?auto=compress&cs=tinysrgb&w=1600",
     secondaryCtaLabel: "Explore Seasonal Care",
     proof: [
       { value: "Same-Day", label: "Weekly Mow Route" },
@@ -320,6 +322,7 @@ export const DEMO_TRADE_PRESETS = {
     heroYellow: "Midwest Storms.",
     heroDesc: "Class-4 architectural shingle replacements, drone storm inspections, seamless 6-inch gutters, and honest leak repairs backed by a 50-year system warranty.",
     primaryCtaLabel: "Book Free Roof Inspection",
+    heroBg: "https://images.pexels.com/photos/31771166/pexels-photo-31771166.jpeg?auto=compress&cs=tinysrgb&w=1600",
     secondaryCtaLabel: "See Roofing Systems",
     proof: [
       { value: "1-Day", label: "Most Tear-Off & Installs" },
@@ -395,6 +398,7 @@ export const DEMO_TRADE_PRESETS = {
     heroYellow: "Whole Punch List.",
     heroDesc: "Finish carpentry, drywall patching, sticking doors, fixture swaps, and pre-closing inspection repairs—done right the first time with zero contractor ghosting.",
     primaryCtaLabel: "Send Your Punch List",
+    heroBg: "https://images.pexels.com/photos/5691518/pexels-photo-5691518.jpeg?auto=compress&cs=tinysrgb&w=1600",
     secondaryCtaLabel: "Browse Repair Checklist",
     proof: [
       { value: "Half / Full", label: "Transparent Day Rates" },
@@ -476,6 +480,7 @@ export const DEMO_TRADE_PRESETS = {
     heroYellow: "at Your Driveway.",
     heroDesc: "100% self-contained mobile steam interior detailing, multi-stage paint correction, and 5-year ceramic coatings delivered right to your home or office.",
     primaryCtaLabel: "Book Mobile Detail",
+    heroBg: "https://images.pexels.com/photos/7154633/pexels-photo-7154633.jpeg?auto=compress&cs=tinysrgb&w=1600",
     secondaryCtaLabel: "Compare Packages",
     proof: [
       { value: "100% Mobile", label: "Onboard Spot-Free Water" },
@@ -573,6 +578,7 @@ export const DEMO_TRADE_PRESETS = {
     heroYellow: "Relaxed Appointments.",
     heroDesc: "Lived-in dimensional color, precision haircuts, seamless balayage, and structured builder-gel manicures inside a calm, boutique neighborhood studio.",
     primaryCtaLabel: "Book Now",
+    heroBg: "https://images.pexels.com/photos/3992875/pexels-photo-3992875.jpeg?auto=compress&cs=tinysrgb&w=1600",
     secondaryCtaLabel: "Explore Service Menu",
     booking: { label: "Book Online", url: "#estimate" },
     proof: [
@@ -667,6 +673,7 @@ export const DEMO_TRADE_PRESETS = {
     heroYellow: "Durable Finishes.",
     heroDesc: "Laser-sharp interior repaints, weather-tough exterior siding & trim, and factory-smooth sprayed kitchen cabinets finished on schedule.",
     primaryCtaLabel: "Estimate Walkthrough",
+    heroBg: "https://images.pexels.com/photos/4846094/pexels-photo-4846094.jpeg?auto=compress&cs=tinysrgb&w=1600",
     secondaryCtaLabel: "View Craft Process",
     proof: [
       { value: "3-Yr", label: "Written Craft Warranty" },
