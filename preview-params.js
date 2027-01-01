@@ -1,12 +1,20 @@
 // ============================================================
 // preview-params.js — Persistent URL & sessionStorage Preview
 // Safe standalone ES module (no Firestore writes)
-// Supports: ?name=...&phone=...&city=...&trade=...&bio=...
+// Supports: ?name=...&trade=...&phone=...&city=...&bio=...&logoUrl=...&cardTheme=...
 // Persists in sessionStorage under key "washcoPreview"
 // ============================================================
 
 export const PREVIEW_STORAGE_KEY = "washcoPreview";
-const PREVIEW_KEYS = ["name", "phone", "city", "trade", "bio"];
+const PREVIEW_KEYS = ["name", "trade", "phone", "city", "bio", "logoUrl", "cardTheme"];
+
+export function sanitizeLogoUrl(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  if (/^(javascript:|vbscript:|data:|blob:)/i.test(s)) return "";
+  if (/^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(s)) return s;
+  return "";
+}
 
 export function formatPhoneDisplay(raw) {
   const str = String(raw || "").trim();
@@ -42,7 +50,9 @@ function hydratePreview(rawObj, source = "none") {
   const city = String(rawObj?.city || "").trim();
   const trade = String(rawObj?.trade || "").trim();
   const bio = String(rawObj?.bio || "").trim();
-  const active = Boolean(name || phone || city || trade || bio);
+  const logoUrl = sanitizeLogoUrl(rawObj?.logoUrl);
+  const cardTheme = String(rawObj?.cardTheme || "").trim().replace(/[^a-zA-Z0-9_#-]/g, "");
+  const active = Boolean(name || phone || city || trade || bio || logoUrl || cardTheme);
   return {
     active,
     source: active ? source : "none",
@@ -52,7 +62,9 @@ function hydratePreview(rawObj, source = "none") {
     phoneDigits: cleanPhoneDigits(phone),
     city,
     trade,
-    bio
+    bio,
+    logoUrl,
+    cardTheme
   };
 }
 
@@ -194,6 +206,19 @@ export function applyPreviewOverridesToData(data, preview) {
     next.hero.heroDesc = preview.bio;
   }
 
+  if (preview.trade) {
+    next.branding.tagline = next.branding.tagline || preview.trade;
+  }
+
+  if (preview.logoUrl) {
+    next.logoUrl = preview.logoUrl;
+    next.branding.logoUrl = preview.logoUrl;
+  }
+
+  if (preview.cardTheme) {
+    next.theme = { ...(next.theme || {}), cardTheme: preview.cardTheme };
+  }
+
   return next;
 }
 
@@ -310,10 +335,36 @@ export function applyPreviewDomPatches(preview, options = {}) {
 
       const heroEyebrow = document.getElementById("hero-eyebrow");
       if (heroEyebrow) {
-        heroEyebrow.textContent = preview.city
-          ? `${preview.name} · ${preview.city}`
-          : preview.name;
+        const parts = [preview.name, preview.trade, preview.city].filter(Boolean);
+        heroEyebrow.textContent = parts.join(" · ");
       }
+    }
+
+    if (preview.logoUrl) {
+      const logoEl = document.getElementById("brand-logo");
+      const monoEl = document.getElementById("brand-mono");
+      if (logoEl) {
+        logoEl.src = preview.logoUrl;
+        logoEl.alt = preview.name || "Business logo";
+        logoEl.hidden = false;
+        logoEl.style.display = "block";
+        if (monoEl) {
+          monoEl.hidden = true;
+          monoEl.style.display = "none";
+        }
+        logoEl.onerror = () => {
+          logoEl.hidden = true;
+          logoEl.style.display = "none";
+          if (monoEl) {
+            monoEl.hidden = false;
+            monoEl.style.display = "";
+          }
+        };
+      }
+    }
+
+    if (preview.cardTheme) {
+      document.body.dataset.cardTheme = preview.cardTheme;
     }
 
     if (preview.phoneDigits) {
