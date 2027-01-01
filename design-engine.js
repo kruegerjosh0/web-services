@@ -179,6 +179,8 @@ export function applyDesignTokens(data, slug) {
   body.dataset.heroArch = preset.heroArch || "studio-split";
   body.dataset.serviceArch = preset.serviceArch || "flat-cards-3col";
   body.dataset.galleryArch = preset.galleryArch || "browser-grid";
+  body.dataset.reviewsArch = preset.reviewsArch || "grid-3";
+  body.dataset.mobileNavStyle = preset.mobileNavStyle || "top-compact";
   body.dataset.shape = preset.shapeLanguage || "studio-modern";
   body.dataset.elevation = preset.cardElevation || "glass";
   body.dataset.buttonStyle = t.buttonStyle === "outline" ? "outline" : (preset.buttonStyle || "solid");
@@ -1163,14 +1165,224 @@ export function renderGalleryByArchitecture(preset, firestoreGallery, gridEl, ga
     return;
   }
 
-  // Fallback: standard preset gallery architecture grid
-  const arch = preset?.galleryArch || "spec-grid";
-  gridEl.className = `gallery-arch gallery-arch--${arch}`;
-  gridEl.innerHTML = baseItems.map((item, idx) => `
-    <article class="gal-card ${arch === "asymmetric-bento" && idx === 0 ? "is-featured" : ""}">
+  // Distinct per-template gallery architectures (no URL galleryStyle override)
+  const arch = preset?.galleryArch || "uniform-grid";
+
+  if (arch === "horizontal-slider") {
+    gridEl.className = "gallery-arch gallery-arch--horizontal-slider";
+    gridEl.innerHTML = `
+      <div class="gal-slider-track" role="region" aria-label="Completed project gallery">
+        ${baseItems.map((item, idx) => `
+          <article class="gal-card gal-slider-card" data-slide-idx="${idx}">
+            ${buildGalleryCardInner(item, preset)}
+          </article>
+        `).join("")}
+      </div>
+      <div class="gal-slider-controls">
+        <span class="gal-slider-hint">Swipe or scroll to browse projects →</span>
+        <div class="gal-slider-btns">
+          <button type="button" class="gs-nav-btn" data-gal-dir="prev" aria-label="Scroll projects left">←</button>
+          <button type="button" class="gs-nav-btn" data-gal-dir="next" aria-label="Scroll projects right">→</button>
+        </div>
+      </div>
+    `;
+    const track = gridEl.querySelector(".gal-slider-track");
+    const step = () => {
+      const card = track?.querySelector(".gal-slider-card");
+      return card ? card.getBoundingClientRect().width + 18 : 340;
+    };
+    gridEl.querySelector('[data-gal-dir="prev"]')?.addEventListener("click", () => {
+      track?.scrollBy({ left: -step(), behavior: "smooth" });
+    });
+    gridEl.querySelector('[data-gal-dir="next"]')?.addEventListener("click", () => {
+      track?.scrollBy({ left: step(), behavior: "smooth" });
+    });
+    return;
+  }
+
+  if (arch === "bento-split" || arch === "asymmetric-bento") {
+    gridEl.className = "gallery-arch gallery-arch--bento-split";
+    gridEl.innerHTML = baseItems.map((item, idx) => `
+      <article class="gal-card ${idx === 0 ? "is-bento-lead" : "is-bento-tile"}">
+        ${buildGalleryCardInner(item, preset)}
+      </article>
+    `).join("");
+    return;
+  }
+
+  if (arch === "stacked-cards") {
+    gridEl.className = "gallery-arch gallery-arch--stacked-cards";
+    gridEl.innerHTML = baseItems.map((item, idx) => `
+      <article class="gal-card gal-stacked-card ${idx % 2 === 1 ? "is-reversed" : ""}">
+        ${buildGalleryCardInner(item, preset)}
+      </article>
+    `).join("");
+    return;
+  }
+
+  // Default: uniform-grid
+  gridEl.className = "gallery-arch gallery-arch--uniform-grid";
+  gridEl.innerHTML = baseItems.map((item) => `
+    <article class="gal-card gal-uniform-card">
       ${buildGalleryCardInner(item, preset)}
     </article>
   `).join("");
+}
+
+// ============================================================
+// DISTINCT REVIEWS ARCHITECTURES
+//   grid-3 | carousel | featured-split | badge-rows
+// ============================================================
+export function renderReviewsByArchitecture(preset, reviewsList, gridEl, fallbackRole = "Verified Customer") {
+  if (!gridEl) return;
+  const list = Array.isArray(reviewsList) ? reviewsList : [];
+  const arch = preset?.reviewsArch || "grid-3";
+  document.body.dataset.reviewsArch = arch;
+
+  if (list.length === 0) {
+    gridEl.innerHTML = "";
+    return;
+  }
+
+  const getInitials = (name) =>
+    String(name || "VC")
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((w) => w[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase();
+
+  const getStars = (r) =>
+    renderIcon("star").repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)));
+
+  const buildStandardCard = (r, extraClass = "") => {
+    const authorName = r.displayAuthor || r.author || "Verified Client";
+    return `
+      <article class="review-card ${extraClass}">
+        <div>
+          <div class="review-stars">${getStars(r)}</div>
+          <p class="review-quote">“${esc(r.quote || "")}”</p>
+        </div>
+        <div class="review-author-row">
+          <span class="review-avatar">${esc(getInitials(authorName))}</span>
+          <div>
+            <span class="review-author-name">${esc(authorName)}</span>
+            <span class="review-author-role">${esc(r.role || fallbackRole)}</span>
+          </div>
+        </div>
+      </article>
+    `;
+  };
+
+  if (arch === "featured-split") {
+    const [lead, ...rest] = list;
+    const leadName = lead.displayAuthor || lead.author || "Verified Client";
+    gridEl.className = "reviews-arch reviews-arch--featured-split";
+    gridEl.innerHTML = `
+      <article class="review-card review-featured-lead">
+        <div class="review-lead-top">
+          <span class="review-featured-kicker">Featured Local Review</span>
+          <div class="review-stars">${getStars(lead)}</div>
+        </div>
+        <blockquote class="review-lead-quote">“${esc(lead.quote || "")}”</blockquote>
+        <div class="review-author-row">
+          <span class="review-avatar review-avatar-lg">${esc(getInitials(leadName))}</span>
+          <div>
+            <span class="review-author-name">${esc(leadName)}</span>
+            <span class="review-author-role">${esc(lead.role || fallbackRole)}</span>
+          </div>
+        </div>
+      </article>
+      <div class="review-side-list">
+        ${rest.map((r) => buildStandardCard(r, "review-side-item")).join("")}
+      </div>
+    `;
+    return;
+  }
+
+  if (arch === "badge-rows") {
+    gridEl.className = "reviews-arch reviews-arch--badge-rows";
+    gridEl.innerHTML = list.map((r) => {
+      const authorName = r.displayAuthor || r.author || "Verified Client";
+      return `
+        <article class="review-card review-badge-row">
+          <div class="review-badge-head">
+            <div class="review-badge-author">
+              <span class="review-avatar">${esc(getInitials(authorName))}</span>
+              <div>
+                <span class="review-author-name">${esc(authorName)}</span>
+                <span class="review-author-role">${esc(r.role || fallbackRole)}</span>
+              </div>
+            </div>
+            <div class="review-badge-meta">
+              <div class="review-stars">${getStars(r)}</div>
+              <span class="review-verified-pill">✓ Verified</span>
+            </div>
+          </div>
+          <p class="review-quote">“${esc(r.quote || "")}”</p>
+        </article>
+      `;
+    }).join("");
+    return;
+  }
+
+  if (arch === "carousel") {
+    gridEl.className = "reviews-arch reviews-arch--carousel";
+    gridEl.innerHTML = `
+      <div class="rev-carousel-track" role="region" aria-label="Customer reviews carousel">
+        ${list.map((r, i) => buildStandardCard(r, `rev-carousel-slide${i === 0 ? " is-active" : ""}`)).join("")}
+      </div>
+      <div class="rev-carousel-controls">
+        <button type="button" class="gs-nav-btn" data-rev-dir="prev" aria-label="Previous review">←</button>
+        <div class="gs-dots">
+          ${list.map((_, i) => `<button type="button" class="gs-dot${i === 0 ? " is-active" : ""}" data-rev-dot="${i}" aria-label="View review ${i + 1}"></button>`).join("")}
+        </div>
+        <button type="button" class="gs-nav-btn" data-rev-dir="next" aria-label="Next review">→</button>
+      </div>
+    `;
+    const track = gridEl.querySelector(".rev-carousel-track");
+    const slides = Array.from(gridEl.querySelectorAll(".rev-carousel-slide"));
+    const dots = Array.from(gridEl.querySelectorAll(".gs-dot"));
+    let active = 0;
+
+    const setActive = (idx) => {
+      active = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("is-active", i === active));
+      dots.forEach((d, i) => d.classList.toggle("is-active", i === active));
+      const target = slides[active];
+      if (track && target) {
+        track.scrollTo({ left: target.offsetLeft - track.offsetLeft, behavior: "smooth" });
+      }
+    };
+
+    gridEl.querySelector('[data-rev-dir="prev"]')?.addEventListener("click", () => setActive(active - 1));
+    gridEl.querySelector('[data-rev-dir="next"]')?.addEventListener("click", () => setActive(active + 1));
+    dots.forEach((d, i) => d.addEventListener("click", () => setActive(i)));
+    if (track) {
+      let scrollTimer;
+      track.addEventListener("scroll", () => {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          const trackLeft = track.scrollLeft;
+          let closest = 0;
+          let bestDist = Infinity;
+          slides.forEach((s, i) => {
+            const dist = Math.abs((s.offsetLeft - track.offsetLeft) - trackLeft);
+            if (dist < bestDist) { bestDist = dist; closest = i; }
+          });
+          active = closest;
+          slides.forEach((s, i) => s.classList.toggle("is-active", i === active));
+          dots.forEach((d, i) => d.classList.toggle("is-active", i === active));
+        }, 80);
+      }, { passive: true });
+    }
+    return;
+  }
+
+  // Default: grid-3
+  gridEl.className = "reviews-arch reviews-arch--grid-3 grid-3";
+  gridEl.innerHTML = list.map((r) => buildStandardCard(r)).join("");
 }
 
 // ============================================================

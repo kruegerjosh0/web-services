@@ -137,7 +137,9 @@ export const DEMO_TRADE_PRESETS = {
     // Distinct Architecture
     heroArch: "sticky-dispatch",
     serviceArch: "stacked-rows",
-    galleryArch: "spec-grid",
+    galleryArch: "uniform-grid",
+    reviewsArch: "badge-rows",
+    mobileNavStyle: "slide-right",
     shapeLanguage: "sharp-clean",
     radius: "4px",
     cardRadius: "4px",
@@ -198,7 +200,8 @@ export const DEMO_TRADE_PRESETS = {
     reviews: [
       { author: "Greg H.", role: "Homeowner", rating: 5, quote: "Water heater gave out at 7am—Badger Pipe had a new tankless unit running by mid-afternoon for the exact price quoted." },
       { author: "Kendra S.", role: "Property Manager", rating: 5, quote: "Fast dispatch, clean boot covers inside, and clear photos of every repair. Our go-to plumbing crew." },
-      { author: "Tom D.", role: "Restaurant Owner", rating: 5, quote: "Hydro-jetted our kitchen main line before dinner rush and showed us the clean camera feed. Straight shooters." }
+      { author: "Tom D.", role: "Restaurant Owner", rating: 5, quote: "Hydro-jetted our kitchen main line before dinner rush and showed us the clean camera feed. Straight shooters." },
+      { author: "Lindsey A.", role: "Homeowner", rating: 5, quote: "Replaced a failing sump pump before a heavy storm hit. Tidy PVC routing, tested twice, and zero mess left behind." }
     ]
   },
 
@@ -224,7 +227,9 @@ export const DEMO_TRADE_PRESETS = {
 
     heroArch: "editorial-split",
     serviceArch: "zigzag-rows",
-    galleryArch: "masonry-editorial",
+    galleryArch: "stacked-cards",
+    reviewsArch: "featured-split",
+    mobileNavStyle: "slide-right",
     shapeLanguage: "organic-rounded",
     radius: "18px",
     cardRadius: "18px",
@@ -274,7 +279,8 @@ export const DEMO_TRADE_PRESETS = {
 
     reviews: [
       { author: "Chris B.", role: "Homeowner", rating: 5, quote: "Shows up every Thursday like clockwork, edges every sidewalk crisp, and never blows grass clippings into our mulch beds." },
-      { author: "Megan F.", role: "Homeowner", rating: 5, quote: "Transformed our overgrown front beds with fresh stone edging, hydrangeas, and clean mulch in two days." }
+      { author: "Megan F.", role: "Homeowner", rating: 5, quote: "Transformed our overgrown front beds with fresh stone edging, hydrangeas, and clean mulch in two days." },
+      { author: "Dan K.", role: "HOA Board Member", rating: 5, quote: "Our neighborhood common areas have never looked sharper. Monthly photo check-ins make managing the budget effortless." }
     ]
   },
 
@@ -300,7 +306,9 @@ export const DEMO_TRADE_PRESETS = {
 
     heroArch: "full-bleed-banner",
     serviceArch: "zigzag-rows",
-    galleryArch: "before-after-strip",
+    galleryArch: "stacked-cards",
+    reviewsArch: "featured-split",
+    mobileNavStyle: "top-compact",
     shapeLanguage: "sharp-heavy",
     radius: "0px",
     cardRadius: "0px",
@@ -356,7 +364,8 @@ export const DEMO_TRADE_PRESETS = {
 
     reviews: [
       { author: "Tom & Julie R.", role: "Homeowners", rating: 5, quote: "Tore off two layers, replaced rotted decking, and finished our entire roof before dinner. Not a single nail left in the driveway." },
-      { author: "Eric N.", role: "Homeowner", rating: 5, quote: "Gave us an honest $450 flashing repair instead of pushing a whole new roof like two other companies did." }
+      { author: "Eric N.", role: "Homeowner", rating: 5, quote: "Gave us an honest $450 flashing repair instead of pushing a whole new roof like two other companies did." },
+      { author: "Rachel P.", role: "Homeowner", rating: 5, quote: "Drone photo report made our insurance adjuster call straightforward. Seamless black gutters look sharp against our siding." }
     ]
   },
 
@@ -382,7 +391,9 @@ export const DEMO_TRADE_PRESETS = {
 
     heroArch: "punchlist-split",
     serviceArch: "icon-list-2col",
-    galleryArch: "spec-grid",
+    galleryArch: "uniform-grid",
+    reviewsArch: "badge-rows",
+    mobileNavStyle: "bottom-sheet",
     shapeLanguage: "utility-clean",
     radius: "4px",
     cardRadius: "6px",
@@ -438,7 +449,9 @@ export const DEMO_TRADE_PRESETS = {
 
     reviews: [
       { author: "Hannah M.", role: "Homeowner", rating: 5, quote: "Knocked out seven nagging house projects in one day—hung two ceiling fans, patched drywall, and fixed a sticking patio door." },
-      { author: "Paul G.", role: "Realtor", rating: 5, quote: "My secret weapon for inspection repair lists before closing. Fast, communicative, and clean craftsmanship." }
+      { author: "Paul G.", role: "Realtor", rating: 5, quote: "My secret weapon for inspection repair lists before closing. Fast, communicative, and clean craftsmanship." },
+      { author: "Steve & Nora L.", role: "Homeowners", rating: 5, quote: "Texted three photos of our rotted deck stairs and got a clear ballpark within an hour. Rebuilt rock-solid the next week." },
+      { author: "Ben T.", role: "Landlord", rating: 5, quote: "Handles every turnover punch list between tenants—drywall, trim, locksets, and faucets—with zero babysitting." }
     ]
   },
 
@@ -464,7 +477,9 @@ export const DEMO_TRADE_PRESETS = {
 
     heroArch: "full-bleed-dark",
     serviceArch: "tiered-matrix",
-    galleryArch: "spotlight-strip",
+    galleryArch: "horizontal-slider",
+    reviewsArch: "carousel",
+    mobileNavStyle: "bottom-sheet",
     shapeLanguage: "sleek-tech",
     radius: "10px",
     cardRadius: "12px",
@@ -536,7 +551,8 @@ export const DEMO_TRADE_PRESETS = {
 
     reviews: [
       { author: "Jordan C.", role: "Truck Owner", rating: 5, quote: "Pulled into my office lot and made my three-year-old black F-150 look wetter than the day it rolled off the showroom floor." },
-      { author: "Alyssa V.", role: "SUV Owner", rating: 5, quote: "Got winter salt stains and two kids' worth of spills completely out of our third-row carpets. Worth every penny." }
+      { author: "Alyssa V.", role: "SUV Owner", rating: 5, quote: "Got winter salt stains and two kids' worth of spills completely out of our third-row carpets. Worth every penny." },
+      { author: "Marcus D.", role: "Porsche Owner", rating: 5, quote: "Two-step polish and ceramic coating brought crazy depth back to my paint. Water beads straight off every single panel." }
     ]
   },
 
@@ -562,7 +578,9 @@ export const DEMO_TRADE_PRESETS = {
 
     heroArch: "editorial-minimal",
     serviceArch: "tabbed-menu",
-    galleryArch: "editorial-gallery",
+    galleryArch: "bento-split",
+    reviewsArch: "grid-3",
+    mobileNavStyle: "fullscreen-overlay",
     shapeLanguage: "soft-pill",
     radius: "999px",
     cardRadius: "24px",
@@ -631,7 +649,8 @@ export const DEMO_TRADE_PRESETS = {
 
     reviews: [
       { author: "Lauren E.", role: "Salon Guest", rating: 5, quote: "First stylist who actually listened to how low-maintenance I need my blonde to grow out. Three months later it still blends seamlessly." },
-      { author: "Maya R.", role: "Salon Guest", rating: 5, quote: "Booking online took thirty seconds and the studio vibe is so calm compared to loud chain salons." }
+      { author: "Maya R.", role: "Salon Guest", rating: 5, quote: "Booking online took thirty seconds and the studio vibe is so calm compared to loud chain salons." },
+      { author: "Chloe N.", role: "Salon Guest", rating: 5, quote: "Best structured builder-gel manicure I have ever had—zero lifting even past three weeks and super clean cuticle work." }
     ]
   },
 
@@ -657,7 +676,9 @@ export const DEMO_TRADE_PRESETS = {
 
     heroArch: "split-showcase",
     serviceArch: "staggered-rooms",
-    galleryArch: "asymmetric-bento",
+    galleryArch: "bento-split",
+    reviewsArch: "carousel",
+    mobileNavStyle: "top-compact",
     shapeLanguage: "architectural",
     radius: "6px",
     cardRadius: "8px",
@@ -709,7 +730,8 @@ export const DEMO_TRADE_PRESETS = {
 
     reviews: [
       { author: "Sarah & Mike T.", role: "Homeowners", rating: 5, quote: "Our 1990s oak kitchen cabinets look brand-new factory custom. Prep and masking were surgical and zero overspray anywhere." },
-      { author: "Kevin W.", role: "Homeowner", rating: 5, quote: "Cut lines along our vaulted beams are razor straight. Crew communicated every morning and finished right on schedule." }
+      { author: "Kevin W.", role: "Homeowner", rating: 5, quote: "Cut lines along our vaulted beams are razor straight. Crew communicated every morning and finished right on schedule." },
+      { author: "Denise M.", role: "Homeowner", rating: 5, quote: "Full cedar exterior repaint looks incredible. They scraped, oil-primed every bare spot, and left our landscaping spotless." }
     ]
   }
 };
@@ -735,6 +757,8 @@ export const AGENCY_TEMPLATE_PRESET = {
   heroArch: "studio-split",
   serviceArch: "flat-cards-3col",
   galleryArch: "browser-grid",
+  reviewsArch: "grid-3",
+  mobileNavStyle: "top-compact",
   shapeLanguage: "studio-modern",
   radius: "12px",
   cardRadius: "16px",

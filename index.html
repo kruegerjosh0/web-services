@@ -4158,6 +4158,560 @@
         align-items: stretch;
       }
     }
+    /* ============================================================
+       DIVERSIFIED GALLERY ARCHITECTURES
+       uniform-grid | bento-split | horizontal-slider | stacked-cards
+       ============================================================ */
+    .gallery-arch--uniform-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .gallery-arch--uniform-grid .gal-uniform-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .gallery-arch--uniform-grid .gal-media { height: 210px; }
+    .gallery-arch--uniform-grid .gal-body { flex: 1; display: flex; flex-direction: column; }
+
+    .gallery-arch--bento-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      grid-auto-rows: minmax(190px, auto);
+      gap: 18px;
+    }
+    .gallery-arch--bento-split .is-bento-lead {
+      grid-row: 1 / span 2;
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-arch--bento-split .is-bento-lead .gal-media {
+      flex: 1;
+      min-height: 310px;
+      height: auto;
+    }
+    .gallery-arch--bento-split .is-bento-lead .gal-body {
+      padding: 22px 24px;
+    }
+    .gallery-arch--bento-split .is-bento-lead .gal-body h3 {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+    }
+    .gallery-arch--bento-split .is-bento-tile {
+      display: grid;
+      grid-template-columns: 44% 1fr;
+    }
+    .gallery-arch--bento-split .is-bento-tile .gal-media {
+      height: 100%;
+      min-height: 180px;
+    }
+    .gallery-arch--bento-split .is-bento-tile .gal-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .gallery-arch--horizontal-slider {
+      display: block;
+    }
+    .gal-slider-track {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 4px 2px 14px;
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in srgb, var(--primary) 50%, transparent) transparent;
+    }
+    .gal-slider-card {
+      flex: 0 0 min(82vw, 390px);
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+    }
+    .gal-slider-card .gal-media { height: 220px; }
+    .gal-slider-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .gal-slider-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-family: var(--font-body);
+    }
+    .gal-slider-btns { display: flex; gap: 8px; }
+
+    .gallery-arch--stacked-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .gal-stacked-card {
+      display: grid;
+      grid-template-columns: minmax(260px, 42%) 1fr;
+      align-items: stretch;
+    }
+    .gal-stacked-card .gal-media {
+      height: 100%;
+      min-height: 230px;
+    }
+    .gal-stacked-card.is-reversed {
+      grid-template-columns: 1fr minmax(260px, 42%);
+    }
+    .gal-stacked-card.is-reversed .gal-media { order: 2; }
+    .gal-stacked-card .gal-body {
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+    .gal-stacked-card .gal-body h3 {
+      font-family: var(--font-heading);
+      font-size: 1.32rem;
+    }
+    .gal-stacked-card .gal-body p {
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    @media (max-width: 900px) {
+      .gallery-arch--uniform-grid,
+      .gallery-arch--bento-split {
+        grid-template-columns: 1fr;
+      }
+      .gallery-arch--bento-split .is-bento-lead { grid-row: auto; }
+      .gallery-arch--bento-split .is-bento-lead .gal-media { min-height: 230px; }
+      .gallery-arch--bento-split .is-bento-tile,
+      .gal-stacked-card,
+      .gal-stacked-card.is-reversed {
+        grid-template-columns: 1fr;
+      }
+      .gal-stacked-card.is-reversed .gal-media { order: 0; }
+      .gal-stacked-card .gal-media,
+      .gallery-arch--bento-split .is-bento-tile .gal-media {
+        min-height: 200px;
+        height: 200px;
+      }
+      .gal-slider-card { flex: 0 0 86vw; }
+    }
+
+    /* ============================================================
+       DIVERSIFIED REVIEWS ARCHITECTURES
+       grid-3 | carousel | featured-split | badge-rows
+       ============================================================ */
+    .reviews-arch { width: 100%; }
+    .reviews-arch .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--card-radius, 14px);
+      color: var(--text);
+      font-family: var(--font-body);
+    }
+    .reviews-arch .review-quote { color: var(--text); }
+    .reviews-arch .review-stars { margin-bottom: 12px; }
+
+    .reviews-arch--grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .reviews-arch--featured-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    .review-featured-lead {
+      padding: 34px;
+      justify-content: space-between;
+      border-left: 4px solid var(--primary);
+      background: linear-gradient(155deg, color-mix(in srgb, var(--primary) 9%, var(--surface)), var(--surface)) !important;
+    }
+    .review-lead-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .review-featured-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+    }
+    .review-lead-quote {
+      margin: 18px 0;
+      font-family: var(--font-heading);
+      font-size: clamp(1.22rem, 2.2vw, 1.62rem);
+      line-height: 1.42;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .review-avatar-lg {
+      width: 44px;
+      height: 44px;
+      font-size: 0.92rem;
+    }
+    .review-side-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .review-side-item {
+      flex: 1;
+      padding: 22px 24px;
+    }
+
+    .reviews-arch--badge-rows {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .review-badge-row {
+      padding: 18px 20px;
+      gap: 12px;
+      border-left: 3px solid var(--accent);
+    }
+    .review-badge-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .review-badge-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .review-badge-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .review-badge-meta .review-stars { margin-bottom: 0; font-size: 0.84rem; }
+    .review-verified-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+      border-radius: 999px;
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+
+    .reviews-arch--carousel {
+      display: block;
+    }
+    .rev-carousel-track {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 4px 2px 12px;
+      scrollbar-width: none;
+    }
+    .rev-carousel-track::-webkit-scrollbar { display: none; }
+    .rev-carousel-slide {
+      flex: 0 0 min(86vw, 440px);
+      scroll-snap-align: start;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .rev-carousel-slide.is-active {
+      border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+    }
+    .rev-carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .reviews-arch--grid-3,
+      .reviews-arch--featured-split,
+      .reviews-arch--badge-rows {
+        grid-template-columns: 1fr;
+      }
+      .review-featured-lead { padding: 24px; }
+      .rev-carousel-slide { flex: 0 0 88vw; }
+    }
+
+    /* ============================================================
+       DIVERSIFIED MOBILE HAMBURGER DRAWER STYLES
+       top-compact | slide-right | fullscreen-overlay | bottom-sheet
+       ============================================================ */
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.56);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 980;
+    }
+    .mobile-drawer-handle,
+    .mobile-drawer-head {
+      display: none;
+    }
+    .mobile-drawer-brand {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .mobile-drawer-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .mobile-drawer-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .mobile-drawer {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+      font-family: var(--font-body);
+    }
+    .mobile-drawer-links a {
+      color: var(--text);
+      font-family: var(--font-body);
+    }
+    .mobile-drawer-links a:hover,
+    .mobile-drawer-links a.is-active {
+      background: color-mix(in srgb, var(--primary) 12%, transparent);
+      border-color: color-mix(in srgb, var(--primary) 38%, transparent);
+    }
+
+    /* Variant 1: Compact top dropdown panel (Painting / Roofing / Agency) */
+    body[data-mobile-nav-style="top-compact"] .mobile-drawer {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      z-index: 990;
+      border-bottom: 2px solid var(--primary);
+      padding: 12px 16px 16px;
+      background: var(--surface);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
+    }
+    body[data-mobile-nav-style="top-compact"] .mobile-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    body[data-mobile-nav-style="top-compact"] .mobile-drawer-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    body[data-mobile-nav-style="top-compact"] .mobile-drawer-links a {
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      border-radius: var(--radius, 6px);
+      background: var(--surface-alt);
+    }
+
+    /* Variant 2: Slide-in right drawer with sticky Call CTA (Plumbing / Landscaping) */
+    body[data-mobile-nav-style="slide-right"] .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(86vw, 340px);
+      z-index: 990;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      background: var(--surface);
+      border-left: 3px solid var(--primary);
+      border-bottom: none;
+      box-shadow: -20px 0 50px rgba(0, 0, 0, 0.34);
+      overflow-y: auto;
+      animation: drawerSlideInRight 0.22s ease-out;
+    }
+    body[data-mobile-nav-style="slide-right"] .mobile-drawer[hidden] { display: none; }
+    body[data-mobile-nav-style="slide-right"] .mobile-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    body[data-mobile-nav-style="slide-right"] .mobile-drawer-links {
+      flex: 1;
+      gap: 6px;
+      align-content: start;
+    }
+    body[data-mobile-nav-style="slide-right"] .mobile-drawer-links a {
+      padding: 13px 14px;
+      border-radius: var(--radius, 6px);
+      border-color: var(--border);
+      background: var(--surface-alt);
+    }
+    body[data-mobile-nav-style="slide-right"] .mobile-drawer-footer {
+      position: sticky;
+      bottom: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      padding-top: 14px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    body[data-mobile-nav-style="slide-right"] .mobile-drawer-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    body[data-mobile-nav-style="slide-right"] .mobile-drawer-actions .btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* Variant 3: Full-screen centered editorial overlay (Salon) */
+    body[data-mobile-nav-style="fullscreen-overlay"] .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 990;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding: 28px 24px 36px;
+      background: var(--bg);
+      border: none;
+      overflow-y: auto;
+      animation: drawerFadeIn 0.22s ease-out;
+    }
+    body[data-mobile-nav-style="fullscreen-overlay"] .mobile-drawer[hidden] { display: none; }
+    body[data-mobile-nav-style="fullscreen-overlay"] .mobile-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 440px;
+    }
+    body[data-mobile-nav-style="fullscreen-overlay"] .mobile-drawer-links {
+      width: 100%;
+      max-width: 380px;
+      gap: 10px;
+      margin: auto 0;
+    }
+    body[data-mobile-nav-style="fullscreen-overlay"] .mobile-drawer-links a {
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 999px;
+      letter-spacing: -0.01em;
+    }
+    body[data-mobile-nav-style="fullscreen-overlay"] .mobile-drawer-footer {
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 380px;
+      gap: 12px;
+      border-top-color: var(--border);
+    }
+
+    /* Variant 4: Bottom-sheet drawer (Handyman / Auto Detailing) */
+    body[data-mobile-nav-style="bottom-sheet"] .mobile-drawer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 990;
+      border-radius: 22px 22px 0 0;
+      border-top: 2px solid var(--primary);
+      border-bottom: none;
+      padding: 10px 18px 24px;
+      max-height: 82vh;
+      overflow-y: auto;
+      box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.38);
+      animation: drawerSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body[data-mobile-nav-style="bottom-sheet"] .mobile-drawer[hidden] { display: none; }
+    body[data-mobile-nav-style="bottom-sheet"] .mobile-drawer-handle {
+      display: flex;
+      justify-content: center;
+      padding: 4px 0 12px;
+    }
+    body[data-mobile-nav-style="bottom-sheet"] .mobile-drawer-handle span {
+      width: 44px;
+      height: 4px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--muted) 50%, transparent);
+    }
+    body[data-mobile-nav-style="bottom-sheet"] .mobile-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    body[data-mobile-nav-style="bottom-sheet"] .mobile-drawer-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    body[data-mobile-nav-style="bottom-sheet"] .mobile-drawer-links a {
+      justify-content: center;
+      text-align: center;
+      padding: 13px 10px;
+      border-radius: var(--card-radius, 10px);
+      background: var(--surface-alt);
+      border-color: var(--border);
+    }
+    body[data-mobile-nav-style="bottom-sheet"] .mobile-drawer-footer {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      border-top-color: var(--border);
+    }
+    body[data-mobile-nav-style="bottom-sheet"] .mobile-drawer-actions .btn {
+      flex: 1;
+      justify-content: center;
+    }
+
+    @keyframes drawerSlideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    @keyframes drawerSlideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    @keyframes drawerFadeIn {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
   </style>
 </head>
 <body data-button-style="solid">
@@ -4205,16 +4759,25 @@
         </button>
       </div>
     </div>
+  </header>
 
-    <!-- Compact Single-Row Mobile Hamburger Drawer -->
-    <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
-      <nav id="mobile-drawer-links" class="mobile-drawer-links" aria-label="Mobile Navigation"></nav>
-      <div class="mobile-drawer-footer">
-        <span id="mobile-drawer-tagline">Flat-rate websites for local trades</span>
+  <!-- Mobile Hamburger Drawer (placed outside <header> so backdrop-filter never traps position:fixed drawers) -->
+  <div id="mobile-nav-backdrop" class="mobile-drawer-backdrop" hidden></div>
+  <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
+    <div class="mobile-drawer-handle" aria-hidden="true"><span></span></div>
+    <div class="mobile-drawer-head">
+      <span id="mobile-drawer-brand" class="mobile-drawer-brand">Menu</span>
+      <button type="button" id="mobile-drawer-close" class="mobile-drawer-close" aria-label="Close Menu">✕</button>
+    </div>
+    <nav id="mobile-drawer-links" class="mobile-drawer-links" aria-label="Mobile Navigation"></nav>
+    <div class="mobile-drawer-footer">
+      <span id="mobile-drawer-tagline">Flat-rate websites for local trades</span>
+      <div class="mobile-drawer-actions">
+        <a id="mobile-drawer-call" class="btn btn-secondary btn-sm mobile-drawer-call" href="#estimate" hidden>Call Now</a>
         <a id="mobile-drawer-cta" class="btn btn-primary btn-sm" href="#contact">Start a Project →</a>
       </div>
     </div>
-  </header>
+  </div>
 
   <main id="top">
     <!-- ==========================================
@@ -4617,6 +5180,7 @@
       renderIndustryModule,
       renderServicesByArchitecture,
       renderGalleryByArchitecture,
+      renderReviewsByArchitecture,
       applySectionOrder,
       renderIcon
     } from "./design-engine.js";
@@ -5160,17 +5724,50 @@
     // ==========================================
     const mobileMenuBtn = document.getElementById("mobile-menu-btn");
     const mobileDrawer = document.getElementById("mobile-nav-drawer");
+    const mobileBackdrop = document.getElementById("mobile-nav-backdrop");
+    const mobileCloseBtn = document.getElementById("mobile-drawer-close");
 
     function closeMobileDrawer() {
       if (!mobileDrawer || !mobileMenuBtn) return;
       mobileDrawer.hidden = true;
+      if (mobileBackdrop) mobileBackdrop.hidden = true;
       mobileMenuBtn.setAttribute("aria-expanded", "false");
+      delete document.body.dataset.mobileNavOpen;
+      document.body.style.overflow = modalEl && !modalEl.hidden ? "hidden" : "";
+    }
+
+    function openMobileDrawer() {
+      if (!mobileDrawer || !mobileMenuBtn) return;
+      mobileDrawer.hidden = false;
+      const navStyle = document.body.dataset.mobileNavStyle || "top-compact";
+      if (navStyle === "top-compact") {
+        const hdr = document.querySelector(".site-header");
+        const hdrBottom = hdr ? Math.max(0, Math.round(hdr.getBoundingClientRect().bottom)) : 60;
+        mobileDrawer.style.top = `${hdrBottom}px`;
+      } else {
+        mobileDrawer.style.top = "";
+      }
+      if (mobileBackdrop) mobileBackdrop.hidden = navStyle === "top-compact";
+      mobileMenuBtn.setAttribute("aria-expanded", "true");
+      document.body.dataset.mobileNavOpen = "true";
+      if (navStyle !== "top-compact") {
+        document.body.style.overflow = "hidden";
+      }
     }
 
     mobileMenuBtn.addEventListener("click", () => {
-      const isOpen = !mobileDrawer.hidden;
-      mobileDrawer.hidden = isOpen;
-      mobileMenuBtn.setAttribute("aria-expanded", String(!isOpen));
+      if (mobileDrawer.hidden) openMobileDrawer();
+      else closeMobileDrawer();
+    });
+    mobileBackdrop?.addEventListener("click", closeMobileDrawer);
+    mobileCloseBtn?.addEventListener("click", closeMobileDrawer);
+    mobileDrawer?.addEventListener("click", (e) => {
+      if (e.target.closest("a")) closeMobileDrawer();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && mobileDrawer && !mobileDrawer.hidden) {
+        closeMobileDrawer();
+      }
     });
 
     // ==========================================
@@ -5522,7 +6119,7 @@
     // ALL_DEMO_KEYS imported from ./templates.js
     let modalCurrentSlug = "painting";
 
-    modalSelect.innerHTML = ALL_TEMPLATE_KEYS.map((k) => {
+    modalSelect.innerHTML = ALL_DEMO_KEYS.map((k) => {
       return `<option value="${esc(k)}">${esc(getShowroomDropdownLabel(k))}</option>`;
     }).join("");
 
@@ -5794,6 +6391,19 @@
       const navCta = document.getElementById("nav-estimate-btn");
       const mobileCta = document.getElementById("mobile-drawer-cta");
       const brandHomeLink = document.getElementById("brand-home-link");
+      const mobileBrand = document.getElementById("mobile-drawer-brand");
+      const mobileCall = document.getElementById("mobile-drawer-call");
+      const bizTitle = data?.branding?.bizName || data?.bizName || "Menu";
+      const phoneRaw = data?.contact?.phone || data?.phone || "";
+      const phoneHref = phoneRaw ? `tel:${phoneRaw.replace(/[^\d+]/g, "")}` : "#estimate";
+
+      if (mobileBrand) mobileBrand.textContent = bizTitle;
+      if (mobileCall) {
+        const showCall = Boolean(activeDemoKey && (document.body.dataset.mobileNavStyle === "slide-right" || phoneRaw));
+        mobileCall.hidden = !showCall;
+        mobileCall.href = phoneHref;
+        mobileCall.textContent = phoneRaw ? `Call ${phoneRaw}` : "Call Dispatch";
+      }
 
       if (activeDemoKey) {
         // Trade Demo Single-Page Navigation
@@ -6305,26 +6915,12 @@
         reviewsToRender = customReviews.length > 0 ? customReviews : AGENCY_DEFAULTS.reviews;
       }
 
-      document.getElementById("reviews-grid").innerHTML = reviewsToRender.map((r) => {
-        const authorName = r.displayAuthor || r.author || "Verified Client";
-        const initials = authorName.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-        const stars = renderIcon("star").repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)));
-        return `
-          <article class="review-card">
-            <div>
-              <div class="review-stars" style="margin-bottom: 12px;">${stars}</div>
-              <p class="review-quote">“${esc(r.quote || "")}”</p>
-            </div>
-            <div class="review-author-row">
-              <span class="review-avatar">${esc(initials)}</span>
-              <div>
-                <span class="review-author-name">${esc(authorName)}</span>
-                <span class="review-author-role">${esc(r.role || (isAgencySite ? "Local Business Owner" : "Verified Customer"))}</span>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
+      renderReviewsByArchitecture(
+        activePreset,
+        reviewsToRender,
+        document.getElementById("reviews-grid"),
+        isAgencySite ? "Local Business Owner" : "Verified Customer"
+      );
 
       // Gift Certificates
       if (giftEnabled) {
@@ -6526,18 +7122,14 @@
       backLink.href = `${baseStudioUrl.toString()}#work`;
       useLink.href = `${baseStudioUrl.toString()}#contact`;
 
-      sel.innerHTML = ALL_TEMPLATE_KEYS.map((k) => {
+      sel.innerHTML = ALL_DEMO_KEYS.map((k) => {
         return `<option value="${esc(k)}" ${k === activeDemoKey ? "selected" : ""}>${esc(getShowroomDropdownLabel(k))}</option>`;
       }).join("");
 
       sel.addEventListener("change", () => {
         const nextUrl = new URL(baseStudioUrl.toString());
-        if (sel.value === "washco-web") {
-          window.location.href = nextUrl.toString();
-          return;
-        }
         nextUrl.searchParams.set("demo", sel.value);
-        window.location.href = nextUrl.toString();
+        window.location.href = appendPreviewQuery(nextUrl.toString(), previewParams);
       });
 
       banner.hidden = false;
