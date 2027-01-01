@@ -4620,6 +4620,11 @@
       applySectionOrder,
       renderIcon
     } from "./design-engine.js";
+    import {
+      parsePreviewParams,
+      applyPreviewOverridesToData,
+      applyPreviewDomPatches
+    } from "./preview-params.js";
 
     // Configure per template clone (or pass ?site=slug / ?demo=slug in URL)
     const SITE_CONFIG = {
@@ -4825,7 +4830,8 @@
     // URL PARAMS & HELPERS
     // ==========================================
     const params = new URLSearchParams(window.location.search);
-    const rawDemoParam = (params.get("demo") || "").trim().toLowerCase();
+    const previewParams = parsePreviewParams(window.location.search);
+    const rawDemoParam = (params.get("demo") || previewParams.trade || "").trim().toLowerCase();
     const activeDemoKey = DEMO_TRADE_PRESETS[rawDemoParam]
       ? rawDemoParam
       : (DEMO_ALIAS_MAP[rawDemoParam] || "");
@@ -6460,7 +6466,7 @@
     // ==========================================
     function buildPresetData(slug) {
       const p = DEMO_TRADE_PRESETS[slug] || DEMO_TRADE_PRESETS.plumbing;
-      return {
+      const presetData = {
         bizName: p.bizName,
         layoutStyle: p.layoutStyle,
         branding: {
@@ -6499,6 +6505,9 @@
         },
         services: p.services
       };
+      return previewParams.active
+        ? applyPreviewOverridesToData(presetData, previewParams)
+        : presetData;
     }
 
     function initDemoSwitcherBanner() {
@@ -6548,6 +6557,7 @@
         initDemoSwitcherBanner();
         if (dbg) dbg.textContent = `Demo preset: ${activeDemoKey} (${sourceLabel} bypassed)`;
         renderAll(buildPresetData(activeDemoKey));
+        applyPreviewDomPatches(previewParams, { hideBanner: isEmbedMode });
         return;
       }
 
@@ -6562,7 +6572,9 @@
         }
         const snap = await getDoc(ref);
         if (snap.exists()) {
-          renderAll(snap.data() || {});
+          const loaded = snap.data() || {};
+          renderAll(previewParams.active ? applyPreviewOverridesToData(loaded, previewParams) : loaded);
+          applyPreviewDomPatches(previewParams, { hideBanner: isEmbedMode });
           return;
         }
         if (dbg) {
