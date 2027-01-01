@@ -1,8 +1,12 @@
 // ============================================================
-// preview-params.js — Dynamic URL-Parameter Preview Support
+// preview-params.js — Persistent URL & sessionStorage Preview
 // Safe standalone ES module (no Firestore writes)
 // Supports: ?name=...&phone=...&city=...&trade=...&bio=...
+// Persists in sessionStorage under key "washcoPreview"
 // ============================================================
+
+export const PREVIEW_STORAGE_KEY = "washcoPreview";
+const PREVIEW_KEYS = ["name", "phone", "city", "trade", "bio"];
 
 export function formatPhoneDisplay(raw) {
   const str = String(raw || "").trim();
@@ -23,17 +27,25 @@ export function cleanPhoneDigits(raw) {
   return digits;
 }
 
-export function parsePreviewParams(search = window.location.search) {
-  const sp = new URLSearchParams(search || "");
-  const name = (sp.get("name") || "").trim();
-  const phone = (sp.get("phone") || "").trim();
-  const city = (sp.get("city") || "").trim();
-  const trade = (sp.get("trade") || "").trim();
-  const bio = (sp.get("bio") || "").trim();
+function getSafeStorage(overrideStorage) {
+  if (overrideStorage !== undefined) return overrideStorage;
+  try {
+    return typeof window !== "undefined" ? window.sessionStorage : null;
+  } catch {
+    return null;
+  }
+}
 
+function hydratePreview(rawObj, source = "none") {
+  const name = String(rawObj?.name || "").trim();
+  const phone = String(rawObj?.phone || "").trim();
+  const city = String(rawObj?.city || "").trim();
+  const trade = String(rawObj?.trade || "").trim();
+  const bio = String(rawObj?.bio || "").trim();
   const active = Boolean(name || phone || city || trade || bio);
   return {
     active,
+    source: active ? source : "none",
     name,
     phone,
     phoneFormatted: formatPhoneDisplay(phone),
@@ -42,6 +54,111 @@ export function parsePreviewParams(search = window.location.search) {
     trade,
     bio
   };
+}
+
+export function saveStoredPreview(rawObj, overrideStorage) {
+  const storage = getSafeStorage(overrideStorage);
+  if (!storage) return;
+  try {
+    const clean = {};
+    for (const k of PREVIEW_KEYS) {
+      const v = String(rawObj?.[k] || "").trim();
+      if (v) clean[k] = v;
+    }
+    if (Object.keys(clean).length > 0) {
+      storage.setItem(PREVIEW_STORAGE_KEY, JSON.stringify(clean));
+    }
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+}
+
+export function clearStoredPreview(overrideStorage) {
+  const storage = getSafeStorage(overrideStorage);
+  if (!storage) return;
+  try {
+    storage.removeItem(PREVIEW_STORAGE_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function readStoredPreview(overrideStorage) {
+  const storage = getSafeStorage(overrideStorage);
+  if (!storage) return null;
+  try {
+    const raw = storage.getItem(PREVIEW_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+export function parsePreviewParams(search = window.location.search, overrideStorage) {
+  const sp = new URLSearchParams(search || "");
+  const fromUrl = {};
+  let hasUrlValue = false;
+  for (const k of PREVIEW_KEYS) {
+    const v = (sp.get(k) || "").trim();
+    if (v) {
+      fromUrl[k] = v;
+      hasUrlValue = true;
+    }
+  }
+
+  if (hasUrlValue) {
+    saveStoredPreview(fromUrl, overrideStorage);
+    return hydratePreview(fromUrl, "url");
+  }
+
+  const stored = readStoredPreview(overrideStorage);
+  if (stored) {
+    return hydratePreview(stored, "session");
+  }
+
+  return hydratePreview({}, "none");
+}
+
+export function buildPreviewQueryParams(preview) {
+  const sp = new URLSearchParams();
+  if (!preview?.active) return sp;
+  for (const k of PREVIEW_KEYS) {
+    if (preview[k]) sp.set(k, preview[k]);
+  }
+  return sp;
+}
+
+export function appendPreviewQuery(rawHref, preview) {
+  if (!preview?.active || !rawHref) return rawHref;
+  const str = String(rawHref).trim();
+  if (!str || /^(#|mailto:|tel:|sms:|javascript:)/i.test(str)) return rawHref;
+
+  const hashIdx = str.indexOf("#");
+  const hash = hashIdx >= 0 ? str.slice(hashIdx) : "";
+  const noHash = hashIdx >= 0 ? str.slice(0, hashIdx) : str;
+
+  const qIdx = noHash.indexOf("?");
+  const base = qIdx >= 0 ? noHash.slice(0, qIdx) : noHash;
+  const sp = new URLSearchParams(qIdx >= 0 ? noHash.slice(qIdx + 1) : "");
+
+  for (const k of PREVIEW_KEYS) {
+    if (preview[k] && !sp.has(k)) {
+      sp.set(k, preview[k]);
+    }
+  }
+
+  const qs = sp.toString();
+  return `${base}${qs ? `?${qs}` : ""}${hash}`;
+}
+
+export function rewriteDemoLinks(preview) {
+  if (!preview?.active || typeof document === "undefined") return;
+  document.querySelectorAll('a[href*="?demo="]').forEach((a) => {
+    const cur = a.getAttribute("href");
+    if (cur) a.setAttribute("href", appendPreviewQuery(cur, preview));
+  });
 }
 
 export function applyPreviewOverridesToData(data, preview) {
@@ -80,9 +197,12 @@ export function applyPreviewOverridesToData(data, preview) {
   return next;
 }
 
-export function injectPreviewBanner(preview) {
-  if (!preview?.active) return;
+export function injectPreviewBanner(preview, options = {}) {
+  if (!preview?.active || typeof document === "undefined") return;
   if (document.getElementById("preview-mode-bar")) return;
+
+  const isDemoPage = Boolean(options.isDemoPage);
+  const bizLabel = preview.name || "Your Business";
 
   const bar = document.createElement("div");
   bar.id = "preview-mode-bar";
@@ -93,8 +213,9 @@ export function injectPreviewBanner(preview) {
     "display:flex",
     "align-items:center",
     "justify-content:center",
+    "flex-wrap:wrap",
     "gap:10px",
-    "padding:7px 40px 7px 14px",
+    "padding:8px 42px 8px 14px",
     "background:#0d0f12",
     "color:#f3f4f6",
     "border-bottom:1px solid #262b35",
@@ -105,12 +226,31 @@ export function injectPreviewBanner(preview) {
   ].join(";");
 
   const label = document.createElement("span");
-  const bizLabel = preview.name || "Your Business";
-  label.textContent = `Preview mock-up generated for ${bizLabel} • Built with WashCo Web`;
+  label.textContent = isDemoPage
+    ? `Preview mock-up for ${bizLabel} • Built with WashCo Web`
+    : `Preview mode for ${bizLabel} — tap any template below to see your info inside it`;
+  bar.appendChild(label);
+
+  if (isDemoPage) {
+    const backLink = document.createElement("a");
+    backLink.href = "./#work";
+    backLink.textContent = "← All Demos";
+    backLink.style.cssText = [
+      "color:#f3f4f6",
+      "text-decoration:none",
+      "font-weight:700",
+      "padding:2px 9px",
+      "border-radius:999px",
+      "border:1px solid #323846",
+      "background:#16191f",
+      "white-space:nowrap"
+    ].join(";");
+    bar.appendChild(backLink);
+  }
 
   const closeBtn = document.createElement("button");
   closeBtn.type = "button";
-  closeBtn.setAttribute("aria-label", "Dismiss preview banner");
+  closeBtn.setAttribute("aria-label", "Exit preview mode");
   closeBtn.textContent = "×";
   closeBtn.style.cssText = [
     "position:absolute",
@@ -131,72 +271,82 @@ export function injectPreviewBanner(preview) {
     "justify-content:center",
     "padding:0"
   ].join(";");
-  closeBtn.addEventListener("click", () => bar.remove());
+  closeBtn.addEventListener("click", () => {
+    clearStoredPreview();
+    const cleanUrl = new URL(window.location.href);
+    for (const k of PREVIEW_KEYS) cleanUrl.searchParams.delete(k);
+    window.location.href = cleanUrl.toString();
+  });
 
-  bar.appendChild(label);
   bar.appendChild(closeBtn);
   document.body.prepend(bar);
 }
 
 export function applyPreviewDomPatches(preview, options = {}) {
-  if (!preview?.active) return;
+  if (!preview?.active || typeof document === "undefined") return;
 
-  if (preview.name) {
-    document.title = preview.city
-      ? `${preview.name} | ${preview.city}`
-      : `${preview.name} | WashCo Web Preview`;
+  const isDemoPage = Boolean(options.isDemoPage);
 
-    const brandEl = document.getElementById("brand-name");
-    if (brandEl) brandEl.textContent = preview.name;
+  if (isDemoPage) {
+    if (preview.name) {
+      document.title = preview.city
+        ? `${preview.name} | ${preview.city}`
+        : `${preview.name} | WashCo Web Preview`;
 
-    const footerBiz = document.getElementById("footer-biz");
-    if (footerBiz) footerBiz.textContent = preview.name;
+      const brandEl = document.getElementById("brand-name");
+      if (brandEl) brandEl.textContent = preview.name;
 
-    const footerCopy = document.getElementById("footer-copy-biz");
-    if (footerCopy) footerCopy.textContent = preview.name;
+      const footerBiz = document.getElementById("footer-biz");
+      if (footerBiz) footerBiz.textContent = preview.name;
 
-    const monoEl = document.getElementById("brand-mono");
-    if (monoEl) {
-      const initials = preview.name.trim().split(/\s+/).filter(Boolean).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-      if (initials) monoEl.textContent = initials;
-    }
+      const footerCopy = document.getElementById("footer-copy-biz");
+      if (footerCopy) footerCopy.textContent = preview.name;
 
-    const heroEyebrow = document.getElementById("hero-eyebrow");
-    if (heroEyebrow) {
-      heroEyebrow.textContent = preview.city
-        ? `${preview.name} · ${preview.city}`
-        : preview.name;
-    }
-  }
-
-  if (preview.phoneDigits) {
-    const telHref = `tel:${preview.phoneDigits}`;
-    const smsHref = `sms:${preview.phoneDigits}`;
-    document.querySelectorAll('a[href^="tel:"]').forEach((a) => {
-      a.setAttribute("href", telHref);
-      if (preview.phoneFormatted && /\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/.test(a.textContent || "")) {
-        a.textContent = a.textContent.replace(/\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/g, preview.phoneFormatted);
+      const monoEl = document.getElementById("brand-mono");
+      if (monoEl) {
+        const initials = preview.name.trim().split(/\s+/).filter(Boolean).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+        if (initials) monoEl.textContent = initials;
       }
-    });
-    document.querySelectorAll('a[href^="sms:"]').forEach((a) => {
-      a.setAttribute("href", smsHref);
-    });
+
+      const heroEyebrow = document.getElementById("hero-eyebrow");
+      if (heroEyebrow) {
+        heroEyebrow.textContent = preview.city
+          ? `${preview.name} · ${preview.city}`
+          : preview.name;
+      }
+    }
+
+    if (preview.phoneDigits) {
+      const telHref = `tel:${preview.phoneDigits}`;
+      const smsHref = `sms:${preview.phoneDigits}`;
+      document.querySelectorAll('a[href^="tel:"]').forEach((a) => {
+        a.setAttribute("href", telHref);
+        if (preview.phoneFormatted && /\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/.test(a.textContent || "")) {
+          a.textContent = a.textContent.replace(/\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/g, preview.phoneFormatted);
+        }
+      });
+      document.querySelectorAll('a[href^="sms:"]').forEach((a) => {
+        a.setAttribute("href", smsHref);
+      });
+    }
+
+    if (preview.city) {
+      const areaText = /surrounding|area|county|metro/i.test(preview.city)
+        ? preview.city
+        : `${preview.city} & Surrounding Areas`;
+      const footerAreas = document.getElementById("footer-areas");
+      if (footerAreas) footerAreas.textContent = `Serving ${areaText}`;
+    }
+
+    if (preview.bio) {
+      const heroDesc = document.getElementById("hero-desc");
+      if (heroDesc) heroDesc.textContent = preview.bio;
+    }
   }
 
-  if (preview.city) {
-    const areaText = /surrounding|area|county|metro/i.test(preview.city)
-      ? preview.city
-      : `${preview.city} & Surrounding Areas`;
-    const footerAreas = document.getElementById("footer-areas");
-    if (footerAreas) footerAreas.textContent = `Serving ${areaText}`;
-  }
-
-  if (preview.bio) {
-    const heroDesc = document.getElementById("hero-desc");
-    if (heroDesc) heroDesc.textContent = preview.bio;
-  }
+  rewriteDemoLinks(preview);
 
   if (!options.hideBanner) {
-    injectPreviewBanner(preview);
+    injectPreviewBanner(preview, { isDemoPage });
   }
 }

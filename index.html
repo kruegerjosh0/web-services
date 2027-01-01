@@ -4622,6 +4622,7 @@
     } from "./design-engine.js";
     import {
       parsePreviewParams,
+      appendPreviewQuery,
       applyPreviewOverridesToData,
       applyPreviewDomPatches
     } from "./preview-params.js";
@@ -4831,7 +4832,7 @@
     // ==========================================
     const params = new URLSearchParams(window.location.search);
     const previewParams = parsePreviewParams(window.location.search);
-    const rawDemoParam = (params.get("demo") || previewParams.trade || "").trim().toLowerCase();
+    const rawDemoParam = (params.get("demo") || "").trim().toLowerCase();
     const activeDemoKey = DEMO_TRADE_PRESETS[rawDemoParam]
       ? rawDemoParam
       : (DEMO_ALIAS_MAP[rawDemoParam] || "");
@@ -5478,7 +5479,7 @@
           liveUrl.search = "";
           liveUrl.hash = "";
           liveUrl.searchParams.set("demo", slug);
-          liveLink.href = liveUrl.toString();
+          liveLink.href = appendPreviewQuery(liveUrl.toString(), previewParams);
           liveLink.hidden = Boolean(activeDemoKey);
         }
 
@@ -5543,12 +5544,12 @@
       fullUrl.search = "";
       fullUrl.hash = "";
       fullUrl.searchParams.set("demo", key);
-      modalOpenTab.href = fullUrl.toString();
+      modalOpenTab.href = appendPreviewQuery(fullUrl.toString(), previewParams);
 
       const embedUrl = new URL(fullUrl.toString());
       embedUrl.searchParams.set("embed", "1");
-      if (modalIframe.src !== embedUrl.toString()) {
-        modalIframe.src = embedUrl.toString();
+      if (modalIframe.src !== appendPreviewQuery(embedUrl.toString(), previewParams)) {
+        modalIframe.src = appendPreviewQuery(embedUrl.toString(), previewParams);
       }
     }
 
@@ -6557,7 +6558,7 @@
         initDemoSwitcherBanner();
         if (dbg) dbg.textContent = `Demo preset: ${activeDemoKey} (${sourceLabel} bypassed)`;
         renderAll(buildPresetData(activeDemoKey));
-        applyPreviewDomPatches(previewParams, { hideBanner: isEmbedMode });
+        applyPreviewDomPatches(previewParams, { isDemoPage: true, hideBanner: isEmbedMode });
         return;
       }
 
@@ -6572,9 +6573,8 @@
         }
         const snap = await getDoc(ref);
         if (snap.exists()) {
-          const loaded = snap.data() || {};
-          renderAll(previewParams.active ? applyPreviewOverridesToData(loaded, previewParams) : loaded);
-          applyPreviewDomPatches(previewParams, { hideBanner: isEmbedMode });
+          renderAll(snap.data() || {});
+          applyPreviewDomPatches(previewParams, { isDemoPage: false, hideBanner: isEmbedMode });
           return;
         }
         if (dbg) {
@@ -6604,6 +6604,7 @@
           proof: AGENCY_DEFAULTS.proof
         }
       });
+      applyPreviewDomPatches(previewParams, { isDemoPage: false, hideBanner: isEmbedMode });
     }
 
     loadFromFirestore();
